@@ -77,7 +77,11 @@ Double-click `Launch Flipkart Batch Printer.cmd`. The dialog owns TCP port
 9100, waits for a Flipkart/QZ batch, and extracts each label. Every incoming
 batch opens a decision popup with `Sort & Print`, `Print Original Order`,
 `Add to Pile`, and `Cancel`. Sorting reorders complete label blocks and submits
-the resulting ZPL batch once to `TSC TTP-244 Pro`. Sorting is
+the resulting ZPL sequence to `TSC TTP-244 Pro`. Each complete label or
+category divider is submitted as an independent Windows RAW spool job while
+preserving its exact bytes and sequence. This limits printer recovery after a
+media-out condition to the label in progress instead of allowing Windows or
+the printer to replay the complete batch. Sorting is
 color (ICE, BEIGE, BLACK, WHITE), then fit (BAGGY, PLAIN), then size ascending;
 unclassified labels are tagged MIX and sent last. A separate large-text divider
 label is inserted before every category (for example, `ICE-28` or
@@ -96,6 +100,11 @@ print job; a failed submission leaves the pile available for retry.
 
 Do not run `raw_print_capture.py` at the same time as the dialog because only
 one process can listen on port 9100.
+
+On the TTP-244 Pro, use the `PAUSE` button to stop or continue a print job when
+replacing label stock. The `FEED` button only advances a label. Do not hold
+`PAUSE` for more than three seconds because that resets the printer and clears
+the job data held in its memory.
 
 This splits every printable `^XA...^XZ` block and creates one ZPL source, JSON
 record, and CSV row per label. Order ID, SKU, product, quantity, payment type,

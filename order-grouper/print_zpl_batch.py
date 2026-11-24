@@ -1,9 +1,67 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
-from zpl_job_processor import split_printable_labels
+
+PRINTABLE_ZPL_CONTENT = re.compile(
+    rb"\^(?:FD|GFA|BC|B[CQXR]|BX)",
+    flags=re.IGNORECASE,
+)
+
+
+def split_raw_zpl_print_units(data: bytes) -> list[bytes]:
+    """Split a RAW stream into independently spoolable, byte-exact labels.
+
+    Printer setup bytes before a printable label stay attached to that label,
+    and bytes after the final label stay attached to the final unit.  Nothing
+    in the captured ZPL is decoded, regenerated, or otherwise changed.
+    """
+    printable_units: list[bytes] = []
+    cursor = 0
+    for match in re.finditer(
+        rb"\^XA.*?\^XZ",
+        data,
+        flags=re.IGNORECASE | re.DOTALL,
+    ):
+        if not PRINTABLE_ZPL_CONTENT.search(match.group(0)):
+            continue
+        printable_units.append(data[cursor : match.end()])
+        cursor = match.end()
+
+    if printable_units:
+        printable_units[-1] += data[cursor:]
+    return printable_units
+
+
+def submit_raw_print_unit(
+    win32print: object,
+    printer: object,
+    data: bytes,
+    document_name: str,
+) -> int:
+    """Submit exactly one label as one independently recoverable spool job."""
+    job_id = win32print.StartDocPrinter(  # type: ignore[attr-defined]
+        printer,
+        1,
+        (document_name, None, "RAW"),
+    )
+    written = 0
+    try:
+        win32print.StartPagePrinter(printer)  # type: ignore[attr-defined]
+        try:
+            written = win32print.WritePrinter(printer, data)  # type: ignore[attr-defined]
+        finally:
+            win32print.EndPagePrinter(printer)  # type: ignore[attr-defined]
+    finally:
+        win32print.EndDocPrinter(printer)  # type: ignore[attr-defined]
+
+    if written != len(data):
+        raise RuntimeError(
+            f"Only {written} of {len(data)} bytes were accepted by the spooler."
+        )
+    return int(job_id)
 
 
 def print_raw_zpl(source: Path, printer_name: str) -> tuple[int, int]:
@@ -18,9 +76,9 @@ def print_raw_zpl(source: Path, printer_name: str) -> tuple[int, int]:
     if not data.strip():
         raise ValueError(f"ZPL file is empty: {source}")
 
-    zpl = data.decode("utf-8", errors="replace")
-    label_count = len(split_printable_labels(zpl))
-    if label_count == 0:
+    print_units = split_raw_zpl_print_units(data)
+    label_count = len(print_units)
+    if not print_units:
         raise ValueError(f"No printable ZPL labels were found in: {source}")
 
     printer = win32print.OpenPrinter(printer_name)
@@ -33,25 +91,24 @@ def print_raw_zpl(source: Path, printer_name: str) -> tuple[int, int]:
                 "Choose the physical TTP-244 Pro queue."
             )
 
-        job_id = win32print.StartDocPrinter(
-            printer,
-            1,
-            (f"Flipkart ZPL Batch - {source.stem}", None, "RAW"),
-        )
-        try:
-            win32print.StartPagePrinter(printer)
-            written = win32print.WritePrinter(printer, data)
-            win32print.EndPagePrinter(printer)
-        finally:
-            win32print.EndDocPrinter(printer)
+        job_ids = [
+            submit_raw_print_unit(
+                win32print,
+                printer,
+                print_unit,
+                (
+                    f"Flipkart ZPL Batch - {source.stem} "
+                    f"[{index}/{label_count}]"
+                ),
+            )
+            for index, print_unit in enumerate(print_units, start=1)
+        ]
     finally:
         win32print.ClosePrinter(printer)
 
-    if written != len(data):
-        raise RuntimeError(
-            f"Only {written} of {len(data)} bytes were accepted by the spooler."
-        )
-    return job_id, label_count
+    # The existing UI and history display one representative Windows job ID.
+    # Return the first ID while every label remains a separate spooler job.
+    return job_ids[0], label_count
 
 
 def parse_arguments() -> argparse.Namespace:

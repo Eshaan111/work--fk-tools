@@ -258,6 +258,10 @@
                         "6": {
                             "kind": "White-Narrow",
                             "image_directory": "C:\\work-mom\\LISTING IMAGES AUTOMATED\\WHITE-NARROW"
+                        },
+                        "7": {
+                            "kind": "Grey-Baggy",
+                            "image_directory": "C:\\work-mom\\LISTING IMAGES AUTOMATED\\GREY-BAGGY"
                         }
                     }
                 },
@@ -321,6 +325,10 @@
                         "6": {
                             "kind": "White-Narrow",
                             "image_directory": "G:/Other computers/My Laptop/work-mom/LISTING IMAGES AUTOMATED/White-Narrow"
+                        },
+                        "7": {
+                            "kind": "Grey-Baggy",
+                            "image_directory": "G:/Other computers/My Laptop/work-mom/LISTING IMAGES AUTOMATED/Grey-Baggy"
                         }
                     }
                 },
@@ -384,6 +392,10 @@
                         "6": {
                             "kind": "White-Narrow",
                             "image_directory": "G:/Other computers/My Laptop/work-mom/LISTING IMAGES AUTOMATED/White-Narrow"
+                        },
+                        "7": {
+                            "kind": "Grey-Baggy",
+                            "image_directory": "G:/Other computers/My Laptop/work-mom/LISTING IMAGES AUTOMATED/Grey-Baggy"
                         }
                     }
                 },

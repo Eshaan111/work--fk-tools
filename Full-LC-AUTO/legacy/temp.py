@@ -50,12 +50,14 @@ JEANS_KIND_OPTIONS_ASUS: dict[str, tuple[str, Path]] = {
     "2": ("Ice", Path(r"C:\work-mom\JEANS\PRODUCT IMAGES\ICE\NEW IMAGES")),
     "3": ("Black-baggy", Path(r"C:\work-mom\JEANS\PRODUCT IMAGES\BLACK-BAGGY\NEW IMAGES")),
     "4": ("Black-Narrow", Path(r"C:\work-mom\JEANS\PRODUCT IMAGES\BLACK-NARROW\NEW IMAGES")),
+    "5": ("Grey-Baggy", Path(r"C:\work-mom\JEANS\PRODUCT IMAGES\GREY-BAGGY\NEW IMAGES")),
 }
 JEANS_KIND_OPTIONS_VAIO: dict[str, tuple[str, Path | None]] = {
     "1": ("Beige", Path(r"C:\LISTING IMAGES AUTOMATED\BEIGE")),
     "2": ("Ice", Path(r"C:\LISTING IMAGES AUTOMATED\ICE")),
     "3": ("Black-baggy", Path(r"C:\LISTING IMAGES AUTOMATED\Black-baggy")),
     "4": ("Black-Narrow", Path(r"C:\LISTING IMAGES AUTOMATED\Black-Narrow")),
+    "5": ("Grey-Baggy", Path(r"C:\LISTING IMAGES AUTOMATED\Grey-Baggy")),
 }
 DEFAULT_SNAPSHOT_DIRECTORY_ASUS = PROJECT_ROOT / "snapshots"
 DEFAULT_SNAPSHOT_DIRECTORY_VAIO = PROJECT_ROOT / "snapshots"
@@ -682,10 +684,11 @@ def prompt_for_listing_selection() -> ListingSelection:
         print("2. Ice")
         print("3. Black-baggy")
         print("4. Black-Narrow")
+        print("5. Grey-Baggy")
         kind_choice = input(f"Enter option [1]: ").strip() or "1"
         jeans_kind_options = ACTIVE_LAPTOP_CONFIG["jeans_kind_options"]
         if kind_choice not in jeans_kind_options:
-            raise ValueError("Please choose a valid jeans option from 1 to 4.")
+            raise ValueError("Please choose a valid jeans option from 1 to 5.")
         selected_kind, configured_image_directory = jeans_kind_options[kind_choice]
         image_directory = require_configured_path(
             configured_image_directory,
