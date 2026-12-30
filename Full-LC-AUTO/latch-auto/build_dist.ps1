@@ -28,12 +28,24 @@ Get-ChildItem -LiteralPath (Join-Path $packageRoot 'Latch-Auto') | ForEach-Objec
 }
 
 # Editable files are kept outside _internal. Preserve existing release data on rebuild.
-foreach ($name in @('config.json', 'LATCH DATA.xlsx', 'Latchin-input-template.xlsx')) {
+foreach ($name in @('config.json', 'Latchin-input-template.xlsx', 'LATCH DATA (legacy backup).xlsx')) {
     $destination = Join-Path $releaseRoot $name
     if (-not (Test-Path -LiteralPath $destination)) {
         Copy-Item -LiteralPath (Join-Path $appRoot $name) -Destination $destination
     }
 }
+# Add new routing keys without replacing existing Firefox profile settings.
+$sourceConfig = Get-Content -LiteralPath (Join-Path $appRoot 'config.json') -Raw | ConvertFrom-Json
+$releaseConfigPath = Join-Path $releaseRoot 'config.json'
+$releaseConfig = Get-Content -LiteralPath $releaseConfigPath -Raw | ConvertFrom-Json
+foreach ($computer in $sourceConfig.laptops.PSObject.Properties) {
+    $releaseComputer = $releaseConfig.laptops.($computer.Name)
+    if ($null -ne $releaseComputer -and -not $releaseComputer.PSObject.Properties['latch_data_path']) {
+        $releaseComputer | Add-Member -NotePropertyName 'latch_data_path' -NotePropertyValue $computer.Value.latch_data_path
+    }
+}
+$releaseConfigText = $releaseConfig | ConvertTo-Json -Depth 30
+[System.IO.File]::WriteAllText($releaseConfigPath, $releaseConfigText, [System.Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $appRoot 'DISTRIBUTION.md') -Destination (Join-Path $releaseRoot 'START HERE.md') -Force
 New-Item -ItemType Directory -Path (Join-Path $releaseRoot 'run_helpers') -Force | Out-Null
 if (-not (Test-Path -LiteralPath $GeckoDriver -PathType Leaf)) {

@@ -6,7 +6,8 @@ launchers, tests, and support files. You can move the whole folder later.
 ## Run
 
 For the standalone app, open `dist/Latch-Auto/Latch-Auto.exe`. Keep its entire
-folder together. The editable workbooks and `config.json` are beside that EXE;
+folder together. The input template and `config.json` are beside that EXE; the active queue is external.
+The queue routes by computer to the listing-images folder;
 they are separate copies from the workbooks used by the Python launcher.
 Rebuild with `powershell -ExecutionPolicy Bypass -File .\build_dist.ps1`.
 Existing release workbooks and config are preserved on rebuild.
@@ -15,9 +16,13 @@ Existing release workbooks and config are preserved on rebuild.
 2. Select the computer and account, then click **Load queue**.
 3. Click **Start automatic latching**.
 
-The default files are `LATCH DATA.xlsx` and `Latchin-input-template.xlsx` beside
-the scripts. `LATCH DATA - Copy.xlsx` and `QFSN vertical mapping.xlsx` are also
-included, but are not the default queue.
+The active `LATCH DATA.xlsx` is in `C:\work-mom\LISTING IMAGES AUTOMATED` on ASUS,
+and `G:\Other computers\My Laptop\work-mom\LISTING IMAGES AUTOMATED` on HP/VAIO.
+Selecting the computer switches its queue path. The input template stays beside
+these scripts (or the standalone EXE). Old local queues were renamed
+`LATCH DATA (legacy backup).xlsx`; they are first-use migration seeds, not active queues.
+An existing external workbook is never replaced. The listing-images drive/folder
+must be present when running on that computer.
 
 The separate `run_latchin_demo.bat` uses ASUS / seema and A/1 demonstration values.
 

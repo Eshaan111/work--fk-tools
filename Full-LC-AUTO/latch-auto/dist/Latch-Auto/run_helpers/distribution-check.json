@@ -1,7 +1,7 @@
 {
   "ok": true,
   "app_root": "C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\dist\\Latch-Auto",
-  "queue_path": "C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\dist\\Latch-Auto\\LATCH DATA.xlsx",
+  "queue_path": "C:\\work-mom\\LISTING IMAGES AUTOMATED\\LATCH DATA.xlsx",
   "input_path": "C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\dist\\Latch-Auto\\Latchin-input-template.xlsx",
   "queue_rows": 32,
   "pending_tasks": 63,

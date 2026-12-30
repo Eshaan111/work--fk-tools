@@ -7,7 +7,8 @@ A borderless topmost counter at the top centre of the screen shows completed
 tasks in green and failed tasks in red, including while Firefox is in front.
 It resets when a new queue is loaded or started and closes with the app.
 
-1. Edit `LATCH DATA.xlsx` and `Latchin-input-template.xlsx` beside the executable.
+1. Edit `LATCH DATA.xlsx` in your laptop's listing-images folder (paths below).
+   `Latchin-input-template.xlsx` stays beside the executable.
 2. Close both workbooks in Excel so the application can save DONE and SKU updates.
 3. Select the computer and account, click **Load queue**, then **Start automatic latching**.
 4. The queue fills, submits, checks success, saves the matching account, and advances.
@@ -36,3 +37,16 @@ when moving to a different computer. Profiles and login sessions are not bundled
 
 Rebuilding preserves existing release workbooks and config, so changes made in the
 distribution are not replaced by older source copies.
+
+## Queue workbook location
+
+- ASUS: `C:\work-mom\LISTING IMAGES AUTOMATED\LATCH DATA.xlsx`
+- HP and VAIO: `G:\Other computers\My Laptop\work-mom\LISTING IMAGES AUTOMATED\LATCH DATA.xlsx`
+
+Selecting the computer switches the queue path and clears the previous queue preview.
+The app reads and saves DONE/SKU updates directly in that external workbook.
+If its folder exists but the queue is missing on first use, the included
+`LATCH DATA (legacy backup).xlsx` seeds it. Existing queues are never overwritten.
+The listing-images folder/drive must be available; there is no silent fallback to
+an old queue beside the EXE. Other workbooks and diagnostics stay with the app.
+Queue paths can be adjusted under each laptop's `latch_data_path` in `config.json`.

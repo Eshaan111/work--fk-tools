@@ -20,6 +20,7 @@ from latchin_jobs import ACCOUNTS, DEFAULT_QUEUE_PATH, QUEUE_INPUT_CACHE, build_
 from latchin_submit import close_success_popup, submit_with_mrp_retry
 from latchin_trace import RunTrace
 from latchin_ui import apply_theme, CounterOverlay
+from latchin_paths import configured_laptop, queue_path_for_laptop, ensure_queue_location
 
 
 def account_profiles(profiles: dict[str, Path], laptop: str, accounts=ACCOUNTS) -> dict[str, Path]:
@@ -281,7 +282,7 @@ def main():
         root.destroy()
         return
     laptops = sorted({key.split(' / ')[0] for key in profiles})
-    laptop = tk.StringVar(value='ASUS' if 'ASUS' in laptops else laptops[0])
+    laptop = tk.StringVar(value=configured_laptop())
     account = tk.StringVar(value='Both')
     queue_path = tk.StringVar(value=str(DEFAULT_QUEUE_PATH))
     input_path = tk.StringVar(value=str(TEMPLATE_PATH))
@@ -310,6 +311,17 @@ def main():
     ttk.Label(frame, text='Computer').grid(row=4, column=0, sticky='w')
     laptop_box = ttk.Combobox(frame, textvariable=laptop, values=laptops, state='readonly', width=15)
     laptop_box.grid(row=4, column=1, sticky='w', pady=8)
+    def laptop_changed(event=None):
+        queue_path.set(str(queue_path_for_laptop(laptop.get())))
+        state['tasks'] = ()
+        state['details'] = {}
+        tree.delete(*tree.get_children())
+        for key in ('completed', 'failed', 'skipped'):
+            state[key].clear()
+        update_counts()
+        start_button.config(state='disabled')
+        status.set('Computer changed. Load its LATCH DATA queue before starting.')
+    laptop_box.bind('<<ComboboxSelected>>', laptop_changed)
     ttk.Label(frame, text='Accounts').grid(row=4, column=2, sticky='e')
     account_box = ttk.Combobox(frame, textvariable=account, values=['Both', 'SEEMA', 'PRABHU'], state='readonly', width=15)
     account_box.grid(row=4, column=3, sticky='w', padx=8)
@@ -438,10 +450,13 @@ def main():
         if state['busy']:
             return
         source, template, accounts = Path(queue_path.get()), Path(input_path.get()), selected_accounts()
+        computer = laptop.get()
         set_busy(True)
         status.set('Reading Excel and joining pending account rows to Vertical + Size inputs…')
         def read():
             try:
+                if source == queue_path_for_laptop(computer):
+                    ensure_queue_location(computer)
                 tasks = build_plan(QUEUE_INPUT_CACHE.load(source), EXCEL_INPUT_CACHE.load(template), accounts)
                 emit('loaded', None, tasks)
             except Exception as exc:
@@ -453,6 +468,8 @@ def main():
             return
         source, template = Path(queue_path.get()), Path(input_path.get())
         try:
+            if source == queue_path_for_laptop(laptop.get()):
+                ensure_queue_location(laptop.get())
             state['trace']=RunTrace(PROJECT_ROOT/'run_helpers')
             state['trace'].event('run_config',value={'queue':str(source),'inputs':str(template),'computer':laptop.get(),'accounts':selected_accounts()})
             # Rebuild before starting so newly DONE rows are not processed.
@@ -622,7 +639,7 @@ def main():
 def distribution_self_test(report_path):
     """Read bundled resources and external workbooks without launching Firefox."""
     profiles, _ = load_profiles()
-    source = QUEUE_INPUT_CACHE.load(DEFAULT_QUEUE_PATH)
+    source = QUEUE_INPUT_CACHE.load(ensure_queue_location())
     inputs = EXCEL_INPUT_CACHE.load(TEMPLATE_PATH)
     tasks = build_plan(source, inputs)
     report = {'ok': True, 'app_root': str(PROJECT_ROOT), 'queue_path': str(DEFAULT_QUEUE_PATH),

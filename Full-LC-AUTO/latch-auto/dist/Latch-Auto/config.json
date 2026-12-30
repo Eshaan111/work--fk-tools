@@ -15,19 +15,22 @@
       "firefox_profiles": {
         "seema": "C:/Users/ESHAAN/AppData/Roaming/Mozilla/Firefox/Profiles/shW5ycIM.Profile 2",
         "prabhu": "C:/Users/ESHAAN/AppData/Roaming/Mozilla/Firefox/Profiles/kw3a25lf.default-release"
-      }
+      },
+      "latch_data_path": "C:/work-mom/LISTING IMAGES AUTOMATED/LATCH DATA.xlsx"
     },
     "HP": {
       "firefox_profiles": {
         "seema": "C:/Users/HP/AppData/Roaming/Mozilla/Firefox/Profiles/nYFEhIIx.Profile 1",
         "prabhu": "C:/Users/HP/AppData/Roaming/Mozilla/Firefox/Profiles/y6d16t5c.default-release"
-      }
+      },
+      "latch_data_path": "G:/Other computers/My Laptop/work-mom/LISTING IMAGES AUTOMATED/LATCH DATA.xlsx"
     },
     "VAIO": {
       "firefox_profiles": {
         "seema": "C:/Users/SONY/AppData/Roaming/Mozilla/Firefox/Profiles/S2AIZkXx.Profile 1",
         "prabhu": "C:/Users/SONY/AppData/Roaming/Mozilla/Firefox/Profiles/gm1pmawk.default-release"
-      }
+      },
+      "latch_data_path": "G:/Other computers/My Laptop/work-mom/LISTING IMAGES AUTOMATED/LATCH DATA.xlsx"
     }
   }
 }

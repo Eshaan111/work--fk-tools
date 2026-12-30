@@ -14,11 +14,11 @@ from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 
 from latchin_form import ExcelInputCache, ExcelInputs, cell_text, row_key
-from latchin_paths import APP_ROOT
+from latchin_paths import queue_path_for_laptop
 
 
 ACCOUNTS = ('seema', 'prabhu')
-DEFAULT_QUEUE_PATH = APP_ROOT / 'LATCH DATA.xlsx'
+DEFAULT_QUEUE_PATH = queue_path_for_laptop()
 QUEUE_HEADERS = ('FSN', 'SIZE', 'BRAND', 'VERTICAL', 'SEEMA', 'PRABHU')
 SKU_HEADERS = ('SKU_SEEMA','SKU_PRABHU')
 

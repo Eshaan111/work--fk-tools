@@ -206,6 +206,13 @@ class QueueUiTests(unittest.TestCase):
                     style=ttk.Style(root)
                     self.assertEqual(style.lookup('Sidebar.TFrame','background'),'#17352d')
                     self.assertIn('27',str(style.lookup('Hero.TLabel','font')))
+                    computer=next(w for w in widgets if isinstance(w,ttk.Combobox) and 'ASUS' in w.cget('values'))
+                    computer.set('HP')
+                    computer.event_generate('<<ComboboxSelected>>')
+                    self.assertEqual(tree.get_children(),())
+                    self.assertEqual(str(start.cget('state')),'disabled')
+                    queue_entry=next(w for w in widgets if isinstance(w,ttk.Entry) and w.get().endswith('LATCH DATA.xlsx'))
+                    self.assertEqual(Path(queue_entry.get()),Path('G:/Other computers/My Laptop/work-mom/LISTING IMAGES AUTOMATED/LATCH DATA.xlsx'))
                     checked.append(True)
                 except Exception as exc:
                     errors.append(exc)
