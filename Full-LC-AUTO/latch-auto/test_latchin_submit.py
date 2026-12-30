@@ -114,11 +114,21 @@ class SubmitRetryTests(unittest.TestCase):
             self.edit.assert_not_called()
             self.assertEqual(self.click.call_count,1)
 
-    def test_equal_or_higher_than_existing_mrp_is_not_a_downgrade(self):
+    def test_equal_or_higher_recommended_mrp_is_applied_and_retried(self):
         for current in ('1351','1000'):
-            result = self.run_case([self.error()],current=current)
-            self.assertEqual(result.state,'blocked')
-            self.edit.assert_not_called()
+            with self.subTest(current=current):
+                result = self.run_case([self.error(),('success',None)],current=current)
+                self.assertTrue(result.success_confirmed)
+                self.assertEqual(result.submits,2)
+                self.edit.assert_called_once()
+                self.assertEqual(self.edit.call_args.args[1],Decimal('1351'))
+
+    def test_trace_example_can_raise_mrp_from_1499_to_2465(self):
+        result=self.run_case([self.error('2465'),('success',None)],current='1499',selling='459')
+        self.assertEqual(result.adjusted_mrp,Decimal('2465'))
+        self.assertTrue(result.success_confirmed)
+        self.assertEqual(self.click.call_count,2)
+        self.read.assert_called_once()
 
     def test_unparseable_error_never_changes_any_field(self):
         result = self.run_case([self.error(None)])

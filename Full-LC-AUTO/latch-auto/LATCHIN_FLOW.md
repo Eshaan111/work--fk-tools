@@ -100,7 +100,7 @@ skipped. An edited FSN, size, brand or vertical requires reloading the queue.
 submits the current form, checks the error immediately after
 the MRP field wrapper, and extracts the allowed amount. The adjacent selling-price/discount
 error is never used as the MRP limit. A correction must be above the live selling price and
-below the current MRP. Only MRP is edited; Submit is retried at most once. No full refill,
+valid regardless of whether it raises or lowers the current MRP. Only MRP is edited; Submit is retried at most once. No full refill,
 navigation, modal close, new SKU, or input-template change occurs during that correction.
 
 `detect_listing_success` requires a visible React modal with the title

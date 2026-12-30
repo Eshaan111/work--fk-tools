@@ -202,11 +202,8 @@ def submit_with_mrp_retry(driver, success_detector: Callable | None = detect_lis
     if amount is None:
         return SubmitResult('blocked', False, 1, message=f'Could not extract one unambiguous allowed MRP from the MRP field error: {error.message}')
     selling = read_price(driver, 'flipkart_selling_price', timeout)
-    current = read_price(driver, 'mrp', timeout)
     if amount <= selling:
         return SubmitResult('blocked', False, 1, message=f'Allowed MRP {amount} must be greater than selling price {selling}; nothing changed.')
-    if amount >= current:
-        return SubmitResult('blocked', False, 1, message=f'Allowed MRP {amount} is not below current MRP {current}; nothing changed.')
     if stop_requested is not None and stop_requested():
         return SubmitResult('stopped', False, 1, message='Stopped before the MRP correction and retry; DONE is unchanged.')
     step(f'correct_mrp:{amount}')

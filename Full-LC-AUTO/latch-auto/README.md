@@ -27,8 +27,9 @@ must be present when running on that computer.
 The separate `run_latchin_demo.bat` uses ASUS / seema and A/1 demonstration values.
 
 The program fills and submits every pending account task automatically.
-If the MRP field reports an allowed price above the selling price and below the current
-MRP, it changes only MRP and retries Submit once. A visible **Listing added successfully**
+If the MRP field reports an allowed price above the selling price, it changes only
+MRP and retries Submit once, whether the recommendation raises or lowers the current MRP.
+A visible **Listing added successfully**
 modal with **Go to My Listings** confirms success. Only then is the matching account
 cell saved as DONE in `LATCH DATA.xlsx`. Other account cells and the input template
 are preserved. It closes that success popup and proceeds to the next pending task,
