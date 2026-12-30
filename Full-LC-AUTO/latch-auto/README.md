@@ -37,7 +37,11 @@ reuse the entered SKU. Failed or unconfirmed tasks write neither DONE nor SKU.
 Already-DONE rows are skipped; a missing SKU from an older run is not guessed.
 
 Every FSN task opens and switches to a new tab in that account's Firefox session.
-Earlier task tabs remain open until that account's browser session ends.
+After confirmed completion is saved, the task tab closes following a three-second
+cooldown, then the next task opens its own tab. Failed tabs remain open for inspection.
+SKUs retain the random seven-character code and end in a readable tag, such as
+`_WB34` for WHITE BAGGY 34 or `_GR34` for GREY BAGGY 34. Other codes are IB (ICE BAGGY),
+BB (BLACK BAGGY), BE (BEIGE BAGGY), BS (BLACK STRAIGHT), and WS (WHITE STRAIGHT).
 
 An additional completion path handles an existing variant: after the 30-second
 Start Selling wait, the visible variant lightbox must show exactly

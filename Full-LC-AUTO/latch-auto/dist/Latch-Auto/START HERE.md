@@ -8,7 +8,9 @@ seller account profiles must already be present on the computer.
 3. Select the computer and account, click **Load queue**, then **Start automatic latching**.
 4. The queue fills, submits, checks success, saves the matching account, and advances.
 
-Every FSN task opens a fresh tab. The browser session is reused for the same
+Every FSN task opens a fresh tab. Completed tabs close after a three-second cooldown.
+SKUs end with a readable vertical/size tag, such as `_WB34` or `_GR34`, after the random code.
+The browser session is reused for the same
 account. Failed tasks pause with Firefox open; inspect **Error details** and use
 **Open run trace**, then click **Stop / close browser** to end the run.
 

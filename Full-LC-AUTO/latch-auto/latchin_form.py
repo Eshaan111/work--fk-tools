@@ -62,12 +62,23 @@ def generate_sku_suffix() -> str:
     return "".join(characters)
 
 
+VERTICAL_SKU_CODES = {'ICE BAGGY': 'IB', 'BLACK BAGGY': 'BB', 'BEIGE BAGGY': 'BE',
+                      'BLACK STRAIGHT': 'BS', 'WHITE STRAIGHT': 'WS', 'WHITE BAGGY': 'WB', 'GREY BAGGY': 'GR'}
+
+
+def sku_readable_tag(vertical: str, size: str) -> str:
+    vertical, size = row_key(vertical, size)
+    if vertical not in VERTICAL_SKU_CODES or not re.fullmatch(r'\d{2}', size):
+        raise ValueError(f'Cannot create SKU tag for vertical {vertical!r}, size {size!r}.')
+    return '_' + VERTICAL_SKU_CODES[vertical] + size
+
+
 def prepare_fill_values(values: dict[str, str]) -> dict[str, str]:
     """Preserve the cached/Excel base SKU; generate one suffix for this fill."""
     prepared = dict(values)
     base_sku = prepared.get("sku_id", "").strip()
     if base_sku:
-        prepared["sku_id"] = base_sku + generate_sku_suffix()
+        prepared["sku_id"] = base_sku + generate_sku_suffix() + prepared.get('_sku_tag', '')
     return prepared
 
 

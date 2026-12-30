@@ -27,6 +27,7 @@ class AutomaticQueueTests(unittest.TestCase):
         self.write=Mock()
         self.close=Mock()
         self.existing_write=Mock()
+        self.finish_tab=Mock()
         self.drivers=[Mock(),Mock()]
         self.factory=Mock(side_effect=self.drivers)
 
@@ -36,7 +37,7 @@ class AutomaticQueueTests(unittest.TestCase):
             return run_automatic_queue(self.tasks,Path('queue.xlsx'),Path('inputs.xlsx'),
                 {'seema':Path('s'),'prabhu':Path('p')},self.emit,self.stop,
                 self.factory,self.execute,self.submit,self.write,self.close,on_failure=on_failure,
-                existing_writer=self.existing_write)
+                existing_writer=self.existing_write,tab_finisher=self.finish_tab)
 
     def test_confirmed_existing_variant_saves_done_without_submit_and_advances(self):
         self.execute.side_effect = [VariantAlreadyExists('Variant already created.'), self.execute.return_value,
@@ -74,6 +75,26 @@ class AutomaticQueueTests(unittest.TestCase):
         for function in (self.execute,self.submit,self.write,self.close):
             self.assertEqual(function.call_count,4)
         self.assertEqual(result.halt_reason,'')
+        self.assertEqual(self.finish_tab.call_count,4)
+
+    def test_queue_attaches_the_current_vertical_and_size_tag_before_real_flow(self):
+        with patch('latchin_queue.run_latchin_flow', self.execute):
+            self.run_queue()
+        self.assertEqual([c.args[3]['_sku_tag'] for c in self.execute.call_args_list],
+                         ['_WB28','_WB30','_WB28','_WB30'])
+
+    def test_cleanup_failure_halts_after_done_save_without_resubmitting(self):
+        self.finish_tab.side_effect=RuntimeError('tab failed')
+        summary=self.run_queue()
+        self.assertEqual(summary.completed,1)
+        self.assertIn('completed tab could not be closed',summary.halt_reason)
+        self.write.assert_called_once()
+        self.submit.assert_called_once()
+
+    def test_failed_form_never_closes_a_task_tab(self):
+        self.execute.side_effect=ValueError('field missing')
+        self.run_queue()
+        self.finish_tab.assert_not_called()
 
     def test_each_task_saves_done_before_closing_and_before_starting_next(self):
         calls=Mock()

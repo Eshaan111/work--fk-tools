@@ -15,7 +15,7 @@ from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.firefox.service import Service
 
 from latchin_automation import PROJECT_ROOT, VariantAlreadyExists, load_profiles, run_latchin_flow
-from latchin_form import EXCEL_INPUT_CACHE, TEMPLATE_PATH
+from latchin_form import EXCEL_INPUT_CACHE, TEMPLATE_PATH, sku_readable_tag
 from latchin_jobs import ACCOUNTS, DEFAULT_QUEUE_PATH, QUEUE_INPUT_CACHE, build_plan, mark_task_done, mark_task_already_exists, refresh_task
 from latchin_submit import close_success_popup, submit_with_mrp_retry
 from latchin_trace import RunTrace
@@ -69,11 +69,23 @@ class RunSummary:
     halt_reason: str = ''
 
 
+def finish_completed_tab(driver, stop):
+    """Keep an anchor tab so closing work never ends the account session."""
+    completed_handle = driver.current_window_handle
+    remaining = [handle for handle in driver.window_handles if handle != completed_handle]
+    if not remaining:
+        raise RuntimeError('No anchor tab remains; completed tab was left open for inspection.')
+    stop.wait(3)
+    driver.switch_to.window(completed_handle)
+    driver.close()
+    driver.switch_to.window(remaining[0])
+
+
 def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
                         driver_factory=create_firefox, execute=run_latchin_flow,
                         submitter=submit_with_mrp_retry, done_writer=mark_task_done,
                         popup_closer=close_success_popup, on_failure=None,
-                        existing_writer=mark_task_already_exists):
+                        existing_writer=mark_task_already_exists, tab_finisher=finish_completed_tab):
     """Fill, submit, save DONE, close success, and advance without manual input."""
     driver = None
     active_account = None
@@ -119,7 +131,9 @@ def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
             try:
                 progress=lambda step:emit('step',current,step)
                 if execute is run_latchin_flow:
-                    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+                    values = dict(current.values)
+                    values['_sku_tag'] = sku_readable_tag(current.row.vertical, current.row.size)
+                    result = execute(driver, current.row.fsn, current.row.size, values,progress=progress)
                 else:
                     result = execute(driver, current.row.fsn, current.row.size, dict(current.values))
                 entered_sku=getattr(result,'entered_sku','')
@@ -137,8 +151,13 @@ def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
                     break
                 completed += 1
                 emit('already_exists', current, str(exc))
-                # The next task opens its own tab; this task needs no submit
-                # or newly generated SKU.
+                try:
+                    emit('step', current, 'completed_tab_cooldown_3_seconds')
+                    tab_finisher(driver, stop)
+                except Exception as close_error:
+                    halt_reason = f'DONE is saved, but the completed tab could not be closed: {close_error}'
+                    failure('popup_error', current, halt_reason, close_error)
+                    break
                 continue
             except Exception as exc:
                 failed += 1
@@ -181,6 +200,13 @@ def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
                 failure('popup_error', task, halt_reason, exc)
                 break
             emit('popup_closed', task, None)
+            try:
+                emit('step', current, 'completed_tab_cooldown_3_seconds')
+                tab_finisher(driver, stop)
+            except Exception as exc:
+                halt_reason = f'DONE is saved, but the completed tab could not be closed: {exc}'
+                failure('popup_error', current, halt_reason, exc)
+                break
     finally:
         if driver is not None:
             try:
