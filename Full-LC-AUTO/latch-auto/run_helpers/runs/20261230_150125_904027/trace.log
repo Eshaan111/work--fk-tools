@@ -1,0 +1,99 @@
+2026-12-30T09:31:25.905003+00:00 [RUN_CONFIG] [starting] 
+{'queue': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\LATCH DATA.xlsx', 'inputs': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\Latchin-input-template.xlsx', 'computer': 'ASUS', 'accounts': ('prabhu',)}
+2026-12-30T09:31:25.907266+00:00 [STARTING] [starting] prabhu / JEAHJGX5FSRTAVUX / 28
+2026-12-30T09:31:25.908661+00:00 [STEP] [read_queue_and_inputs] prabhu / JEAHJGX5FSRTAVUX / 28
+read_queue_and_inputs
+2026-12-30T09:31:25.909243+00:00 [STEP] [open_account_browser] prabhu / JEAHJGX5FSRTAVUX / 28
+open_account_browser
+2026-12-30T09:31:30.295540+00:00 [STEP] [open_product] prabhu / JEAHJGX5FSRTAVUX / 28
+open_product
+2026-12-30T09:31:34.943586+00:00 [STEP] [check_add_variant] prabhu / JEAHJGX5FSRTAVUX / 28
+check_add_variant
+2026-12-30T09:31:34.966437+00:00 [STEP] [read_product_title] prabhu / JEAHJGX5FSRTAVUX / 28
+read_product_title
+2026-12-30T09:31:34.981766+00:00 [STEP] [click_add_variant] prabhu / JEAHJGX5FSRTAVUX / 28
+click_add_variant
+2026-12-30T09:31:35.116875+00:00 [STEP] [read_brand_sizes] prabhu / JEAHJGX5FSRTAVUX / 28
+read_brand_sizes
+2026-12-30T09:31:36.655256+00:00 [STEP] [click_brand_size] prabhu / JEAHJGX5FSRTAVUX / 28
+click_brand_size
+2026-12-30T09:31:36.748974+00:00 [STEP] [click_start_selling] prabhu / JEAHJGX5FSRTAVUX / 28
+click_start_selling
+2026-12-30T09:31:49.897703+00:00 [ERROR] [click_start_selling] prabhu / JEAHJGX5FSRTAVUX / 28
+Message: Failed to decode response from marionette
+
+2026-12-30T09:31:49.923159+00:00 [FAILURE_TRACE] [click_start_selling] prabhu / JEAHJGX5FSRTAVUX / 28
+Step: click_start_selling
+Account: prabhu
+FSN: JEAHJGX5FSRTAVUX
+Size: 28
+
+Message: Failed to decode response from marionette
+
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 115, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 275, in run_latchin_flow
+    click_start_selling(driver)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 211, in click_start_selling
+    link = WebDriverWait(driver, timeout).until(locate)
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 194, in locate
+    for link in browser.find_elements(By.CSS_SELECTOR, selector):
+                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\webdriver.py", line 930, in find_elements
+    return self.execute(Command.FIND_ELEMENTS, {"using": by, "value": value})["value"] or []
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\webdriver.py", line 492, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.WebDriverException: Message: Failed to decode response from marionette
+
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_150125_904027\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_150125_904027\001_prabhu_row2
+
+2026-12-30T09:31:49.923690+00:00 [PAUSED] [click_start_selling] prabhu / JEAHJGX5FSRTAVUX / 28
+Step: click_start_selling
+Account: prabhu
+FSN: JEAHJGX5FSRTAVUX
+Size: 28
+
+Message: Failed to decode response from marionette
+
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 115, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 275, in run_latchin_flow
+    click_start_selling(driver)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 211, in click_start_selling
+    link = WebDriverWait(driver, timeout).until(locate)
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 194, in locate
+    for link in browser.find_elements(By.CSS_SELECTOR, selector):
+                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\webdriver.py", line 930, in find_elements
+    return self.execute(Command.FIND_ELEMENTS, {"using": by, "value": value})["value"] or []
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\webdriver.py", line 492, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.WebDriverException: Message: Failed to decode response from marionette
+
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_150125_904027\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_150125_904027\001_prabhu_row2
+
+Firefox stays open. Click Stop / close browser when you have finished inspecting the error.
+2026-12-30T09:31:52.936162+00:00 [FINISHED] [click_start_selling] 
+{'completed': 0, 'failed': 1, 'skipped': 0, 'stopped': True, 'halt_reason': ''}

@@ -1,0 +1,33 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {Workbook, SpreadsheetFile, FileBlob} from '@oai/artifact-tool';
+
+const here=path.dirname(fileURLToPath(import.meta.url));
+const outputDir=path.resolve(here,'../..');
+await fs.mkdir(outputDir,{recursive:true});
+const workbook=Workbook.create({defaultFont:'Helvetica Neue'});
+const sheet=workbook.worksheets.add('QFSN vertical mapping');
+sheet.getRange('A1:C1').values=[['FSN','Vertical','Done']];
+sheet.getRange('A1:C11').format.font={name:'Helvetica Neue',size:10,color:'#1F2937'};
+sheet.getRange('A1:C11').format.rowHeight=24;
+sheet.getRange('A1:A11').format.columnWidth=26;
+sheet.getRange('B1:B11').format.columnWidth=26;
+sheet.getRange('C1:C11').format.columnWidth=18;
+sheet.getRange('A2:B11').setNumberFormat('@');
+sheet.getRange('A1:C1').format={fill:'#E5E7EB',font:{bold:true,size:10},rowHeight:28,horizontalAlignment:'center',verticalAlignment:'center'};
+sheet.getRange('C2:C11').setNumberFormat('0');
+const table=sheet.tables.add('A1:C11',true,'QFSNVerticalMapping');
+table.showFilterButton=true;
+table.style='TableStyleLight1';
+sheet.freezePanes.freezeRows(1);
+workbook.recalculate();
+const target=path.join(outputDir,'QFSN vertical mapping.xlsx');
+await (await SpreadsheetFile.exportXlsx(workbook)).save(target);
+const saved=await SpreadsheetFile.importXlsx(await FileBlob.load(target));
+const savedSheet=saved.worksheets.getItem('QFSN vertical mapping');
+if(JSON.stringify(savedSheet.getRange('A1:C1').values)!==JSON.stringify([['FSN','Vertical','Done']]))
+  throw new Error('Saved headers do not match the requested three columns.');
+const image=await workbook.render({sheetName:sheet.name,range:'A1:C11',scale:1.5,format:'png'});
+await fs.writeFile(path.join(here,'queue-preview.png'),new Uint8Array(await image.arrayBuffer()));
+console.log(target);

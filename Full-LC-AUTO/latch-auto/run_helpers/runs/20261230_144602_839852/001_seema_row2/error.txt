@@ -1,0 +1,31 @@
+Step: fill:importer_details
+Account: seema
+FSN: JEAHJGX5FSRTAVUX
+Size: 28
+
+Importer Details: field did not become editable within 30 seconds.
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 272, in fill_latchin_form
+    control = wait_for_field(driver, field, timeout)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 234, in wait_for_field
+    return WebDriverWait(driver, timeout).until(locate)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 115, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 278, in run_latchin_flow
+    filled = fill_latchin_form(driver, values,progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 296, in fill_latchin_form
+    raise ValueError(f"{field['label']}: field did not become editable within {timeout:g} seconds.") from exc
+ValueError: Importer Details: field did not become editable within 30 seconds.
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_144602_839852\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_144602_839852\001_seema_row2

@@ -1,0 +1,14 @@
+{
+  "event": "error",
+  "step": "fill:procurement_type",
+  "message": "Procurement type: option 'express' is unavailable.",
+  "account": "seema",
+  "row": 2,
+  "fsn": "JEAHJGX5FSRTAVUX",
+  "size": "28",
+  "vertical": "WHITE BAGGY",
+  "brand": "WearWorld",
+  "exception_type": "ValueError",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_queue.py\", line 115, in run_automatic_queue\n    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_automation.py\", line 278, in run_latchin_flow\n    filled = fill_latchin_form(driver, values,progress=progress)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_form.py\", line 255, in fill_latchin_form\n    raise ValueError(f\"{field['label']}: option {value!r} is unavailable.\")\nValueError: Procurement type: option 'express' is unavailable.\n",
+  "url": "https://seller.flipkart.com/index.html#dashboard/listings/product/na?fsn=JEAHJGX5FSRTAVUX&marketPlaceFilter=FLIPKART"
+}

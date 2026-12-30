@@ -1,0 +1,84 @@
+2026-12-30T09:08:44.883016+00:00 [RUN_CONFIG] [starting] 
+{'queue': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\LATCH DATA.xlsx', 'inputs': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\Latchin-input-template.xlsx', 'computer': 'ASUS', 'accounts': ('seema',)}
+2026-12-30T09:08:44.885325+00:00 [STARTING] [starting] seema / JEAHJGX5FSRTAVUX / 28
+2026-12-30T09:08:44.886012+00:00 [STEP] [read_queue_and_inputs] seema / JEAHJGX5FSRTAVUX / 28
+read_queue_and_inputs
+2026-12-30T09:08:44.886746+00:00 [STEP] [open_account_browser] seema / JEAHJGX5FSRTAVUX / 28
+open_account_browser
+2026-12-30T09:08:49.538282+00:00 [STEP] [open_product] seema / JEAHJGX5FSRTAVUX / 28
+open_product
+2026-12-30T09:08:52.894699+00:00 [STEP] [check_add_variant] seema / JEAHJGX5FSRTAVUX / 28
+check_add_variant
+2026-12-30T09:08:52.919864+00:00 [STEP] [read_product_title] seema / JEAHJGX5FSRTAVUX / 28
+read_product_title
+2026-12-30T09:08:52.936794+00:00 [STEP] [click_add_variant] seema / JEAHJGX5FSRTAVUX / 28
+click_add_variant
+2026-12-30T09:08:53.081367+00:00 [STEP] [read_brand_sizes] seema / JEAHJGX5FSRTAVUX / 28
+read_brand_sizes
+2026-12-30T09:08:54.627310+00:00 [STEP] [click_brand_size] seema / JEAHJGX5FSRTAVUX / 28
+click_brand_size
+2026-12-30T09:08:54.725806+00:00 [STEP] [click_start_selling] seema / JEAHJGX5FSRTAVUX / 28
+click_start_selling
+2026-12-30T09:08:54.800850+00:00 [STEP] [wait_for_latch_form] seema / JEAHJGX5FSRTAVUX / 28
+wait_for_latch_form
+2026-12-30T09:08:55.318049+00:00 [STEP] [fill_form] seema / JEAHJGX5FSRTAVUX / 28
+fill_form
+2026-12-30T09:08:55.319176+00:00 [STEP] [fill:sku_id] seema / JEAHJGX5FSRTAVUX / 28
+fill:sku_id
+2026-12-30T09:08:55.922484+00:00 [STEP] [fill:listing_status] seema / JEAHJGX5FSRTAVUX / 28
+fill:listing_status
+2026-12-30T09:08:56.071288+00:00 [STEP] [fill:mrp] seema / JEAHJGX5FSRTAVUX / 28
+fill:mrp
+2026-12-30T09:08:56.237906+00:00 [STEP] [fill:flipkart_selling_price] seema / JEAHJGX5FSRTAVUX / 28
+fill:flipkart_selling_price
+2026-12-30T09:08:56.399344+00:00 [STEP] [fill:minimum_order_quantity] seema / JEAHJGX5FSRTAVUX / 28
+fill:minimum_order_quantity
+2026-12-30T09:08:56.503312+00:00 [STEP] [fill:service_profile] seema / JEAHJGX5FSRTAVUX / 28
+fill:service_profile
+2026-12-30T09:08:56.612112+00:00 [STEP] [fill:procurement_type] seema / JEAHJGX5FSRTAVUX / 28
+fill:procurement_type
+2026-12-30T09:08:56.648909+00:00 [ERROR] [fill:procurement_type] seema / JEAHJGX5FSRTAVUX / 28
+Procurement type: option 'express' is unavailable.
+2026-12-30T09:08:56.733733+00:00 [FAILURE_TRACE] [fill:procurement_type] seema / JEAHJGX5FSRTAVUX / 28
+Step: fill:procurement_type
+Account: seema
+FSN: JEAHJGX5FSRTAVUX
+Size: 28
+
+Procurement type: option 'express' is unavailable.
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 115, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 278, in run_latchin_flow
+    filled = fill_latchin_form(driver, values,progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 255, in fill_latchin_form
+    raise ValueError(f"{field['label']}: option {value!r} is unavailable.")
+ValueError: Procurement type: option 'express' is unavailable.
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_143844_879963\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_143844_879963\001_seema_row2
+
+2026-12-30T09:08:56.734190+00:00 [PAUSED] [fill:procurement_type] seema / JEAHJGX5FSRTAVUX / 28
+Step: fill:procurement_type
+Account: seema
+FSN: JEAHJGX5FSRTAVUX
+Size: 28
+
+Procurement type: option 'express' is unavailable.
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 115, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 278, in run_latchin_flow
+    filled = fill_latchin_form(driver, values,progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 255, in fill_latchin_form
+    raise ValueError(f"{field['label']}: option {value!r} is unavailable.")
+ValueError: Procurement type: option 'express' is unavailable.
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_143844_879963\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_143844_879963\001_seema_row2
+
+Firefox stays open. Click Stop / close browser when you have finished inspecting the error.
+2026-12-30T09:10:23.625924+00:00 [FINISHED] [fill:procurement_type] 
+{'completed': 0, 'failed': 1, 'skipped': 0, 'stopped': True, 'halt_reason': ''}

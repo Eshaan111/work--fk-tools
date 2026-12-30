@@ -1,0 +1,14 @@
+{
+  "event": "error",
+  "step": "fill:importer_details",
+  "message": "Importer Details: field did not become editable within 30 seconds.",
+  "account": "seema",
+  "row": 2,
+  "fsn": "JEAHJGX5FSRTAVUX",
+  "size": "28",
+  "vertical": "WHITE BAGGY",
+  "brand": "WearWorld",
+  "exception_type": "ValueError",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_form.py\", line 272, in fill_latchin_form\n    control = wait_for_field(driver, field, timeout)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_form.py\", line 234, in wait_for_field\n    return WebDriverWait(driver, timeout).until(locate)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\selenium\\webdriver\\support\\wait.py\", line 121, in until\n    raise TimeoutException(message, screen, stacktrace)\nselenium.common.exceptions.TimeoutException: Message: \n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_queue.py\", line 115, in run_automatic_queue\n    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_automation.py\", line 278, in run_latchin_flow\n    filled = fill_latchin_form(driver, values,progress=progress)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_form.py\", line 296, in fill_latchin_form\n    raise ValueError(f\"{field['label']}: field did not become editable within {timeout:g} seconds.\") from exc\nValueError: Importer Details: field did not become editable within 30 seconds.\n",
+  "url": "https://seller.flipkart.com/index.html#dashboard/listings/product/na?fsn=JEAHJGX5FSRTAVUX&marketPlaceFilter=FLIPKART"
+}

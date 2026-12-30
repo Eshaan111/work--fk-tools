@@ -1,0 +1,207 @@
+"""Optional hidden-window check of the actual queue Load button and task table."""
+
+import os
+from pathlib import Path
+import threading
+import time
+import tkinter as tk
+from tkinter import ttk
+import unittest
+from unittest.mock import Mock, patch
+
+import latchin_queue
+from latchin_jobs import QueueInputs, QueueRow
+from test_latchin_form import example_values
+
+
+def clean_root_callbacks(root):
+    original_destroy=root.destroy
+    def destroy():
+        for callback in root.tk.call('after','info'):
+            root.after_cancel(callback)
+        original_destroy()
+    root.destroy=destroy
+    return root
+
+
+@unittest.skipUnless(os.getenv('LATCHIN_UI_TEST') == '1', 'Opt-in native Tkinter UI test')
+class QueueUiTests(unittest.TestCase):
+    def test_failure_text_remains_visible_and_worker_waits_until_stop(self):
+        original_tk=tk.Tk; errors=[]; checked=[]; completed=[]
+        data=QueueInputs(Path('queue.xlsx'),'Sheet1',(
+            QueueRow(2,'JEAHJGX5FSRTAVUX','28','WearWorld','WHITE BAGGY',False,True),
+        ))
+        inputs=Mock();inputs.get_row.return_value=example_values()
+        trace=Mock()
+        trace.failure.return_value='Step: fill:mrp\nValueError: MRP field missing\nTrace: fixture trace.log'
+        def children(widget):
+            return [item for child in widget.winfo_children() for item in [child,*children(child)]]
+        def fake_run(tasks,source,template,profiles,emit,stop,**options):
+            task=tasks[0]
+            emit('error',task,'MRP field missing')
+            options['on_failure'](Mock(),task,'error','MRP field missing',ValueError('MRP field missing'))
+            completed.append(True)
+            return latchin_queue.RunSummary(0,1,0,True)
+        def make_root():
+            root=clean_root_callbacks(original_tk());root.withdraw();deadline=time.monotonic()+8
+            def tick(stage=0):
+                try:
+                    widgets=children(root)
+                    start=next(w for w in widgets if isinstance(w,ttk.Button) and w.cget('text')=='Start automatic latching')
+                    stop=next(w for w in widgets if isinstance(w,ttk.Button) and w.cget('text')=='Stop / close browser')
+                    text=next(w for w in widgets if isinstance(w,tk.Text)).get('1.0','end')
+                    tree=next(w for w in widgets if isinstance(w,ttk.Treeview))
+                    if stage==0 and tree.get_children() and str(start.cget('state'))=='normal':
+                        start.invoke();root.after(50,lambda:tick(1));return
+                    if stage==1 and 'Firefox stays open' in text:
+                        self.assertIn('MRP field missing',text)
+                        self.assertIn('fill:mrp',text)
+                        self.assertEqual(str(start.cget('state')),'disabled')
+                        self.assertEqual(completed,[])
+                        checked.append(True)
+                        stop.invoke();root.after(50,lambda:tick(2));return
+                    if stage==2 and completed and str(start.cget('state'))=='normal':
+                        self.assertIn('MRP field missing',text)
+                        root.destroy();return
+                    if time.monotonic()>deadline:raise AssertionError('Error was not held visibly until Stop.')
+                    root.after(50,lambda:tick(stage))
+                except Exception as exc:
+                    errors.append(exc)
+                    for button in children(root):
+                        if isinstance(button,ttk.Button) and button.cget('text')=='Stop / close browser':button.invoke()
+                    root.destroy()
+            def load():
+                next(w for w in children(root) if isinstance(w,ttk.Button) and w.cget('text')=='Load queue').invoke()
+                root.after(50,tick)
+            root.after(20,load)
+            return root
+        profiles={f'ASUS / {account}':Path.cwd() for account in ('seema','prabhu')}
+        with patch('latchin_queue.tk.Tk',side_effect=make_root), \
+             patch('latchin_queue.load_profiles',return_value=(profiles,'ASUS / seema')), \
+             patch('latchin_queue.QUEUE_INPUT_CACHE.load',return_value=data), \
+             patch('latchin_queue.EXCEL_INPUT_CACHE.load',return_value=inputs), \
+             patch('latchin_queue.run_automatic_queue',side_effect=fake_run), \
+             patch('latchin_queue.RunTrace',return_value=trace):
+            latchin_queue.main()
+        if errors:raise errors[0]
+        self.assertEqual(checked,[True])
+
+    def test_start_button_runs_automatic_queue_and_returns_to_idle_without_next(self):
+        original_tk=tk.Tk
+        errors=[]; checked=[]
+        data=QueueInputs(Path('queue.xlsx'),'Sheet1',(
+            QueueRow(2,'JEAHJGX5FSRTAVUX','28','WearWorld','WHITE BAGGY',False,True),
+        ))
+        inputs=Mock(); inputs.get_row.return_value=example_values()
+        def children(widget):
+            return [item for child in widget.winfo_children() for item in [child,*children(child)]]
+        def fake_run(tasks,source,template,profiles,emit,stop,**options):
+            task=tasks[0]
+            emit('starting',task,None)
+            emit('filled',task,Mock(title='Jeans',filled_fields=('SKU',)))
+            emit('submitting',task,None)
+            emit('completed',task,Mock(success_confirmed=True))
+            emit('popup_closed',task,None)
+            return latchin_queue.RunSummary(1,0,0,False)
+        auto=Mock(side_effect=fake_run)
+        def make_root():
+            root=clean_root_callbacks(original_tk()); root.withdraw(); deadline=time.monotonic()+8
+            def tick(started=False):
+                try:
+                    widgets=children(root)
+                    tree=next(w for w in widgets if isinstance(w,ttk.Treeview))
+                    start=next(w for w in widgets if isinstance(w,ttk.Button) and w.cget('text')=='Start automatic latching')
+                    if not started and tree.get_children() and str(start.cget('state'))=='normal':
+                        start.invoke(); root.after(50,lambda:tick(True)); return
+                    if started and tree.get_children() and str(tree.set(tree.get_children()[0],'state')).startswith('DONE') and str(start.cget('state'))=='normal':
+                        checked.append(True); root.destroy(); return
+                    if time.monotonic()>deadline:raise AssertionError('Automatic Start did not complete without a Next action.')
+                    root.after(50,lambda:tick(started))
+                except Exception as exc:
+                    errors.append(exc);root.destroy()
+            def load():
+                next(w for w in children(root) if isinstance(w,ttk.Button) and w.cget('text')=='Load queue').invoke()
+                root.after(50,tick)
+            root.after(20,load)
+            return root
+        profiles={f'ASUS / {account}':Path.cwd() for account in ('seema','prabhu')}
+        with patch('latchin_queue.tk.Tk',side_effect=make_root), \
+             patch('latchin_queue.load_profiles',return_value=(profiles,'ASUS / seema')), \
+             patch('latchin_queue.QUEUE_INPUT_CACHE.load',return_value=data), \
+             patch('latchin_queue.EXCEL_INPUT_CACHE.load',return_value=inputs), \
+             patch('latchin_queue.run_automatic_queue',auto), \
+             patch('latchin_queue.RunTrace'):
+            latchin_queue.main()
+        if errors:raise errors[0]
+        self.assertEqual(checked,[True]);auto.assert_called_once()
+
+    def test_load_button_shows_only_pending_account_and_enables_start(self):
+        original_tk = tk.Tk
+        errors = []
+        checked = []
+        data = QueueInputs(Path('queue.xlsx'), 'Sheet1', (
+            QueueRow(2,'JEAHJGX5FSRTAVUX','28','WearWorld','WHITE BAGGY',False,True),
+        ))
+        inputs = Mock()
+        inputs.get_row.return_value = example_values()
+
+        def children(widget):
+            result = []
+            for child in widget.winfo_children():
+                result.append(child)
+                result.extend(children(child))
+            return result
+
+        def make_root():
+            root = clean_root_callbacks(original_tk())
+            root.withdraw()
+            deadline = time.monotonic()+8
+
+            def inspect():
+                try:
+                    widgets = children(root)
+                    tree = next(w for w in widgets if isinstance(w,ttk.Treeview))
+                    if not tree.get_children():
+                        if time.monotonic() < deadline:
+                            root.after(50,inspect)
+                            return
+                        raise AssertionError('Load did not populate the queue table within 8 seconds.')
+                    self.assertEqual(len(tree.get_children()),1)
+                    values = tree.item(tree.get_children()[0],'values')
+                    self.assertEqual(values[1],'SEEMA')
+                    self.assertEqual(values[4],'WHITE BAGGY')
+                    start = next(w for w in widgets if isinstance(w,ttk.Button) and w.cget('text')=='Start automatic latching')
+                    self.assertEqual(str(start.cget('state')),'normal')
+                    buttons = [w.cget('text') for w in widgets if isinstance(w,ttk.Button)]
+                    self.assertNotIn('Next task (leave NOT DONE)',buttons)
+                    self.assertNotIn('Submit + MRP check',buttons)
+                    checked.append(True)
+                except Exception as exc:
+                    errors.append(exc)
+                root.destroy()
+
+            def load():
+                try:
+                    button = next(w for w in children(root) if isinstance(w,ttk.Button) and w.cget('text')=='Load queue')
+                    button.invoke()
+                    root.after(50,inspect)
+                except Exception as exc:
+                    errors.append(exc)
+                    root.destroy()
+
+            root.after(20,load)
+            return root
+
+        profiles = {f'ASUS / {account}':Path.cwd() for account in ('seema','prabhu')}
+        with patch('latchin_queue.tk.Tk',side_effect=make_root), \
+             patch('latchin_queue.load_profiles',return_value=(profiles,'ASUS / seema')), \
+             patch('latchin_queue.QUEUE_INPUT_CACHE.load',return_value=data), \
+             patch('latchin_queue.EXCEL_INPUT_CACHE.load',return_value=inputs):
+            latchin_queue.main()
+        if errors:
+            raise errors[0]
+        self.assertEqual(checked,[True])
+
+
+if __name__ == '__main__':
+    unittest.main()

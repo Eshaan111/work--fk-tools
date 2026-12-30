@@ -1,0 +1,78 @@
+# Latch Auto
+
+This folder contains the latching program, its Excel workbooks, configuration,
+launchers, tests, and support files. You can move the whole folder later.
+
+## Run
+
+1. Open `run_latchin_automation.bat`.
+2. Select the computer and account, then click **Load queue**.
+3. Click **Start automatic latching**.
+
+The default files are `LATCH DATA.xlsx` and `Latchin-input-template.xlsx` beside
+the scripts. `LATCH DATA - Copy.xlsx` and `QFSN vertical mapping.xlsx` are also
+included, but are not the default queue.
+
+The separate `run_latchin_demo.bat` uses ASUS / seema and A/1 demonstration values.
+
+The program fills and submits every pending account task automatically.
+If the MRP field reports an allowed price above the selling price and below the current
+MRP, it changes only MRP and retries Submit once. A visible **Listing added successfully**
+modal with **Go to My Listings** confirms success. Only then is the matching account
+cell saved as DONE in `LATCH DATA.xlsx`. Other account cells and the input template
+are preserved. It closes that success popup and proceeds to the next pending task,
+reusing Firefox for the account. No Next or manual Submit click is needed.
+
+The queue headings are `FSN`, `SIZE`, `BRAND`, `VERTICAL`, `SEEMA`, `PRABHU`,
+`SKU_SEEMA`, and `SKU_PRABHU`. The exact SKU entered (including its generated suffix)
+is captured during filling and recorded in the trace. After confirmed success,
+DONE and that same SKU are saved together for the matching account. MRP retries
+reuse the entered SKU. Failed or unconfirmed tasks write neither DONE nor SKU.
+Already-DONE rows are skipped; a missing SKU from an older run is not guessed.
+
+Every FSN task opens and switches to a new tab in that account's Firefox session.
+Earlier task tabs remain open until that account's browser session ends.
+
+An additional completion path handles an existing variant: after the 30-second
+Start Selling wait, the visible variant lightbox must show exactly
+`Variant already created. Select another combination.` in its selection-status
+area, with no usable Start Selling or create-variant action. Only then is that
+account marked DONE. Both SKU cells are preserved, no form is submitted, and the
+queue advances to the next task. A missing button alone never marks DONE.
+Local, zonal, and national shipping fees are skipped immediately if Express hides
+them. When present, their Excel values (including zero) are filled and verified.
+Selecting India can hide Importer Details, which is then skipped. Manufacturer
+Details and Packer Details remain active and are filled from Excel.
+
+Any failure pauses the queue and keeps Firefox open for inspection. The scrollable
+error panel retains the full failure until you click **Stop / close browser** or close
+the app. No later task runs while the error is paused. An unconfirmed submission or
+failed DONE save is never automatically resubmitted. A success already confirmed when Stop is
+clicked is still saved and its popup closed before exiting.
+
+## Run traces
+
+Each run writes `run_helpers/runs/<timestamp>/trace.log` and `trace.jsonl`, recording
+steps, account, FSN, size, and results. A failure adds its full traceback, current page
+HTML, and screenshot when available. `run_helpers/last_run_error.txt` holds the latest
+failure. **Open run trace** opens the current or most recent log. Double-clicking a
+task also shows its recorded error.
+
+## Configuration
+
+`config.json` contains only the computer/profile settings needed by this program.
+If the folder is moved to another computer, update the Firefox profile directories there.
+Logs and template-building support files stay under `run_helpers`.
+
+Python needs the packages listed in `requirements.txt`. Tkinter is included with
+the standard Windows Python installer.
+
+## Tests
+
+From this folder:
+
+```powershell
+python -m unittest discover -p "test_latchin_*.py" -v
+```
+
+See `LATCHIN_FLOW.md` for the function flow, cache behavior and optional Firefox tests.

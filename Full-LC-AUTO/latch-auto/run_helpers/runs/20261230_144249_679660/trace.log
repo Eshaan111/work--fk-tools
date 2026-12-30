@@ -1,0 +1,116 @@
+2026-12-30T09:12:49.680252+00:00 [RUN_CONFIG] [starting] 
+{'queue': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\LATCH DATA.xlsx', 'inputs': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\Latchin-input-template.xlsx', 'computer': 'ASUS', 'accounts': ('seema',)}
+2026-12-30T09:12:49.681813+00:00 [STARTING] [starting] seema / JEAHJGX5FSRTAVUX / 28
+2026-12-30T09:12:49.682437+00:00 [STEP] [read_queue_and_inputs] seema / JEAHJGX5FSRTAVUX / 28
+read_queue_and_inputs
+2026-12-30T09:12:49.683186+00:00 [STEP] [open_account_browser] seema / JEAHJGX5FSRTAVUX / 28
+open_account_browser
+2026-12-30T09:12:54.315191+00:00 [STEP] [open_product] seema / JEAHJGX5FSRTAVUX / 28
+open_product
+2026-12-30T09:12:57.834737+00:00 [STEP] [check_add_variant] seema / JEAHJGX5FSRTAVUX / 28
+check_add_variant
+2026-12-30T09:12:57.856193+00:00 [STEP] [read_product_title] seema / JEAHJGX5FSRTAVUX / 28
+read_product_title
+2026-12-30T09:12:57.871365+00:00 [STEP] [click_add_variant] seema / JEAHJGX5FSRTAVUX / 28
+click_add_variant
+2026-12-30T09:12:58.004883+00:00 [STEP] [read_brand_sizes] seema / JEAHJGX5FSRTAVUX / 28
+read_brand_sizes
+2026-12-30T09:12:59.041576+00:00 [STEP] [click_brand_size] seema / JEAHJGX5FSRTAVUX / 28
+click_brand_size
+2026-12-30T09:12:59.131737+00:00 [STEP] [click_start_selling] seema / JEAHJGX5FSRTAVUX / 28
+click_start_selling
+2026-12-30T09:12:59.200378+00:00 [STEP] [wait_for_latch_form] seema / JEAHJGX5FSRTAVUX / 28
+wait_for_latch_form
+2026-12-30T09:12:59.710521+00:00 [STEP] [fill_form] seema / JEAHJGX5FSRTAVUX / 28
+fill_form
+2026-12-30T09:12:59.711125+00:00 [STEP] [fill:sku_id] seema / JEAHJGX5FSRTAVUX / 28
+fill:sku_id
+2026-12-30T09:13:00.345195+00:00 [STEP] [fill:listing_status] seema / JEAHJGX5FSRTAVUX / 28
+fill:listing_status
+2026-12-30T09:13:00.486733+00:00 [STEP] [fill:mrp] seema / JEAHJGX5FSRTAVUX / 28
+fill:mrp
+2026-12-30T09:13:00.688943+00:00 [STEP] [fill:flipkart_selling_price] seema / JEAHJGX5FSRTAVUX / 28
+fill:flipkart_selling_price
+2026-12-30T09:13:00.893208+00:00 [STEP] [fill:minimum_order_quantity] seema / JEAHJGX5FSRTAVUX / 28
+fill:minimum_order_quantity
+2026-12-30T09:13:01.017131+00:00 [STEP] [fill:service_profile] seema / JEAHJGX5FSRTAVUX / 28
+fill:service_profile
+2026-12-30T09:13:01.136689+00:00 [STEP] [fill:procurement_type] seema / JEAHJGX5FSRTAVUX / 28
+fill:procurement_type
+2026-12-30T09:13:01.266916+00:00 [STEP] [fill:shipping_days] seema / JEAHJGX5FSRTAVUX / 28
+fill:shipping_days
+2026-12-30T09:13:01.384092+00:00 [STEP] [fill:stock_size] seema / JEAHJGX5FSRTAVUX / 28
+fill:stock_size
+2026-12-30T09:13:01.518335+00:00 [STEP] [fill:shipping_provider] seema / JEAHJGX5FSRTAVUX / 28
+fill:shipping_provider
+2026-12-30T09:13:01.636423+00:00 [STEP] [fill:local_shipping_fee_from_buyer] seema / JEAHJGX5FSRTAVUX / 28
+fill:local_shipping_fee_from_buyer
+2026-12-30T09:13:31.806346+00:00 [ERROR] [fill:local_shipping_fee_from_buyer] seema / JEAHJGX5FSRTAVUX / 28
+Local handling fee: field did not become editable within 30 seconds.
+2026-12-30T09:13:31.933108+00:00 [FAILURE_TRACE] [fill:local_shipping_fee_from_buyer] seema / JEAHJGX5FSRTAVUX / 28
+Step: fill:local_shipping_fee_from_buyer
+Account: seema
+FSN: JEAHJGX5FSRTAVUX
+Size: 28
+
+Local handling fee: field did not become editable within 30 seconds.
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 253, in fill_latchin_form
+    control = wait_for_field(driver, field, timeout)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 229, in wait_for_field
+    return WebDriverWait(driver, timeout).until(locate)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 115, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 278, in run_latchin_flow
+    filled = fill_latchin_form(driver, values,progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 272, in fill_latchin_form
+    raise ValueError(f"{field['label']}: field did not become editable within {timeout:g} seconds.") from exc
+ValueError: Local handling fee: field did not become editable within 30 seconds.
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_144249_679660\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_144249_679660\001_seema_row2
+
+2026-12-30T09:13:31.933903+00:00 [PAUSED] [fill:local_shipping_fee_from_buyer] seema / JEAHJGX5FSRTAVUX / 28
+Step: fill:local_shipping_fee_from_buyer
+Account: seema
+FSN: JEAHJGX5FSRTAVUX
+Size: 28
+
+Local handling fee: field did not become editable within 30 seconds.
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 253, in fill_latchin_form
+    control = wait_for_field(driver, field, timeout)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 229, in wait_for_field
+    return WebDriverWait(driver, timeout).until(locate)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 115, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 278, in run_latchin_flow
+    filled = fill_latchin_form(driver, values,progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_form.py", line 272, in fill_latchin_form
+    raise ValueError(f"{field['label']}: field did not become editable within {timeout:g} seconds.") from exc
+ValueError: Local handling fee: field did not become editable within 30 seconds.
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_144249_679660\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_144249_679660\001_seema_row2
+
+Firefox stays open. Click Stop / close browser when you have finished inspecting the error.

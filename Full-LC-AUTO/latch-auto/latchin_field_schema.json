@@ -1,0 +1,2271 @@
+[
+  {
+    "label": "Seller SKU ID",
+    "name": "sku_id",
+    "control_type": "text",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "",
+    "selector": "#latch-on-form [name=\"sku_id\"]",
+    "options": []
+  },
+  {
+    "label": "Listing Status",
+    "name": "listing_status",
+    "control_type": "select",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"listing_status\"]",
+    "options": [
+      {
+        "label": "Select One",
+        "value": "Select One",
+        "placeholder": true,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Active",
+        "value": "ACTIVE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Inactive",
+        "value": "INACTIVE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      }
+    ]
+  },
+  {
+    "label": "MRP",
+    "name": "mrp",
+    "control_type": "number",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "INR",
+    "selector": "#latch-on-form [name=\"mrp\"]",
+    "options": []
+  },
+  {
+    "label": "Your selling price",
+    "name": "flipkart_selling_price",
+    "control_type": "number",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "INR",
+    "selector": "#latch-on-form [name=\"flipkart_selling_price\"]",
+    "options": []
+  },
+  {
+    "label": "Minimum Order Quantity (MinOQ)",
+    "name": "minimum_order_quantity",
+    "control_type": "select",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"minimum_order_quantity\"]",
+    "options": [
+      {
+        "label": "Select One",
+        "value": "Select One",
+        "placeholder": true,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "1",
+        "value": "1",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "2",
+        "value": "2",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      }
+    ]
+  },
+  {
+    "label": "Fullfilment by",
+    "name": "service_profile",
+    "control_type": "select",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"service_profile\"]",
+    "options": [
+      {
+        "label": "Select One",
+        "value": "Select One",
+        "placeholder": true,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Seller",
+        "value": "NON_FBF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      }
+    ]
+  },
+  {
+    "label": "Procurement type",
+    "name": "procurement_type",
+    "control_type": "select",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"procurement_type\"]",
+    "options": [
+      {
+        "label": "Select One",
+        "value": "Select One",
+        "placeholder": true,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "instock",
+        "value": "REGULAR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Express",
+        "value": "EXPRESS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "domestic procurement",
+        "value": "DOMESTIC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      }
+    ]
+  },
+  {
+    "label": "Procurement SLA",
+    "name": "shipping_days",
+    "control_type": "number",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "",
+    "selector": "#latch-on-form [name=\"shipping_days\"]",
+    "options": []
+  },
+  {
+    "label": "Stock",
+    "name": "stock_size",
+    "control_type": "number",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "",
+    "selector": "#latch-on-form [name=\"stock_size\"]",
+    "options": []
+  },
+  {
+    "label": "Shipping provider",
+    "name": "shipping_provider",
+    "control_type": "select",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"shipping_provider\"]",
+    "options": [
+      {
+        "label": "Select One",
+        "value": "Select One",
+        "placeholder": true,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Flipkart",
+        "value": "FLIPKART",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      }
+    ]
+  },
+  {
+    "label": "Local handling fee",
+    "name": "local_shipping_fee_from_buyer",
+    "control_type": "number",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "INR",
+    "selector": "#latch-on-form [name=\"local_shipping_fee_from_buyer\"]",
+    "options": []
+  },
+  {
+    "label": "Zonal handling fee",
+    "name": "zonal_shipping_fee_from_buyer",
+    "control_type": "number",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "INR",
+    "selector": "#latch-on-form [name=\"zonal_shipping_fee_from_buyer\"]",
+    "options": []
+  },
+  {
+    "label": "National handling fee",
+    "name": "national_shipping_fee_from_buyer",
+    "control_type": "number",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "INR",
+    "selector": "#latch-on-form [name=\"national_shipping_fee_from_buyer\"]",
+    "options": []
+  },
+  {
+    "label": "Length",
+    "name": "length_p0",
+    "control_type": "number",
+    "required": true,
+    "min": "0.1",
+    "max": null,
+    "step": "any",
+    "unit": "cms",
+    "selector": "#latch-on-form [name=\"length_p0\"]",
+    "options": []
+  },
+  {
+    "label": "Breadth",
+    "name": "breadth_p0",
+    "control_type": "number",
+    "required": true,
+    "min": "0.1",
+    "max": null,
+    "step": "any",
+    "unit": "cms",
+    "selector": "#latch-on-form [name=\"breadth_p0\"]",
+    "options": []
+  },
+  {
+    "label": "Height",
+    "name": "height_p0",
+    "control_type": "number",
+    "required": true,
+    "min": "0.1",
+    "max": null,
+    "step": "any",
+    "unit": "cms",
+    "selector": "#latch-on-form [name=\"height_p0\"]",
+    "options": []
+  },
+  {
+    "label": "Weight",
+    "name": "weight_p0",
+    "control_type": "number",
+    "required": true,
+    "min": "0.01",
+    "max": null,
+    "step": "any",
+    "unit": "Kgs",
+    "selector": "#latch-on-form [name=\"weight_p0\"]",
+    "options": []
+  },
+  {
+    "label": "HSN",
+    "name": "hsn",
+    "control_type": "text",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "",
+    "selector": "#latch-on-form [name=\"hsn\"]",
+    "options": []
+  },
+  {
+    "label": "Luxury Cess",
+    "name": "luxury_cess",
+    "control_type": "number",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": "any",
+    "unit": "Percentage",
+    "selector": "#latch-on-form [name=\"luxury_cess\"]",
+    "options": []
+  },
+  {
+    "label": "Tax Code",
+    "name": "tax_code",
+    "control_type": "select",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"tax_code\"]",
+    "options": [
+      {
+        "label": "Select One",
+        "value": "Select One",
+        "placeholder": true,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_0",
+        "value": "GST_0",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_0.25",
+        "value": "GST_0.25",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_18",
+        "value": "GST_18",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_3",
+        "value": "GST_3",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_40",
+        "value": "GST_40",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_5",
+        "value": "GST_5",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_APPAREL",
+        "value": "GST_APPAREL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Footwear",
+        "value": "GST_Footwear",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_12_New_0",
+        "value": "GST_Old_12_New_0",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_12_New_5",
+        "value": "GST_Old_12_New_5",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_12_new_18",
+        "value": "GST_Old_12_new_18",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_18_New_0",
+        "value": "GST_Old_18_New_0",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_18_New_40",
+        "value": "GST_Old_18_New_40",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_18_New_5",
+        "value": "GST_Old_18_New_5",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_28_New_18",
+        "value": "GST_Old_28_New_18",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_28_New_40",
+        "value": "GST_Old_28_New_40",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_28_New_5",
+        "value": "GST_Old_28_New_5",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_5_New_0",
+        "value": "GST_Old_5_New_0",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "GST_Old_5_New_18",
+        "value": "GST_Old_5_New_18",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      }
+    ]
+  },
+  {
+    "label": "Country Of Origin",
+    "name": "country_of_origin",
+    "control_type": "select",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"country_of_origin\"]",
+    "options": [
+      {
+        "label": "Select One",
+        "value": "Select One",
+        "placeholder": true,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Afghanistan",
+        "value": "AF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Aland Islands",
+        "value": "AX",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Albania",
+        "value": "AL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Algeria",
+        "value": "DZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "American Samoa",
+        "value": "AS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Andorra",
+        "value": "AD",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Angola",
+        "value": "AO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Anguilla",
+        "value": "AI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Antarctica",
+        "value": "AQ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Antigua and Barbuda",
+        "value": "AG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Argentina",
+        "value": "AR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Armenia",
+        "value": "AM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Aruba",
+        "value": "AW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Australia",
+        "value": "AU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Austria",
+        "value": "AT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Azerbaijan",
+        "value": "AZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bahamas",
+        "value": "BS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bahrain",
+        "value": "BH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bangladesh",
+        "value": "BD",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Barbados",
+        "value": "BB",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Belarus",
+        "value": "BY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Belgium",
+        "value": "BE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Belize",
+        "value": "BZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Benin",
+        "value": "BJ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bermuda",
+        "value": "BM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bhutan",
+        "value": "BT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bolivia",
+        "value": "BO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bosnia and Herzegovina",
+        "value": "BA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Botswana",
+        "value": "BW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bouvet Island",
+        "value": "BV",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Brazil",
+        "value": "BR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "British Indian Ocean Territory",
+        "value": "IO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "British Virgin Islands",
+        "value": "VG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Brunei Darussalam",
+        "value": "BN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Bulgaria",
+        "value": "BG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Burkina Faso",
+        "value": "BF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Burundi",
+        "value": "BI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Cambodia",
+        "value": "KH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Cameroon",
+        "value": "CM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Canada",
+        "value": "CA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Cape Verde",
+        "value": "CV",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Cayman Islands",
+        "value": "KY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Central African Republic",
+        "value": "CF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Chad",
+        "value": "TD",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Chile",
+        "value": "CL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "China",
+        "value": "CN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Christmas Island",
+        "value": "CX",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Cocos (Keeling) Islands",
+        "value": "CC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Colombia",
+        "value": "CO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Comoros",
+        "value": "KM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Congo (Brazzaville)",
+        "value": "CG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Congo, (Kinshasa)",
+        "value": "CD",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Cook Islands",
+        "value": "CK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Costa Rica",
+        "value": "CR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Croatia",
+        "value": "HR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Cuba",
+        "value": "CU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Cyprus",
+        "value": "CY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Czech Republic",
+        "value": "CZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Côte d'Ivoire",
+        "value": "CI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Denmark",
+        "value": "DK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Djibouti",
+        "value": "DJ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Dominica",
+        "value": "DM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Dominican Republic",
+        "value": "DO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Ecuador",
+        "value": "EC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Egypt",
+        "value": "EG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "El Salvador",
+        "value": "SV",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Equatorial Guinea",
+        "value": "GQ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Eritrea",
+        "value": "ER",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Estonia",
+        "value": "EE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Ethiopia",
+        "value": "ET",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Falkland Islands (Malvinas)",
+        "value": "FK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Faroe Islands",
+        "value": "FO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Fiji",
+        "value": "FJ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Finland",
+        "value": "FI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "France",
+        "value": "FR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "French Guiana",
+        "value": "GF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "French Polynesia",
+        "value": "PF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "French Southern Territories",
+        "value": "TF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Gabon",
+        "value": "GA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Gambia",
+        "value": "GM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Georgia",
+        "value": "GE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Germany",
+        "value": "DE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Ghana",
+        "value": "GH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Gibraltar",
+        "value": "GI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Greece",
+        "value": "GR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Greenland",
+        "value": "GL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Grenada",
+        "value": "GD",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Guadeloupe",
+        "value": "GP",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Guam",
+        "value": "GU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Guatemala",
+        "value": "GT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Guernsey",
+        "value": "GG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Guinea",
+        "value": "GN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Guinea-Bissau",
+        "value": "GW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Guyana",
+        "value": "GY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Haiti",
+        "value": "HT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Heard and Mcdonald Islands",
+        "value": "HM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Holy See (Vatican City State)",
+        "value": "VA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Honduras",
+        "value": "HN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Hong Kong, SAR China",
+        "value": "HK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Hungary",
+        "value": "HU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Iceland",
+        "value": "IS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "India",
+        "value": "IN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Indonesia",
+        "value": "ID",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Iran",
+        "value": "IR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Iraq",
+        "value": "IQ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Ireland",
+        "value": "IE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Isle of Man",
+        "value": "IM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Israel",
+        "value": "IL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Italy",
+        "value": "IT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Jamaica",
+        "value": "JM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Japan",
+        "value": "JP",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Jersey",
+        "value": "JE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Jordan",
+        "value": "JO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Kazakhstan",
+        "value": "KZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Kenya",
+        "value": "KE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Kiribati",
+        "value": "KI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Korea (North)",
+        "value": "KP",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Korea (South)",
+        "value": "KR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Kuwait",
+        "value": "KW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Kyrgyzstan",
+        "value": "KG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Lao PDR",
+        "value": "LA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Latvia",
+        "value": "LV",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Lebanon",
+        "value": "LB",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Lesotho",
+        "value": "LS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Liberia",
+        "value": "LR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Libya",
+        "value": "LY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Liechtenstein",
+        "value": "LI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Lithuania",
+        "value": "LT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Luxembourg",
+        "value": "LU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Macao, SAR China",
+        "value": "MO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Macedonia",
+        "value": "MK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Madagascar",
+        "value": "MG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Malawi",
+        "value": "MW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Malaysia",
+        "value": "MY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Maldives",
+        "value": "MV",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Mali",
+        "value": "ML",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Malta",
+        "value": "MT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Marshall Islands",
+        "value": "MH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Martinique",
+        "value": "MQ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Mauritania",
+        "value": "MR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Mauritius",
+        "value": "MU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Mayotte",
+        "value": "YT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Mexico",
+        "value": "MX",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Micronesia",
+        "value": "FM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Moldova",
+        "value": "MD",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Monaco",
+        "value": "MC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Mongolia",
+        "value": "MN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Montenegro",
+        "value": "ME",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Montserrat",
+        "value": "MS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Morocco",
+        "value": "MA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Mozambique",
+        "value": "MZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Myanmar",
+        "value": "MM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Namibia",
+        "value": "NA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Nauru",
+        "value": "NR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Nepal",
+        "value": "NP",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Netherlands",
+        "value": "NL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Netherlands Antilles",
+        "value": "AN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "New Caledonia",
+        "value": "NC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "New Zealand",
+        "value": "NZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Nicaragua",
+        "value": "NI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Niger",
+        "value": "NE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Nigeria",
+        "value": "NG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Niue",
+        "value": "NU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Norfolk Island",
+        "value": "NF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Northern Mariana Islands",
+        "value": "MP",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Norway",
+        "value": "NO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Oman",
+        "value": "OM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Pakistan",
+        "value": "PK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Palau",
+        "value": "PW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Palestinian Territory",
+        "value": "PS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Panama",
+        "value": "PA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Papua New Guinea",
+        "value": "PG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Paraguay",
+        "value": "PY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Peru",
+        "value": "PE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Philippines",
+        "value": "PH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Pitcairn",
+        "value": "PN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Poland",
+        "value": "PL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Portugal",
+        "value": "PT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Puerto Rico",
+        "value": "PR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Qatar",
+        "value": "QA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Romania",
+        "value": "RO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Russian Federation",
+        "value": "RU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Rwanda",
+        "value": "RW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Réunion",
+        "value": "RE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Saint Helena",
+        "value": "SH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Saint Kitts and Nevis",
+        "value": "KN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Saint Lucia",
+        "value": "LC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Saint Pierre and Miquelon",
+        "value": "PM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Saint Vincent and Grenadines",
+        "value": "VC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Saint-Barthélemy",
+        "value": "BL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Saint-Martin (French part)",
+        "value": "MF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Samoa",
+        "value": "WS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "San Marino",
+        "value": "SM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Sao Tome and Principe",
+        "value": "ST",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Saudi Arabia",
+        "value": "SA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Senegal",
+        "value": "SN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Serbia",
+        "value": "RS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Seychelles",
+        "value": "SC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Sierra Leone",
+        "value": "SL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Singapore",
+        "value": "SG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Slovakia",
+        "value": "SK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Slovenia",
+        "value": "SI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Solomon Islands",
+        "value": "SB",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Somalia",
+        "value": "SO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "South Africa",
+        "value": "ZA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "South Georgia and the South Sandwich Islands",
+        "value": "GS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "South Sudan",
+        "value": "SS",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Spain",
+        "value": "ES",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Sri Lanka",
+        "value": "LK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Sudan",
+        "value": "SD",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Suriname",
+        "value": "SR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Svalbard and Jan Mayen Islands",
+        "value": "SJ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Swaziland",
+        "value": "SZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Sweden",
+        "value": "SE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Switzerland",
+        "value": "CH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Syrian Arab Republic (Syria)",
+        "value": "SY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Taiwan",
+        "value": "TW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Tajikistan",
+        "value": "TJ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Tanzania",
+        "value": "TZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Thailand",
+        "value": "TH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Timor-Leste",
+        "value": "TL",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Togo",
+        "value": "TG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Tokelau",
+        "value": "TK",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Tonga",
+        "value": "TO",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Trinidad and Tobago",
+        "value": "TT",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Tunisia",
+        "value": "TN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Turkey",
+        "value": "TR",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Turkmenistan",
+        "value": "TM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Turks and Caicos Islands",
+        "value": "TC",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Tuvalu",
+        "value": "TV",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "US Minor Outlying Islands",
+        "value": "UM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Uganda",
+        "value": "UG",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Ukraine",
+        "value": "UA",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "United Arab Emirates",
+        "value": "AE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "United Kingdom",
+        "value": "GB",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "United States of America",
+        "value": "US",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Uruguay",
+        "value": "UY",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Uzbekistan",
+        "value": "UZ",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Vanuatu",
+        "value": "VU",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Venezuela (Bolivarian Republic)",
+        "value": "VE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Viet Nam",
+        "value": "VN",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Virgin Islands, US",
+        "value": "VI",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Wallis and Futuna Islands",
+        "value": "WF",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Western Sahara",
+        "value": "EH",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Yemen",
+        "value": "YE",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Zambia",
+        "value": "ZM",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      },
+      {
+        "label": "Zimbabwe",
+        "value": "ZW",
+        "placeholder": false,
+        "disabled": false,
+        "selected": false
+      }
+    ]
+  },
+  {
+    "label": "Manufacturer Details",
+    "name": "manufacturer_details",
+    "control_type": "multiline text",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"manufacturer_details\"]",
+    "options": []
+  },
+  {
+    "label": "Packer Details",
+    "name": "packer_details",
+    "control_type": "multiline text",
+    "required": true,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"packer_details\"]",
+    "options": []
+  },
+  {
+    "label": "Importer Details",
+    "name": "importer_details",
+    "control_type": "multiline text",
+    "required": false,
+    "min": null,
+    "max": null,
+    "step": null,
+    "unit": "",
+    "selector": "#latch-on-form [name=\"importer_details\"]",
+    "options": []
+  }
+]

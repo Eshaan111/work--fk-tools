@@ -1,0 +1,133 @@
+2026-12-30T09:32:41.566624+00:00 [RUN_CONFIG] [starting] 
+{'queue': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\LATCH DATA.xlsx', 'inputs': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\Latchin-input-template.xlsx', 'computer': 'ASUS', 'accounts': ('seema',)}
+2026-12-30T09:32:41.569176+00:00 [STARTING] [starting] seema / JEAHJGX5VPKXKUKN / 32
+2026-12-30T09:32:41.571602+00:00 [STEP] [read_queue_and_inputs] seema / JEAHJGX5VPKXKUKN / 32
+read_queue_and_inputs
+2026-12-30T09:32:41.572265+00:00 [STEP] [open_account_browser] seema / JEAHJGX5VPKXKUKN / 32
+open_account_browser
+2026-12-30T09:32:46.108782+00:00 [STEP] [open_product] seema / JEAHJGX5VPKXKUKN / 32
+open_product
+2026-12-30T09:32:49.724552+00:00 [STEP] [check_add_variant] seema / JEAHJGX5VPKXKUKN / 32
+check_add_variant
+2026-12-30T09:32:49.747956+00:00 [STEP] [read_product_title] seema / JEAHJGX5VPKXKUKN / 32
+read_product_title
+2026-12-30T09:32:49.762379+00:00 [STEP] [click_add_variant] seema / JEAHJGX5VPKXKUKN / 32
+click_add_variant
+2026-12-30T09:32:49.925736+00:00 [STEP] [read_brand_sizes] seema / JEAHJGX5VPKXKUKN / 32
+read_brand_sizes
+2026-12-30T09:32:50.967094+00:00 [STEP] [click_brand_size] seema / JEAHJGX5VPKXKUKN / 32
+click_brand_size
+2026-12-30T09:32:51.056629+00:00 [STEP] [click_start_selling] seema / JEAHJGX5VPKXKUKN / 32
+click_start_selling
+2026-12-30T09:32:51.118707+00:00 [STEP] [wait_for_latch_form] seema / JEAHJGX5VPKXKUKN / 32
+wait_for_latch_form
+2026-12-30T09:32:51.634555+00:00 [STEP] [fill_form] seema / JEAHJGX5VPKXKUKN / 32
+fill_form
+2026-12-30T09:32:51.635078+00:00 [STEP] [fill:sku_id] seema / JEAHJGX5VPKXKUKN / 32
+fill:sku_id
+2026-12-30T09:32:52.241607+00:00 [STEP] [sku_entered:FB-32-WHITE-Baggy-Plain-Jeans-BEPJ-405H5ZK] seema / JEAHJGX5VPKXKUKN / 32
+sku_entered:FB-32-WHITE-Baggy-Plain-Jeans-BEPJ-405H5ZK
+2026-12-30T09:32:52.242243+00:00 [STEP] [fill:listing_status] seema / JEAHJGX5VPKXKUKN / 32
+fill:listing_status
+2026-12-30T09:32:52.375986+00:00 [STEP] [fill:mrp] seema / JEAHJGX5VPKXKUKN / 32
+fill:mrp
+2026-12-30T09:32:52.572212+00:00 [STEP] [fill:flipkart_selling_price] seema / JEAHJGX5VPKXKUKN / 32
+fill:flipkart_selling_price
+2026-12-30T09:32:52.726475+00:00 [STEP] [fill:minimum_order_quantity] seema / JEAHJGX5VPKXKUKN / 32
+fill:minimum_order_quantity
+2026-12-30T09:32:52.841607+00:00 [STEP] [fill:service_profile] seema / JEAHJGX5VPKXKUKN / 32
+fill:service_profile
+2026-12-30T09:32:52.948219+00:00 [STEP] [fill:procurement_type] seema / JEAHJGX5VPKXKUKN / 32
+fill:procurement_type
+2026-12-30T09:32:53.112788+00:00 [STEP] [fill:shipping_days] seema / JEAHJGX5VPKXKUKN / 32
+fill:shipping_days
+2026-12-30T09:32:53.237314+00:00 [STEP] [fill:stock_size] seema / JEAHJGX5VPKXKUKN / 32
+fill:stock_size
+2026-12-30T09:32:53.375601+00:00 [STEP] [fill:shipping_provider] seema / JEAHJGX5VPKXKUKN / 32
+fill:shipping_provider
+2026-12-30T09:32:53.498241+00:00 [STEP] [skip_missing_fee:local_shipping_fee_from_buyer] seema / JEAHJGX5VPKXKUKN / 32
+skip_missing_fee:local_shipping_fee_from_buyer
+2026-12-30T09:32:53.500623+00:00 [STEP] [skip_missing_fee:zonal_shipping_fee_from_buyer] seema / JEAHJGX5VPKXKUKN / 32
+skip_missing_fee:zonal_shipping_fee_from_buyer
+2026-12-30T09:32:53.502905+00:00 [STEP] [skip_missing_fee:national_shipping_fee_from_buyer] seema / JEAHJGX5VPKXKUKN / 32
+skip_missing_fee:national_shipping_fee_from_buyer
+2026-12-30T09:32:53.503277+00:00 [STEP] [fill:length_p0] seema / JEAHJGX5VPKXKUKN / 32
+fill:length_p0
+2026-12-30T09:32:53.655925+00:00 [STEP] [fill:breadth_p0] seema / JEAHJGX5VPKXKUKN / 32
+fill:breadth_p0
+2026-12-30T09:32:53.791034+00:00 [STEP] [fill:height_p0] seema / JEAHJGX5VPKXKUKN / 32
+fill:height_p0
+2026-12-30T09:32:53.907146+00:00 [STEP] [fill:weight_p0] seema / JEAHJGX5VPKXKUKN / 32
+fill:weight_p0
+2026-12-30T09:32:54.067913+00:00 [STEP] [fill:hsn] seema / JEAHJGX5VPKXKUKN / 32
+fill:hsn
+2026-12-30T09:32:54.250486+00:00 [STEP] [fill:tax_code] seema / JEAHJGX5VPKXKUKN / 32
+fill:tax_code
+2026-12-30T09:32:54.391735+00:00 [STEP] [fill:country_of_origin] seema / JEAHJGX5VPKXKUKN / 32
+fill:country_of_origin
+2026-12-30T09:32:54.878094+00:00 [STEP] [fill:manufacturer_details] seema / JEAHJGX5VPKXKUKN / 32
+fill:manufacturer_details
+2026-12-30T09:32:55.118254+00:00 [STEP] [fill:packer_details] seema / JEAHJGX5VPKXKUKN / 32
+fill:packer_details
+2026-12-30T09:32:55.336956+00:00 [STEP] [skip_missing_field:importer_details] seema / JEAHJGX5VPKXKUKN / 32
+skip_missing_field:importer_details
+2026-12-30T09:32:55.337786+00:00 [STEP] [verify:sku_id] seema / JEAHJGX5VPKXKUKN / 32
+verify:sku_id
+2026-12-30T09:32:55.347407+00:00 [STEP] [verify:listing_status] seema / JEAHJGX5VPKXKUKN / 32
+verify:listing_status
+2026-12-30T09:32:55.356840+00:00 [STEP] [verify:mrp] seema / JEAHJGX5VPKXKUKN / 32
+verify:mrp
+2026-12-30T09:32:55.367184+00:00 [STEP] [verify:flipkart_selling_price] seema / JEAHJGX5VPKXKUKN / 32
+verify:flipkart_selling_price
+2026-12-30T09:32:55.375978+00:00 [STEP] [verify:minimum_order_quantity] seema / JEAHJGX5VPKXKUKN / 32
+verify:minimum_order_quantity
+2026-12-30T09:32:55.384409+00:00 [STEP] [verify:service_profile] seema / JEAHJGX5VPKXKUKN / 32
+verify:service_profile
+2026-12-30T09:32:55.395866+00:00 [STEP] [verify:procurement_type] seema / JEAHJGX5VPKXKUKN / 32
+verify:procurement_type
+2026-12-30T09:32:55.406335+00:00 [STEP] [verify:shipping_days] seema / JEAHJGX5VPKXKUKN / 32
+verify:shipping_days
+2026-12-30T09:32:55.416536+00:00 [STEP] [verify:stock_size] seema / JEAHJGX5VPKXKUKN / 32
+verify:stock_size
+2026-12-30T09:32:55.426183+00:00 [STEP] [verify:shipping_provider] seema / JEAHJGX5VPKXKUKN / 32
+verify:shipping_provider
+2026-12-30T09:32:55.433251+00:00 [STEP] [verify:length_p0] seema / JEAHJGX5VPKXKUKN / 32
+verify:length_p0
+2026-12-30T09:32:55.440406+00:00 [STEP] [verify:breadth_p0] seema / JEAHJGX5VPKXKUKN / 32
+verify:breadth_p0
+2026-12-30T09:32:55.453457+00:00 [STEP] [verify:height_p0] seema / JEAHJGX5VPKXKUKN / 32
+verify:height_p0
+2026-12-30T09:32:55.465394+00:00 [STEP] [verify:weight_p0] seema / JEAHJGX5VPKXKUKN / 32
+verify:weight_p0
+2026-12-30T09:32:55.474580+00:00 [STEP] [verify:hsn] seema / JEAHJGX5VPKXKUKN / 32
+verify:hsn
+2026-12-30T09:32:55.484829+00:00 [STEP] [verify:tax_code] seema / JEAHJGX5VPKXKUKN / 32
+verify:tax_code
+2026-12-30T09:32:55.493550+00:00 [STEP] [verify:country_of_origin] seema / JEAHJGX5VPKXKUKN / 32
+verify:country_of_origin
+2026-12-30T09:32:55.503112+00:00 [STEP] [verify:manufacturer_details] seema / JEAHJGX5VPKXKUKN / 32
+verify:manufacturer_details
+2026-12-30T09:32:55.512346+00:00 [STEP] [verify:packer_details] seema / JEAHJGX5VPKXKUKN / 32
+verify:packer_details
+2026-12-30T09:32:55.521297+00:00 [FILLED] [verify:packer_details] seema / JEAHJGX5VPKXKUKN / 32
+{'fsn': 'JEAHJGX5VPKXKUKN', 'title': 'wearworld Loose Fit Men White Jeans', 'size': '32', 'available_sizes': ('32', '30', '28'), 'filled_fields': ('Seller SKU ID', 'Listing Status', 'MRP', 'Your selling price', 'Minimum Order Quantity (MinOQ)', 'Fullfilment by', 'Procurement type', 'Procurement SLA', 'Stock', 'Shipping provider', 'Length', 'Breadth', 'Height', 'Weight', 'HSN', 'Tax Code', 'Country Of Origin', 'Manufacturer Details', 'Packer Details'), 'entered_sku': 'FB-32-WHITE-Baggy-Plain-Jeans-BEPJ-405H5ZK'}
+2026-12-30T09:32:55.521922+00:00 [SUBMITTING] [verify:packer_details] seema / JEAHJGX5VPKXKUKN / 32
+2026-12-30T09:32:55.540140+00:00 [STEP] [submit_initial] seema / JEAHJGX5VPKXKUKN / 32
+submit_initial
+2026-12-30T09:32:55.654043+00:00 [STEP] [wait_submit_initial] seema / JEAHJGX5VPKXKUKN / 32
+wait_submit_initial
+2026-12-30T09:32:56.222684+00:00 [STEP] [correct_mrp:1351] seema / JEAHJGX5VPKXKUKN / 32
+correct_mrp:1351
+2026-12-30T09:32:56.396188+00:00 [STEP] [submit_mrp_retry] seema / JEAHJGX5VPKXKUKN / 32
+submit_mrp_retry
+2026-12-30T09:32:56.494463+00:00 [STEP] [wait_submit_mrp_retry] seema / JEAHJGX5VPKXKUKN / 32
+wait_submit_mrp_retry
+2026-12-30T09:32:57.045208+00:00 [STEP] [save_account_done] seema / JEAHJGX5VPKXKUKN / 32
+save_account_done
+2026-12-30T09:32:57.075882+00:00 [COMPLETED] [save_account_done] seema / JEAHJGX5VPKXKUKN / 32
+{'state': 'success', 'success_confirmed': True, 'submits': 2, 'adjusted_mrp': Decimal('1351'), 'message': 'Listing added successfully after correcting MRP.'}
+2026-12-30T09:32:57.076405+00:00 [STEP] [close_success_popup] seema / JEAHJGX5VPKXKUKN / 32
+close_success_popup
+2026-12-30T09:32:57.211027+00:00 [POPUP_CLOSED] [close_success_popup] seema / JEAHJGX5VPKXKUKN / 32
+2026-12-30T09:32:59.655043+00:00 [FINISHED] [close_success_popup] 
+{'completed': 1, 'failed': 0, 'skipped': 0, 'stopped': False, 'halt_reason': ''}

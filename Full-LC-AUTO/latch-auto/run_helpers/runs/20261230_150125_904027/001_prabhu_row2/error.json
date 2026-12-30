@@ -1,0 +1,18 @@
+{
+  "event": "error",
+  "step": "click_start_selling",
+  "message": "Message: Failed to decode response from marionette\n",
+  "account": "prabhu",
+  "row": 2,
+  "fsn": "JEAHJGX5FSRTAVUX",
+  "size": "28",
+  "vertical": "WHITE BAGGY",
+  "brand": "WearWorld",
+  "exception_type": "WebDriverException",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_queue.py\", line 115, in run_automatic_queue\n    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_automation.py\", line 275, in run_latchin_flow\n    click_start_selling(driver)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_automation.py\", line 211, in click_start_selling\n    link = WebDriverWait(driver, timeout).until(locate)\n  File \"C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\selenium\\webdriver\\support\\wait.py\", line 112, in until\n    value = method(self._driver)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_automation.py\", line 194, in locate\n    for link in browser.find_elements(By.CSS_SELECTOR, selector):\n                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 930, in find_elements\n    return self.execute(Command.FIND_ELEMENTS, {\"using\": by, \"value\": value})[\"value\"] or []\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\selenium\\webdriver\\remote\\webdriver.py\", line 492, in execute\n    self.error_handler.check_response(response)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\selenium\\webdriver\\remote\\errorhandler.py\", line 232, in check_response\n    raise exception_class(message, screen, stacktrace)\nselenium.common.exceptions.WebDriverException: Message: Failed to decode response from marionette\n\n",
+  "snapshot_errors": [
+    "url: InvalidSessionIdException: Message: Tried to run command without establishing a connection; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception\n",
+    "html: InvalidSessionIdException: Message: Tried to run command without establishing a connection; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception\n",
+    "screenshot: InvalidSessionIdException: Message: Tried to run command without establishing a connection; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception\n"
+  ]
+}

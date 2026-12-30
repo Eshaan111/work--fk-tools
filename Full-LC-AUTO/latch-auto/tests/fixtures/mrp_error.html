@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>MRP correction test fixture</title></head><body>
+<div class="ReactModal__Content">
+<form id="latch-on-form">
+<input name="sku_id" value="BASE-A1B2C3D">
+<div class="styles__FormItem-sc-11z1ieo-6 bdGaEg">
+  <label for="mrp">MRP</label><div><input id="mrp" name="mrp" type="number" value="45999"></div>
+</div>
+<div id="mrp-error" class="styles__ErrorBlock-sc-11z1ieo-11 kYQEmA" hidden>Maximum retail price is not within allowed limit, Average price is 1351. Please enter correct value.</div>
+<div class="styles__FormItem-sc-11z1ieo-6 bdGaEg">
+  <label>Your selling price</label><input name="flipkart_selling_price" type="number" value="351">
+</div>
+<div id="discount-error" class="styles__ErrorBlock-sc-11z1ieo-11 kYQEmA" hidden>Your discount % cannot exceed 90. Please verify the MRP and the selling price.</div>
+<textarea name="packer_details">Original packer</textarea>
+</form>
+<button id="fixture-submit">Submit</button><button>Close</button>
+</div>
+<div id="fixture-success" class="ReactModal__Content" hidden>
+  <div class="styles__ModalTitle-sc-1ud0po5-4 ecfkjL">Listing added successfully</div>
+  <button data-testid="close-icon" onclick="document.getElementById('fixture-success').hidden=true">×</button>
+  <p class="styles__ProductTitle-sc-1ud0po5-8">wearworld Loose Fit Men White Jeans</p>
+  <button>Go to My Listings</button><button>View Sold Out Products</button>
+</div>
+<script>
+window.submitCount=0;
+document.getElementById('fixture-submit').addEventListener('click',()=>{
+  window.submitCount++;
+  const valid=document.getElementById('mrp').value==='1351';
+  document.getElementById('mrp-error').hidden=valid;
+  document.getElementById('discount-error').hidden=valid;
+  document.getElementById('fixture-success').hidden=!valid;
+});
+</script>
+</body></html>

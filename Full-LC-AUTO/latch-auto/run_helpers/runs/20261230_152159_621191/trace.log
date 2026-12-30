@@ -1,0 +1,216 @@
+2026-12-30T09:51:59.624296+00:00 [RUN_CONFIG] [starting] 
+{'queue': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\LATCH DATA.xlsx', 'inputs': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\Latchin-input-template.xlsx', 'computer': 'ASUS', 'accounts': ('seema',)}
+2026-12-30T09:51:59.645113+00:00 [STARTING] [starting] seema / JEAHJGX5SY7WYQZ9 / 30
+2026-12-30T09:51:59.645656+00:00 [STEP] [read_queue_and_inputs] seema / JEAHJGX5SY7WYQZ9 / 30
+read_queue_and_inputs
+2026-12-30T09:51:59.646302+00:00 [STEP] [open_account_browser] seema / JEAHJGX5SY7WYQZ9 / 30
+open_account_browser
+2026-12-30T09:52:04.235566+00:00 [STEP] [open_product] seema / JEAHJGX5SY7WYQZ9 / 30
+open_product
+2026-12-30T09:52:07.602813+00:00 [STEP] [check_add_variant] seema / JEAHJGX5SY7WYQZ9 / 30
+check_add_variant
+2026-12-30T09:52:07.632780+00:00 [STEP] [read_product_title] seema / JEAHJGX5SY7WYQZ9 / 30
+read_product_title
+2026-12-30T09:52:07.652803+00:00 [STEP] [click_add_variant] seema / JEAHJGX5SY7WYQZ9 / 30
+click_add_variant
+2026-12-30T09:52:07.796987+00:00 [STEP] [read_brand_sizes] seema / JEAHJGX5SY7WYQZ9 / 30
+read_brand_sizes
+2026-12-30T09:52:09.339190+00:00 [STEP] [click_brand_size] seema / JEAHJGX5SY7WYQZ9 / 30
+click_brand_size
+2026-12-30T09:52:09.434713+00:00 [STEP] [click_start_selling] seema / JEAHJGX5SY7WYQZ9 / 30
+click_start_selling
+2026-12-30T09:52:09.511967+00:00 [STEP] [wait_for_latch_form] seema / JEAHJGX5SY7WYQZ9 / 30
+wait_for_latch_form
+2026-12-30T09:52:10.021962+00:00 [STEP] [fill_form] seema / JEAHJGX5SY7WYQZ9 / 30
+fill_form
+2026-12-30T09:52:10.022600+00:00 [STEP] [fill:sku_id] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:sku_id
+2026-12-30T09:52:10.606499+00:00 [STEP] [sku_entered:FB-30-WHITE-Baggy-Plain-Jeans-BEPJ-8JZ784N] seema / JEAHJGX5SY7WYQZ9 / 30
+sku_entered:FB-30-WHITE-Baggy-Plain-Jeans-BEPJ-8JZ784N
+2026-12-30T09:52:10.607339+00:00 [STEP] [fill:listing_status] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:listing_status
+2026-12-30T09:52:10.909468+00:00 [STEP] [fill:mrp] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:mrp
+2026-12-30T09:52:11.091584+00:00 [STEP] [fill:flipkart_selling_price] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:flipkart_selling_price
+2026-12-30T09:52:11.249759+00:00 [STEP] [fill:minimum_order_quantity] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:minimum_order_quantity
+2026-12-30T09:52:11.355612+00:00 [STEP] [fill:service_profile] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:service_profile
+2026-12-30T09:52:11.470023+00:00 [STEP] [fill:procurement_type] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:procurement_type
+2026-12-30T09:52:11.601086+00:00 [STEP] [fill:shipping_days] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:shipping_days
+2026-12-30T09:52:11.709710+00:00 [STEP] [fill:stock_size] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:stock_size
+2026-12-30T09:52:11.834769+00:00 [STEP] [fill:shipping_provider] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:shipping_provider
+2026-12-30T09:52:11.962751+00:00 [STEP] [skip_missing_fee:local_shipping_fee_from_buyer] seema / JEAHJGX5SY7WYQZ9 / 30
+skip_missing_fee:local_shipping_fee_from_buyer
+2026-12-30T09:52:11.965582+00:00 [STEP] [skip_missing_fee:zonal_shipping_fee_from_buyer] seema / JEAHJGX5SY7WYQZ9 / 30
+skip_missing_fee:zonal_shipping_fee_from_buyer
+2026-12-30T09:52:11.969984+00:00 [STEP] [skip_missing_fee:national_shipping_fee_from_buyer] seema / JEAHJGX5SY7WYQZ9 / 30
+skip_missing_fee:national_shipping_fee_from_buyer
+2026-12-30T09:52:11.970775+00:00 [STEP] [fill:length_p0] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:length_p0
+2026-12-30T09:52:12.112227+00:00 [STEP] [fill:breadth_p0] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:breadth_p0
+2026-12-30T09:52:12.245749+00:00 [STEP] [fill:height_p0] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:height_p0
+2026-12-30T09:52:12.360065+00:00 [STEP] [fill:weight_p0] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:weight_p0
+2026-12-30T09:52:12.527772+00:00 [STEP] [fill:hsn] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:hsn
+2026-12-30T09:52:12.713099+00:00 [STEP] [fill:tax_code] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:tax_code
+2026-12-30T09:52:12.854747+00:00 [STEP] [fill:country_of_origin] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:country_of_origin
+2026-12-30T09:52:13.382803+00:00 [STEP] [fill:manufacturer_details] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:manufacturer_details
+2026-12-30T09:52:13.646295+00:00 [STEP] [fill:packer_details] seema / JEAHJGX5SY7WYQZ9 / 30
+fill:packer_details
+2026-12-30T09:52:13.892351+00:00 [STEP] [skip_missing_field:importer_details] seema / JEAHJGX5SY7WYQZ9 / 30
+skip_missing_field:importer_details
+2026-12-30T09:52:13.893369+00:00 [STEP] [verify:sku_id] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:sku_id
+2026-12-30T09:52:13.907095+00:00 [STEP] [verify:listing_status] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:listing_status
+2026-12-30T09:52:13.919785+00:00 [STEP] [verify:mrp] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:mrp
+2026-12-30T09:52:13.931954+00:00 [STEP] [verify:flipkart_selling_price] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:flipkart_selling_price
+2026-12-30T09:52:13.940692+00:00 [STEP] [verify:minimum_order_quantity] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:minimum_order_quantity
+2026-12-30T09:52:13.949200+00:00 [STEP] [verify:service_profile] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:service_profile
+2026-12-30T09:52:13.959105+00:00 [STEP] [verify:procurement_type] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:procurement_type
+2026-12-30T09:52:13.969987+00:00 [STEP] [verify:shipping_days] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:shipping_days
+2026-12-30T09:52:13.980738+00:00 [STEP] [verify:stock_size] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:stock_size
+2026-12-30T09:52:13.990809+00:00 [STEP] [verify:shipping_provider] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:shipping_provider
+2026-12-30T09:52:14.000943+00:00 [STEP] [verify:length_p0] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:length_p0
+2026-12-30T09:52:14.018155+00:00 [STEP] [verify:breadth_p0] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:breadth_p0
+2026-12-30T09:52:14.029731+00:00 [STEP] [verify:height_p0] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:height_p0
+2026-12-30T09:52:14.043207+00:00 [STEP] [verify:weight_p0] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:weight_p0
+2026-12-30T09:52:14.062970+00:00 [STEP] [verify:hsn] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:hsn
+2026-12-30T09:52:14.074475+00:00 [STEP] [verify:tax_code] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:tax_code
+2026-12-30T09:52:14.084110+00:00 [STEP] [verify:country_of_origin] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:country_of_origin
+2026-12-30T09:52:14.094791+00:00 [STEP] [verify:manufacturer_details] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:manufacturer_details
+2026-12-30T09:52:14.105600+00:00 [STEP] [verify:packer_details] seema / JEAHJGX5SY7WYQZ9 / 30
+verify:packer_details
+2026-12-30T09:52:14.115846+00:00 [FILLED] [verify:packer_details] seema / JEAHJGX5SY7WYQZ9 / 30
+{'fsn': 'JEAHJGX5SY7WYQZ9', 'title': 'wearworld Loose Fit Men White Jeans', 'size': '30', 'available_sizes': ('28', '30', '32'), 'filled_fields': ('Seller SKU ID', 'Listing Status', 'MRP', 'Your selling price', 'Minimum Order Quantity (MinOQ)', 'Fullfilment by', 'Procurement type', 'Procurement SLA', 'Stock', 'Shipping provider', 'Length', 'Breadth', 'Height', 'Weight', 'HSN', 'Tax Code', 'Country Of Origin', 'Manufacturer Details', 'Packer Details'), 'entered_sku': 'FB-30-WHITE-Baggy-Plain-Jeans-BEPJ-8JZ784N'}
+2026-12-30T09:52:14.117062+00:00 [SUBMITTING] [verify:packer_details] seema / JEAHJGX5SY7WYQZ9 / 30
+2026-12-30T09:52:14.138880+00:00 [STEP] [submit_initial] seema / JEAHJGX5SY7WYQZ9 / 30
+submit_initial
+2026-12-30T09:52:14.256945+00:00 [STEP] [wait_submit_initial] seema / JEAHJGX5SY7WYQZ9 / 30
+wait_submit_initial
+2026-12-30T09:52:15.335987+00:00 [STEP] [save_account_done] seema / JEAHJGX5SY7WYQZ9 / 30
+save_account_done
+2026-12-30T09:52:15.385416+00:00 [COMPLETED] [save_account_done] seema / JEAHJGX5SY7WYQZ9 / 30
+{'state': 'success', 'success_confirmed': True, 'submits': 1, 'adjusted_mrp': None, 'message': 'Listing added successfully.'}
+2026-12-30T09:52:15.385986+00:00 [STEP] [close_success_popup] seema / JEAHJGX5SY7WYQZ9 / 30
+close_success_popup
+2026-12-30T09:52:15.510730+00:00 [POPUP_CLOSED] [close_success_popup] seema / JEAHJGX5SY7WYQZ9 / 30
+2026-12-30T09:52:15.511311+00:00 [STARTING] [close_success_popup] seema / JEAHJGX5SY7WYQZ9 / 28
+2026-12-30T09:52:15.511633+00:00 [STEP] [read_queue_and_inputs] seema / JEAHJGX5SY7WYQZ9 / 28
+read_queue_and_inputs
+2026-12-30T09:52:15.524522+00:00 [STEP] [open_account_browser] seema / JEAHJGX5SY7WYQZ9 / 28
+open_account_browser
+2026-12-30T09:52:15.524936+00:00 [STEP] [open_product] seema / JEAHJGX5SY7WYQZ9 / 28
+open_product
+2026-12-30T09:52:15.526776+00:00 [STEP] [check_add_variant] seema / JEAHJGX5SY7WYQZ9 / 28
+check_add_variant
+2026-12-30T09:52:15.543855+00:00 [STEP] [read_product_title] seema / JEAHJGX5SY7WYQZ9 / 28
+read_product_title
+2026-12-30T09:52:15.561164+00:00 [STEP] [click_add_variant] seema / JEAHJGX5SY7WYQZ9 / 28
+click_add_variant
+2026-12-30T09:52:15.619452+00:00 [STEP] [read_brand_sizes] seema / JEAHJGX5SY7WYQZ9 / 28
+read_brand_sizes
+2026-12-30T09:52:45.794227+00:00 [ERROR] [read_brand_sizes] seema / JEAHJGX5SY7WYQZ9 / 28
+Message: Brand Size section or its size buttons not found within 30 seconds.
+
+2026-12-30T09:52:45.849859+00:00 [FAILURE_TRACE] [read_brand_sizes] seema / JEAHJGX5SY7WYQZ9 / 28
+Step: read_brand_sizes
+Account: seema
+FSN: JEAHJGX5SY7WYQZ9
+Size: 28
+
+Message: Brand Size section or its size buttons not found within 30 seconds.
+
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 151, in read_brand_sizes
+    return WebDriverWait(driver, timeout).until(find_sizes)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 116, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 305, in run_latchin_flow
+    sizes = read_brand_sizes(driver)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 153, in read_brand_sizes
+    raise TimeoutException(
+        f"Brand Size section or its size buttons not found within {timeout:g} seconds."
+    ) from exc
+selenium.common.exceptions.TimeoutException: Message: Brand Size section or its size buttons not found within 30 seconds.
+
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_152159_621191\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_152159_621191\001_seema_row3
+
+2026-12-30T09:52:45.850216+00:00 [PAUSED] [read_brand_sizes] seema / JEAHJGX5SY7WYQZ9 / 28
+Step: read_brand_sizes
+Account: seema
+FSN: JEAHJGX5SY7WYQZ9
+Size: 28
+
+Message: Brand Size section or its size buttons not found within 30 seconds.
+
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 151, in read_brand_sizes
+    return WebDriverWait(driver, timeout).until(find_sizes)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 116, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 305, in run_latchin_flow
+    sizes = read_brand_sizes(driver)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 153, in read_brand_sizes
+    raise TimeoutException(
+        f"Brand Size section or its size buttons not found within {timeout:g} seconds."
+    ) from exc
+selenium.common.exceptions.TimeoutException: Message: Brand Size section or its size buttons not found within 30 seconds.
+
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_152159_621191\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_152159_621191\001_seema_row3
+
+Firefox stays open. Click Stop / close browser when you have finished inspecting the error.
+2026-12-30T09:53:04.086992+00:00 [FINISHED] [read_brand_sizes] 
+{'completed': 1, 'failed': 1, 'skipped': 0, 'stopped': True, 'halt_reason': ''}

@@ -1,0 +1,33 @@
+Step: read_brand_sizes
+Account: seema
+FSN: JEAHJGX5SY7WYQZ9
+Size: 28
+
+Message: Brand Size section or its size buttons not found within 30 seconds.
+
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 151, in read_brand_sizes
+    return WebDriverWait(driver, timeout).until(find_sizes)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\selenium\webdriver\support\wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py", line 116, in run_automatic_queue
+    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 305, in run_latchin_flow
+    sizes = read_brand_sizes(driver)
+  File "C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_automation.py", line 153, in read_brand_sizes
+    raise TimeoutException(
+        f"Brand Size section or its size buttons not found within {timeout:g} seconds."
+    ) from exc
+selenium.common.exceptions.TimeoutException: Message: Brand Size section or its size buttons not found within 30 seconds.
+
+
+Trace: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_152159_621191\trace.log
+Snapshots: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\run_helpers\runs\20261230_152159_621191\001_seema_row3

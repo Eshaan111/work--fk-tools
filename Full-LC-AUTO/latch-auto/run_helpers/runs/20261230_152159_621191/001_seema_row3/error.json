@@ -1,0 +1,14 @@
+{
+  "event": "error",
+  "step": "read_brand_sizes",
+  "message": "Message: Brand Size section or its size buttons not found within 30 seconds.\n",
+  "account": "seema",
+  "row": 3,
+  "fsn": "JEAHJGX5SY7WYQZ9",
+  "size": "28",
+  "vertical": "WHITE BAGGY",
+  "brand": "WearWorld",
+  "exception_type": "TimeoutException",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_automation.py\", line 151, in read_brand_sizes\n    return WebDriverWait(driver, timeout).until(find_sizes)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\selenium\\webdriver\\support\\wait.py\", line 121, in until\n    raise TimeoutException(message, screen, stacktrace)\nselenium.common.exceptions.TimeoutException: Message: \n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_queue.py\", line 116, in run_automatic_queue\n    result = execute(driver, current.row.fsn, current.row.size, dict(current.values),progress=progress)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_automation.py\", line 305, in run_latchin_flow\n    sizes = read_brand_sizes(driver)\n  File \"C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\latchin_automation.py\", line 153, in read_brand_sizes\n    raise TimeoutException(\n        f\"Brand Size section or its size buttons not found within {timeout:g} seconds.\"\n    ) from exc\nselenium.common.exceptions.TimeoutException: Message: Brand Size section or its size buttons not found within 30 seconds.\n\n",
+  "url": "https://seller.flipkart.com/index.html#dashboard/listings/product/na?fsn=JEAHJGX5SY7WYQZ9&marketPlaceFilter=FLIPKART"
+}

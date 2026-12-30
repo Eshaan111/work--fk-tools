@@ -1,0 +1,69 @@
+2026-12-30T09:20:31.836481+00:00 [RUN_CONFIG] [starting] 
+{'queue': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\LATCH DATA.xlsx', 'inputs': 'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\Latchin-input-template.xlsx', 'computer': 'ASUS', 'accounts': ('seema',)}
+2026-12-30T09:20:31.837765+00:00 [STARTING] [starting] seema / JEAHJGX5FSRTAVUX / 28
+2026-12-30T09:20:31.840275+00:00 [STEP] [read_queue_and_inputs] seema / JEAHJGX5FSRTAVUX / 28
+read_queue_and_inputs
+2026-12-30T09:20:31.840924+00:00 [STEP] [open_account_browser] seema / JEAHJGX5FSRTAVUX / 28
+open_account_browser
+2026-12-30T09:20:36.331488+00:00 [STEP] [open_product] seema / JEAHJGX5FSRTAVUX / 28
+open_product
+2026-12-30T09:20:39.614893+00:00 [STEP] [check_add_variant] seema / JEAHJGX5FSRTAVUX / 28
+check_add_variant
+2026-12-30T09:20:39.643759+00:00 [STEP] [read_product_title] seema / JEAHJGX5FSRTAVUX / 28
+read_product_title
+2026-12-30T09:20:39.663587+00:00 [STEP] [click_add_variant] seema / JEAHJGX5FSRTAVUX / 28
+click_add_variant
+2026-12-30T09:20:39.833890+00:00 [STEP] [read_brand_sizes] seema / JEAHJGX5FSRTAVUX / 28
+read_brand_sizes
+2026-12-30T09:20:40.876489+00:00 [STEP] [click_brand_size] seema / JEAHJGX5FSRTAVUX / 28
+click_brand_size
+2026-12-30T09:20:40.973253+00:00 [STEP] [click_start_selling] seema / JEAHJGX5FSRTAVUX / 28
+click_start_selling
+2026-12-30T09:20:41.039661+00:00 [STEP] [wait_for_latch_form] seema / JEAHJGX5FSRTAVUX / 28
+wait_for_latch_form
+2026-12-30T09:20:41.574390+00:00 [STEP] [fill_form] seema / JEAHJGX5FSRTAVUX / 28
+fill_form
+2026-12-30T09:20:41.575656+00:00 [STEP] [fill:sku_id] seema / JEAHJGX5FSRTAVUX / 28
+fill:sku_id
+2026-12-30T09:20:42.235990+00:00 [STEP] [fill:listing_status] seema / JEAHJGX5FSRTAVUX / 28
+fill:listing_status
+2026-12-30T09:20:42.384330+00:00 [STEP] [fill:mrp] seema / JEAHJGX5FSRTAVUX / 28
+fill:mrp
+2026-12-30T09:20:42.554675+00:00 [STEP] [fill:flipkart_selling_price] seema / JEAHJGX5FSRTAVUX / 28
+fill:flipkart_selling_price
+2026-12-30T09:20:42.719515+00:00 [STEP] [fill:minimum_order_quantity] seema / JEAHJGX5FSRTAVUX / 28
+fill:minimum_order_quantity
+2026-12-30T09:20:42.837807+00:00 [STEP] [fill:service_profile] seema / JEAHJGX5FSRTAVUX / 28
+fill:service_profile
+2026-12-30T09:20:43.016861+00:00 [STEP] [fill:procurement_type] seema / JEAHJGX5FSRTAVUX / 28
+fill:procurement_type
+2026-12-30T09:20:43.152728+00:00 [STEP] [fill:shipping_days] seema / JEAHJGX5FSRTAVUX / 28
+fill:shipping_days
+2026-12-30T09:20:43.271172+00:00 [STEP] [fill:stock_size] seema / JEAHJGX5FSRTAVUX / 28
+fill:stock_size
+2026-12-30T09:20:43.414476+00:00 [STEP] [fill:shipping_provider] seema / JEAHJGX5FSRTAVUX / 28
+fill:shipping_provider
+2026-12-30T09:20:43.538967+00:00 [STEP] [skip_missing_fee:local_shipping_fee_from_buyer] seema / JEAHJGX5FSRTAVUX / 28
+skip_missing_fee:local_shipping_fee_from_buyer
+2026-12-30T09:20:43.541299+00:00 [STEP] [skip_missing_fee:zonal_shipping_fee_from_buyer] seema / JEAHJGX5FSRTAVUX / 28
+skip_missing_fee:zonal_shipping_fee_from_buyer
+2026-12-30T09:20:43.544639+00:00 [STEP] [skip_missing_fee:national_shipping_fee_from_buyer] seema / JEAHJGX5FSRTAVUX / 28
+skip_missing_fee:national_shipping_fee_from_buyer
+2026-12-30T09:20:43.545186+00:00 [STEP] [fill:length_p0] seema / JEAHJGX5FSRTAVUX / 28
+fill:length_p0
+2026-12-30T09:20:43.689852+00:00 [STEP] [fill:breadth_p0] seema / JEAHJGX5FSRTAVUX / 28
+fill:breadth_p0
+2026-12-30T09:20:43.821962+00:00 [STEP] [fill:height_p0] seema / JEAHJGX5FSRTAVUX / 28
+fill:height_p0
+2026-12-30T09:20:43.944290+00:00 [STEP] [fill:weight_p0] seema / JEAHJGX5FSRTAVUX / 28
+fill:weight_p0
+2026-12-30T09:20:44.104415+00:00 [STEP] [fill:hsn] seema / JEAHJGX5FSRTAVUX / 28
+fill:hsn
+2026-12-30T09:20:44.287093+00:00 [STEP] [fill:tax_code] seema / JEAHJGX5FSRTAVUX / 28
+fill:tax_code
+2026-12-30T09:20:44.421948+00:00 [STEP] [fill:country_of_origin] seema / JEAHJGX5FSRTAVUX / 28
+fill:country_of_origin
+2026-12-30T09:20:44.903216+00:00 [STEP] [fill:packer_details] seema / JEAHJGX5FSRTAVUX / 28
+fill:packer_details
+2026-12-30T09:20:45.149153+00:00 [STEP] [fill:importer_details] seema / JEAHJGX5FSRTAVUX / 28
+fill:importer_details
