@@ -21,6 +21,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select, WebDriverWait
 from zipfile import BadZipFile
+from latchin_paths import APP_ROOT
 
 
 FIELDS = json.loads(Path(__file__).with_name("latchin_field_schema.json").read_text(encoding="utf-8"))
@@ -31,7 +32,7 @@ OPTIONAL_SHIPPING_FEES = frozenset({
     'national_shipping_fee_from_buyer',
 })
 OPTIONAL_DISAPPEARING_FIELDS = OPTIONAL_SHIPPING_FEES | {'importer_details'}
-TEMPLATE_PATH = Path(__file__).resolve().parent / "Latchin-input-template.xlsx"
+TEMPLATE_PATH = APP_ROOT / "Latchin-input-template.xlsx"
 FORM_BUTTON_LOCATORS = {
     text: (By.XPATH, "//div[contains(@class,'ReactModal__Content')][.//form[@id='latch-on-form']]"
            f"//button[normalize-space(.)='{text}']")

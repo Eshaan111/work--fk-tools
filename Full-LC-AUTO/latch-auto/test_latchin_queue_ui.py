@@ -58,6 +58,8 @@ class QueueUiTests(unittest.TestCase):
                         self.assertIn('fill:mrp',text)
                         self.assertEqual(str(start.cget('state')),'disabled')
                         self.assertEqual(completed,[])
+                        notebook=next(w for w in widgets if isinstance(w,ttk.Notebook))
+                        self.assertEqual(notebook.tab(notebook.select(),'text'),'Error details')
                         checked.append(True)
                         stop.invoke();root.after(50,lambda:tick(2));return
                     if stage==2 and completed and str(start.cget('state'))=='normal':
@@ -114,6 +116,12 @@ class QueueUiTests(unittest.TestCase):
                     if not started and tree.get_children() and str(start.cget('state'))=='normal':
                         start.invoke(); root.after(50,lambda:tick(True)); return
                     if started and tree.get_children() and str(tree.set(tree.get_children()[0],'state')).startswith('DONE') and str(start.cget('state'))=='normal':
+                        count=next(w for w in widgets if isinstance(w,ttk.Label) and w.cget('style')=='Count.TLabel')
+                        self.assertEqual(root.getvar(str(count.cget('textvariable'))),'1 / 1')
+                        progress=next(w for w in widgets if isinstance(w,ttk.Progressbar))
+                        self.assertEqual(float(progress.cget('value')),1)
+                        activity=[w for w in widgets if isinstance(w,tk.Text)][1].get('1.0','end')
+                        self.assertIn('COMPLETED',activity)
                         checked.append(True); root.destroy(); return
                     if time.monotonic()>deadline:raise AssertionError('Automatic Start did not complete without a Next action.')
                     root.after(50,lambda:tick(started))
@@ -175,6 +183,11 @@ class QueueUiTests(unittest.TestCase):
                     buttons = [w.cget('text') for w in widgets if isinstance(w,ttk.Button)]
                     self.assertNotIn('Next task (leave NOT DONE)',buttons)
                     self.assertNotIn('Submit + MRP check',buttons)
+                    count=next(w for w in widgets if isinstance(w,ttk.Label) and w.cget('style')=='Count.TLabel')
+                    self.assertEqual(root.getvar(str(count.cget('textvariable'))),'0 / 1')
+                    style=ttk.Style(root)
+                    self.assertEqual(style.lookup('Sidebar.TFrame','background'),'#17352d')
+                    self.assertIn('27',str(style.lookup('Hero.TLabel','font')))
                     checked.append(True)
                 except Exception as exc:
                     errors.append(exc)

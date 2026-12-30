@@ -3,7 +3,9 @@
 from dataclasses import dataclass
 from pathlib import Path
 import os
+import json
 import queue
+import sys
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
@@ -17,6 +19,7 @@ from latchin_form import EXCEL_INPUT_CACHE, TEMPLATE_PATH
 from latchin_jobs import ACCOUNTS, DEFAULT_QUEUE_PATH, QUEUE_INPUT_CACHE, build_plan, mark_task_done, mark_task_already_exists, refresh_task
 from latchin_submit import close_success_popup, submit_with_mrp_retry
 from latchin_trace import RunTrace
+from latchin_ui import apply_theme
 
 
 def account_profiles(profiles: dict[str, Path], laptop: str, accounts=ACCOUNTS) -> dict[str, Path]:
@@ -43,8 +46,11 @@ def create_firefox(profile: Path, account: str):
     if os.getenv('FIREFOX_BINARY'):
         options.binary_location = os.environ['FIREFOX_BINARY']
     arguments = {'log_output': str(PROJECT_ROOT / 'run_helpers' / f'latchin_{account}_firefox.log')}
+    (PROJECT_ROOT / 'run_helpers').mkdir(parents=True, exist_ok=True)
     if os.getenv('GECKODRIVER_PATH'):
         arguments['executable_path'] = os.environ['GECKODRIVER_PATH']
+    elif (PROJECT_ROOT / 'drivers' / 'geckodriver.exe').is_file():
+        arguments['executable_path'] = str(PROJECT_ROOT / 'drivers' / 'geckodriver.exe')
     driver = webdriver.Firefox(options=options, service=Service(**arguments))
     try:
         driver.maximize_window()
@@ -187,10 +193,38 @@ def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
 
 def main():
     root = tk.Tk()
-    root.title('LATCHIN AUTOMATION — account queue')
-    root.geometry('1140x660')
-    frame = ttk.Frame(root, padding=14)
-    frame.pack(fill='both', expand=True)
+    root.title('Latch Auto — account queue')
+    root.geometry('1320x860')
+    root.minsize(1100, 740)
+    apply_theme(root)
+    root.columnconfigure(1, weight=1)
+    root.rowconfigure(0, weight=1)
+    sidebar = ttk.Frame(root, style='Sidebar.TFrame', padding=(24, 28))
+    sidebar.grid(row=0, column=0, sticky='ns')
+    sidebar.columnconfigure(0, weight=1)
+    ttk.Label(sidebar, text='Latch Auto', style='Hero.TLabel').grid(row=0, column=0, sticky='w')
+    ttk.Label(sidebar, text='Flipkart seller automation', style='Side.TLabel').grid(row=1, column=0, sticky='w', pady=(6, 28))
+    ttk.Label(sidebar, text='YOUR QUEUE', style='Side.TLabel').grid(row=2, column=0, sticky='w')
+    counters = tk.StringVar(value='0 / 0')
+    ttk.Label(sidebar, textvariable=counters, style='Count.TLabel').grid(row=3, column=0, sticky='w', pady=(6, 0))
+    ttk.Label(sidebar, text='completed / planned', style='Side.TLabel').grid(row=4, column=0, sticky='w')
+    failures = tk.StringVar(value='0 failed · 0 skipped')
+    ttk.Label(sidebar, textvariable=failures, style='Side.TLabel').grid(row=5, column=0, sticky='w', pady=(10, 26))
+    ttk.Label(sidebar, text='One account session.\nA fresh tab for every FSN.\n\nConfirmed results are\nsaved to your Excel queue.',
+              style='Side.TLabel', wraplength=215, justify='left').grid(row=6, column=0, sticky='w')
+    sidebar.rowconfigure(7, weight=1)
+    ttk.Label(sidebar, text='Errors stay open for inspection.\nUse Stop to end the run.', style='Side.TLabel',
+              wraplength=215, justify='left').grid(row=8, column=0, sticky='sw', pady=(25, 0))
+    content = ttk.Frame(root, style='App.TFrame', padding=(20, 18))
+    content.grid(row=0, column=1, sticky='nsew')
+    content.columnconfigure(0, weight=1)
+    content.rowconfigure(1, weight=3)
+    content.rowconfigure(2, weight=2)
+    frame = ttk.Frame(content, style='Card.TFrame', padding=(18, 16))
+    frame.grid(row=0, column=0, sticky='ew')
+    ttk.Label(frame, text='Run setup', style='Section.TLabel').grid(row=0, column=0, columnspan=5, sticky='w')
+    ttk.Label(frame, text='Choose the workbooks and account, load pending tasks, then start.', style='Muted.TLabel').grid(
+        row=1, column=0, columnspan=5, sticky='w', pady=(4, 12))
     try:
         profiles, _ = load_profiles()
     except (ValueError, OSError, KeyError) as exc:
@@ -206,7 +240,8 @@ def main():
     events = queue.Queue()
     stop = threading.Event()
     error_release = threading.Event()
-    state = {'tasks': (), 'busy': False, 'closing': False, 'details': {}, 'trace': None, 'last_error': ''}
+    state = {'tasks': (), 'busy': False, 'closing': False, 'details': {}, 'trace': None, 'last_error': '',
+             'completed': set(), 'failed': set(), 'skipped': set()}
     file_widgets = []
 
     def file_row(row, label, variable):
@@ -217,38 +252,78 @@ def main():
             selected = filedialog.askopenfilename(parent=root, filetypes=[('Excel workbooks', '*.xlsx')])
             if selected:
                 variable.set(selected)
-        browse = ttk.Button(frame, text='Browse', command=choose)
+        browse = ttk.Button(frame, text='Browse', command=choose, style='Secondary.TButton')
         browse.grid(row=row, column=4, padx=(8, 0))
         file_widgets.extend([entry, browse])
 
-    file_row(0, 'Latch queue', queue_path)
-    file_row(1, 'Field inputs', input_path)
-    ttk.Label(frame, text='Computer').grid(row=2, column=0, sticky='w')
+    file_row(2, 'Latch queue', queue_path)
+    file_row(3, 'Field inputs', input_path)
+    ttk.Label(frame, text='Computer').grid(row=4, column=0, sticky='w')
     laptop_box = ttk.Combobox(frame, textvariable=laptop, values=laptops, state='readonly', width=15)
-    laptop_box.grid(row=2, column=1, sticky='w', pady=6)
-    ttk.Label(frame, text='Accounts').grid(row=2, column=2, sticky='e')
+    laptop_box.grid(row=4, column=1, sticky='w', pady=8)
+    ttk.Label(frame, text='Accounts').grid(row=4, column=2, sticky='e')
     account_box = ttk.Combobox(frame, textvariable=account, values=['Both', 'SEEMA', 'PRABHU'], state='readonly', width=15)
-    account_box.grid(row=2, column=3, sticky='w', padx=8)
-    ttk.Label(frame, textvariable=status, wraplength=1050).grid(row=4, column=0, columnspan=5, sticky='w', pady=10)
+    account_box.grid(row=4, column=3, sticky='w', padx=8)
+    queue_card = ttk.Frame(content, style='Card.TFrame', padding=(18, 16))
+    queue_card.grid(row=1, column=0, sticky='nsew', pady=(14, 0))
+    queue_card.columnconfigure(0, weight=1)
+    queue_card.rowconfigure(3, weight=1)
+    ttk.Label(queue_card, text='Queue monitor', style='Section.TLabel').grid(row=0, column=0, sticky='w')
+    ttk.Label(queue_card, textvariable=status, wraplength=820, style='Muted.TLabel').grid(
+        row=1, column=0, columnspan=2, sticky='ew', pady=(6, 10))
+    progress = ttk.Progressbar(queue_card, style='App.Horizontal.TProgressbar', mode='determinate')
+    progress.grid(row=2, column=0, columnspan=2, sticky='ew', pady=(0, 12))
     columns = ('row', 'account', 'fsn', 'size', 'vertical', 'brand', 'state')
-    tree = ttk.Treeview(frame, columns=columns, show='headings')
+    tree = ttk.Treeview(queue_card, columns=columns, show='headings', style='Queue.Treeview', height=6)
     for name, width in zip(columns, (45, 75, 175, 50, 145, 115, 235)):
         tree.heading(name, text=name.title())
-        tree.column(name, width=width)
-    tree.grid(row=5, column=0, columnspan=5, sticky='nsew')
-    scrollbar = ttk.Scrollbar(frame, orient='vertical', command=tree.yview)
-    scrollbar.grid(row=5, column=5, sticky='ns')
+        tree.column(name, width=width, minwidth=40, stretch=name in {'vertical', 'state'})
+    tree.grid(row=3, column=0, sticky='nsew')
+    scrollbar = ttk.Scrollbar(queue_card, orient='vertical', command=tree.yview)
+    scrollbar.grid(row=3, column=1, sticky='ns')
     tree.configure(yscrollcommand=scrollbar.set)
+    horizontal = ttk.Scrollbar(queue_card, orient='horizontal', command=tree.xview)
+    horizontal.grid(row=4, column=0, sticky='ew')
+    tree.configure(xscrollcommand=horizontal.set)
+    tree.tag_configure('done', foreground='#1f7a36')
+    tree.tag_configure('failed', foreground='#b33c2f')
+    tree.tag_configure('skipped', foreground='#77746b')
     frame.columnconfigure(1, weight=1)
     frame.columnconfigure(3, weight=1)
-    frame.rowconfigure(5, weight=1)
-    error_frame=ttk.LabelFrame(frame,text='Error details — kept open until you stop the run',padding=8)
-    error_frame.grid(row=6,column=0,columnspan=6,sticky='ew',pady=(10,0))
-    error_text=tk.Text(error_frame,height=8,wrap='word',state='disabled')
+    notebook = ttk.Notebook(content)
+    notebook.grid(row=2, column=0, sticky='nsew', pady=(14, 0))
+    error_frame=ttk.Frame(notebook, style='Card.TFrame', padding=10)
+    error_text=tk.Text(error_frame,height=6,wrap='word',state='disabled', bg='#fffdf8', fg='#a43429',
+                       font=('Consolas', 10), relief='flat', padx=8, pady=8)
     error_text.pack(side='left',fill='both',expand=True)
     error_scroll=ttk.Scrollbar(error_frame,command=error_text.yview)
     error_scroll.pack(side='right',fill='y')
     error_text.configure(yscrollcommand=error_scroll.set)
+    activity_frame = ttk.Frame(notebook, style='Card.TFrame', padding=10)
+    activity_text = tk.Text(activity_frame, height=6, wrap='word', state='disabled', bg='#fffdf8', fg='#17352d',
+                            font=('Consolas', 10), relief='flat', padx=8, pady=8)
+    activity_text.pack(side='left', fill='both', expand=True)
+    activity_scroll = ttk.Scrollbar(activity_frame, command=activity_text.yview)
+    activity_scroll.pack(side='right', fill='y')
+    activity_text.configure(yscrollcommand=activity_scroll.set)
+    notebook.add(activity_frame, text='Activity')
+    notebook.add(error_frame, text='Error details')
+
+    def append_activity(kind, task, value):
+        context = f'{task.account.upper()} / {task.row.fsn} / {task.row.size}: ' if task else ''
+        detail = str(value) if kind in {'step', 'error', 'already_exists', 'load_error', 'run_error', 'tracking_error'} else ''
+        activity_text.config(state='normal')
+        activity_text.insert('end', f'{kind.upper():18} {context}{detail}\n')
+        if int(activity_text.index('end-1c').split('.')[0]) > 1500:
+            activity_text.delete('1.0', '101.0')
+        activity_text.see('end')
+        activity_text.config(state='disabled')
+
+    def update_counts():
+        done, total = len(state['completed']), len(state['tasks'])
+        counters.set(f'{done} / {total}')
+        failures.set(f"{len(state['failed'])} failed · {len(state['skipped'])} skipped")
+        progress.configure(maximum=max(total, 1), value=done+len(state['skipped']))
 
     def display_error(text):
         state['last_error']=str(text)
@@ -256,6 +331,8 @@ def main():
         error_text.delete('1.0','end')
         error_text.insert('1.0',str(text))
         error_text.config(state='disabled')
+        if text:
+            notebook.select(error_frame)
 
     def open_trace():
         trace=state['trace']
@@ -284,6 +361,9 @@ def main():
 
     def show_state(task, value):
         tree.set(task_id(task), 'state', value)
+        tag = 'done' if value.startswith('DONE') else 'skipped' if value.startswith('SKIPPED') else 'failed' if any(
+            word in value for word in ('FAILED', 'ERROR', 'PAUSED')) else ''
+        tree.item(task_id(task), tags=(tag,) if tag else ())
 
     def emit(kind, task, value):
         try:
@@ -355,10 +435,13 @@ def main():
     def populate(tasks):
         state['tasks'] = tasks
         state['details'] = {}
+        for key in ('completed', 'failed', 'skipped'):
+            state[key].clear()
         tree.delete(*tree.get_children())
         for task in tasks:
             row = task.row
             tree.insert('', 'end', iid=task_id(task), values=(row.number, task.account.upper(), row.fsn, row.size, row.vertical, row.brand, 'PENDING'))
+        update_counts()
 
     def stop_work():
         stop.set()
@@ -376,10 +459,19 @@ def main():
         try:
             while True:
                 kind, task, value = events.get_nowait()
+                append_activity(kind, task, value)
+                if task is not None:
+                    if kind in {'completed', 'already_exists'}:
+                        state['completed'].add(task_id(task))
+                    elif kind in {'error', 'submit_error', 'tracking_error', 'submission_paused'}:
+                        state['failed'].add(task_id(task))
+                    elif kind == 'skipped':
+                        state['skipped'].add(task_id(task))
+                    update_counts()
                 if kind == 'loaded':
                     populate(value)
                     counts = {a: sum(t.account == a for t in value) for a in ACCOUNTS}
-                    status.set(f'{len(value)} pending tasks: SEEMA {counts["seema"]}, PRABHU {counts["prabhu"]}. DONE is saved only after the Listing added successfully screen.')
+                    status.set(f'{len(value)} pending tasks: SEEMA {counts["seema"]}, PRABHU {counts["prabhu"]}. Ready to start.')
                     set_busy(False)
                 elif kind in ('load_error', 'run_error'):
                     if kind == 'load_error':
@@ -460,17 +552,36 @@ def main():
         state['closing'] = True
         stop_work()
 
-    load_button = ttk.Button(frame, text='Load queue', command=load)
-    load_button.grid(row=3, column=0, pady=8, sticky='w')
-    start_button = ttk.Button(frame, text='Start automatic latching', command=start, state='disabled')
-    start_button.grid(row=3, column=1, sticky='w')
-    stop_button = ttk.Button(frame, text='Stop / close browser', command=stop_work, state='disabled')
-    stop_button.grid(row=3, column=4)
-    ttk.Button(frame,text='Open run trace',command=open_trace).grid(row=3,column=2,sticky='w')
+    actions = ttk.Frame(frame, style='Card.TFrame')
+    actions.grid(row=5, column=0, columnspan=5, sticky='ew', pady=(10, 0))
+    actions.columnconfigure(2, weight=1)
+    load_button = ttk.Button(actions, text='Load queue', command=load, style='Secondary.TButton')
+    load_button.grid(row=0, column=0, sticky='w')
+    start_button = ttk.Button(actions, text='Start automatic latching', command=start, state='disabled', style='App.TButton')
+    start_button.grid(row=0, column=1, sticky='w', padx=8)
+    stop_button = ttk.Button(actions, text='Stop / close browser', command=stop_work, state='disabled', style='Stop.TButton')
+    stop_button.grid(row=0, column=3, sticky='e')
+    ttk.Button(sidebar,text='Open run trace',command=open_trace, style='Secondary.TButton').grid(row=9,column=0,sticky='ew',pady=(16,0))
     root.protocol('WM_DELETE_WINDOW', close)
     root.after(150, poll)
     root.mainloop()
 
 
+def distribution_self_test(report_path):
+    """Read bundled resources and external workbooks without launching Firefox."""
+    profiles, _ = load_profiles()
+    source = QUEUE_INPUT_CACHE.load(DEFAULT_QUEUE_PATH)
+    inputs = EXCEL_INPUT_CACHE.load(TEMPLATE_PATH)
+    tasks = build_plan(source, inputs)
+    report = {'ok': True, 'app_root': str(PROJECT_ROOT), 'queue_path': str(DEFAULT_QUEUE_PATH),
+              'input_path': str(TEMPLATE_PATH), 'queue_rows': len(source.rows),
+              'pending_tasks': len(tasks), 'profiles': len(profiles),
+              'driver_bundled': (PROJECT_ROOT / 'drivers' / 'geckodriver.exe').is_file()}
+    Path(report_path).write_text(json.dumps(report, indent=2), encoding='utf-8')
+
+
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == '--self-test':
+        distribution_self_test(sys.argv[2])
+    else:
+        main()

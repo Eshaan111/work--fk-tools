@@ -5,6 +5,12 @@ launchers, tests, and support files. You can move the whole folder later.
 
 ## Run
 
+For the standalone app, open `dist/Latch-Auto/Latch-Auto.exe`. Keep its entire
+folder together. The editable workbooks and `config.json` are beside that EXE;
+they are separate copies from the workbooks used by the Python launcher.
+Rebuild with `powershell -ExecutionPolicy Bypass -File .\build_dist.ps1`.
+Existing release workbooks and config are preserved on rebuild.
+
 1. Open `run_latchin_automation.bat`.
 2. Select the computer and account, then click **Load queue**.
 3. Click **Start automatic latching**.

@@ -22,10 +22,11 @@ from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 
 from latchin_form import TEMPLATE_PATH, demo_values, fill_latchin_form, load_latchin_row, row_key, validate_values
+from latchin_paths import APP_ROOT
 
 
 DEFAULT_FSN = "JEAHT5NAH4XGZA7W"
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = APP_ROOT
 
 
 def normalize_fsn(value: str) -> str:

@@ -1,0 +1,25 @@
+# Latch Auto
+
+Run `Latch-Auto.exe`. Python is not required. Firefox and the configured logged-in
+seller account profiles must already be present on the computer.
+
+1. Edit `LATCH DATA.xlsx` and `Latchin-input-template.xlsx` beside the executable.
+2. Close both workbooks in Excel so the application can save DONE and SKU updates.
+3. Select the computer and account, click **Load queue**, then **Start automatic latching**.
+4. The queue fills, submits, checks success, saves the matching account, and advances.
+
+Every FSN task opens a fresh tab. The browser session is reused for the same
+account. Failed tasks pause with Firefox open; inspect **Error details** and use
+**Open run trace**, then click **Stop / close browser** to end the run.
+
+Confirmed submission saves DONE and the entered SKU. A confirmed existing-variant
+message with no usable creation action saves only DONE, preserving SKU cells.
+A missing Start Selling button alone never marks DONE.
+
+Keep the **entire Latch-Auto folder** together when moving the app. `_internal`
+contains required runtime files. `drivers` contains geckodriver. Diagnostics are
+saved under `run_helpers`. Configure seller Firefox profile paths in `config.json`
+when moving to a different computer. Profiles and login sessions are not bundled.
+
+Rebuilding preserves existing release workbooks and config, so changes made in the
+distribution are not replaced by older source copies.
