@@ -26,6 +26,28 @@ def clean_root_callbacks(root):
 
 @unittest.skipUnless(os.getenv('LATCHIN_UI_TEST') == '1', 'Opt-in native Tkinter UI test')
 class QueueUiTests(unittest.TestCase):
+    def test_overlay_is_topmost_updates_resets_and_is_destroyed_with_app(self):
+        from latchin_ui import CounterOverlay
+        root=tk.Tk();root.withdraw()
+        try:
+            overlay=CounterOverlay(root)
+            root.update_idletasks()
+            self.assertTrue(overlay.window.overrideredirect())
+            self.assertTrue(overlay.window.attributes('-topmost'))
+            overlay.update(12,3)
+            self.assertEqual(overlay.success.get(),'12')
+            self.assertEqual(overlay.failed.get(),'3')
+            self.assertEqual(overlay.window.winfo_y(),8)
+            overlay.update(0,0)
+            self.assertEqual((overlay.success.get(),overlay.failed.get()),('0','0'))
+            destroyed=[]
+            overlay.window.bind('<Destroy>', lambda event: destroyed.append(True) if event.widget is overlay.window else None)
+            root.destroy()
+            self.assertTrue(destroyed)
+        finally:
+            try:root.destroy()
+            except tk.TclError:pass
+
     def test_failure_is_logged_and_worker_returns_without_user_stop(self):
         original_tk=tk.Tk; errors=[]; checked=[]; completed=[]
         data=QueueInputs(Path('queue.xlsx'),'Sheet1',(
@@ -115,6 +137,9 @@ class QueueUiTests(unittest.TestCase):
                         self.assertEqual(float(progress.cget('value')),1)
                         activity=[w for w in widgets if isinstance(w,tk.Text)][1].get('1.0','end')
                         self.assertIn('COMPLETED',activity)
+                        overlay=next(w for w in widgets if isinstance(w,tk.Toplevel))
+                        overlay_labels=[w for w in children(overlay) if isinstance(w,tk.Label) and w.cget('textvariable')]
+                        self.assertEqual([root.getvar(str(w.cget('textvariable'))) for w in overlay_labels],['1','0'])
                         checked.append(True); root.destroy(); return
                     if time.monotonic()>deadline:raise AssertionError('Automatic Start did not complete without a Next action.')
                     root.after(50,lambda:tick(started))

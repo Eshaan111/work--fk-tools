@@ -1,5 +1,41 @@
 """The green, cream and gold theme shared visually with Full LC Auto."""
+import tkinter as tk
 from tkinter import ttk
+
+
+class CounterOverlay:
+    """The same borderless, top-centre success/failure display as Full LC Auto."""
+    def __init__(self, root):
+        self.window = tk.Toplevel(root)
+        self.window.overrideredirect(True)
+        self.window.configure(bg='#17352d')
+        self.window.attributes('-topmost', True)
+        try:
+            self.window.wm_attributes('-toolwindow', True)
+        except tk.TclError:
+            pass
+        frame = tk.Frame(self.window, bg='#17352d', highlightbackground='#d9b36c',
+                         highlightcolor='#d9b36c', highlightthickness=1, bd=0)
+        frame.pack(fill='both', expand=True)
+        self.success = tk.StringVar(master=root, value='0')
+        self.failed = tk.StringVar(master=root, value='0')
+        for value, text, color in [(self.success, None, '#1fce6d'), (None, '/', '#f7f0e4'),
+                                    (self.failed, None, '#ff6b5a')]:
+            tk.Label(frame, textvariable=value, text=text, bg='#17352d', fg=color,
+                     font=('Segoe UI Semibold', 16), padx=10).pack(side='left', pady=8)
+        self.place()
+
+    def place(self):
+        width = max(148, self.window.winfo_reqwidth())
+        x = max((self.window.winfo_screenwidth() - width) // 2, 0)
+        self.window.geometry(f'{width}x44+{x}+8')
+        self.window.lift()
+
+    def update(self, completed, failed):
+        self.success.set(str(completed))
+        self.failed.set(str(failed))
+        self.window.update_idletasks()
+        self.place()
 
 
 def apply_theme(root):

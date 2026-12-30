@@ -19,7 +19,7 @@ from latchin_form import EXCEL_INPUT_CACHE, TEMPLATE_PATH, sku_readable_tag
 from latchin_jobs import ACCOUNTS, DEFAULT_QUEUE_PATH, QUEUE_INPUT_CACHE, build_plan, mark_task_done, mark_task_already_exists, refresh_task
 from latchin_submit import close_success_popup, submit_with_mrp_retry
 from latchin_trace import RunTrace
-from latchin_ui import apply_theme
+from latchin_ui import apply_theme, CounterOverlay
 
 
 def account_profiles(profiles: dict[str, Path], laptop: str, accounts=ACCOUNTS) -> dict[str, Path]:
@@ -290,6 +290,7 @@ def main():
     stop = threading.Event()
     state = {'tasks': (), 'busy': False, 'closing': False, 'details': {}, 'trace': None, 'last_error': '',
              'completed': set(), 'failed': set(), 'skipped': set()}
+    overlay = CounterOverlay(root)
     file_widgets = []
 
     def file_row(row, label, variable):
@@ -371,6 +372,7 @@ def main():
         done, total = len(state['completed']), len(state['tasks'])
         counters.set(f'{done} / {total}')
         failures.set(f"{len(state['failed'])} failed · {len(state['skipped'])} skipped")
+        overlay.update(done, len(state['failed']))
         progress.configure(maximum=max(total, 1), value=done+len(state['skipped']))
 
     def display_error(text):

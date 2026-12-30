@@ -1,9 +1,9 @@
-182 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.7
-183 INFO: Python: 3.14.2
-193 INFO: Platform: Windows-11-10.0.26300-SP0
-193 INFO: Python environment: C:\Python314
-194 INFO: wrote C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\Latch-Auto.spec
-815 INFO: Module search paths (PYTHONPATH):
+199 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.7
+199 INFO: Python: 3.14.2
+210 INFO: Platform: Windows-11-10.0.26300-SP0
+210 INFO: Python environment: C:\Python314
+211 INFO: wrote C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\Latch-Auto.spec
+863 INFO: Module search paths (PYTHONPATH):
 ['C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto',
  'C:\\Python314\\python314.zip',
  'C:\\Python314\\DLLs',
@@ -16,141 +16,141 @@
  'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\pythonwin',
  'C:\\Python314\\Lib\\site-packages',
  'C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto']
-1966 INFO: Appending 'datas' from .spec
-1967 INFO: checking Analysis
-2014 INFO: Building because excludes changed
-2014 INFO: Looking for Python shared library...
-2014 INFO: Using Python shared library: C:\Python314\python314.dll
-2014 INFO: Running Analysis Analysis-00.toc
-2014 INFO: Target bytecode optimization level: 0
-2014 INFO: Initializing module dependency graph...
-2016 INFO: Initializing module graph hook caches...
-2027 INFO: Analyzing modules for base_library.zip ...
-3445 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-3456 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-3935 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-4465 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-4705 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-6564 INFO: Caching module dependency graph...
-6598 INFO: Analyzing C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py
-6635 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
-6637 INFO: TclTkInfo: initializing cached Tcl/Tk info...
-7000 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-7062 INFO: Processing standard module hook 'hook-selenium.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-7298 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-7301 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-7429 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-7431 INFO: SetuptoolsInfo: initializing cached setuptools info...
-8469 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-8760 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-8765 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-9481 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-9509 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-9547 INFO: Processing standard module hook 'hook-urllib3.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-9636 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-9637 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
-9643 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-9655 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-9690 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-9691 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
-9700 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-9701 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
-9885 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-10046 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-10048 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-10418 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-10419 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
-10879 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
-10879 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
-11368 INFO: Processing standard module hook 'hook-openpyxl.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-11523 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-12970 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-13013 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-14035 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-14324 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-14794 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-14803 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-15321 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-15409 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-16018 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-16643 INFO: Analyzing hidden import 'selenium.webdriver.chrome.options'
-16650 INFO: Analyzing hidden import 'selenium.webdriver.chrome.service'
-16655 INFO: Analyzing hidden import 'selenium.webdriver.chrome.webdriver'
-16670 INFO: Analyzing hidden import 'selenium.webdriver.common.action_chains'
-16700 INFO: Analyzing hidden import 'selenium.webdriver.common.bidi.cdp'
-17328 INFO: Processing standard module hook 'hook-pycparser.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-18678 INFO: Analyzing hidden import 'selenium.webdriver.common.bidi.console'
-18679 INFO: Analyzing hidden import 'selenium.webdriver.common.log'
-18685 INFO: Analyzing hidden import 'selenium.webdriver.common.window'
-18686 INFO: Analyzing hidden import 'selenium.webdriver.edge.options'
-18688 INFO: Analyzing hidden import 'selenium.webdriver.edge.service'
-18690 INFO: Analyzing hidden import 'selenium.webdriver.edge.webdriver'
-18692 INFO: Analyzing hidden import 'selenium.webdriver.firefox.webdriver'
-18696 INFO: Analyzing hidden import 'selenium.webdriver.ie'
-18697 INFO: Analyzing hidden import 'selenium.webdriver.ie.options'
-18701 INFO: Analyzing hidden import 'selenium.webdriver.ie.service'
-18705 INFO: Analyzing hidden import 'selenium.webdriver.ie.webdriver'
-18707 INFO: Analyzing hidden import 'selenium.webdriver.remote.server'
-18712 INFO: Analyzing hidden import 'selenium.webdriver.safari.options'
-18713 INFO: Analyzing hidden import 'selenium.webdriver.safari.permissions'
-18714 INFO: Analyzing hidden import 'selenium.webdriver.safari.service'
-18717 INFO: Analyzing hidden import 'selenium.webdriver.safari.webdriver'
-18719 INFO: Analyzing hidden import 'selenium.webdriver.support.abstract_event_listener'
-18722 INFO: Analyzing hidden import 'selenium.webdriver.support.color'
-18735 INFO: Analyzing hidden import 'selenium.webdriver.support.event_firing_webdriver'
-18743 INFO: Analyzing hidden import 'selenium.webdriver.support.events'
-18744 INFO: Analyzing hidden import 'selenium.webdriver.support.expected_conditions'
-18756 INFO: Analyzing hidden import 'selenium.webdriver.webkitgtk'
-18757 INFO: Analyzing hidden import 'selenium.webdriver.webkitgtk.options'
-18759 INFO: Analyzing hidden import 'selenium.webdriver.webkitgtk.service'
-18762 INFO: Analyzing hidden import 'selenium.webdriver.webkitgtk.webdriver'
-18763 INFO: Analyzing hidden import 'selenium.webdriver.wpewebkit'
-18764 INFO: Analyzing hidden import 'selenium.webdriver.wpewebkit.options'
-18766 INFO: Analyzing hidden import 'selenium.webdriver.wpewebkit.service'
-18768 INFO: Analyzing hidden import 'selenium.webdriver.wpewebkit.webdriver'
-18770 INFO: Processing module hooks (post-graph stage)...
-19394 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-19414 WARNING: Hidden import "pycparser.lextab" not found!
-19414 WARNING: Hidden import "pycparser.yacctab" not found!
-19664 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-19743 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
-19745 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
-19758 INFO: Performing binary vs. data reclassification (963 entries)
-19890 INFO: Looking for ctypes DLLs
-19950 INFO: Analyzing run-time hooks ...
-19954 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
-19956 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
-19959 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
-19960 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
-19962 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
-19985 INFO: Creating base_library.zip...
-19998 INFO: Looking for dynamic libraries
-21758 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\numpy.libs']
-21758 INFO: Extra DLL search directories (PATH): []
-22463 INFO: Warnings written to C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\warn-Latch-Auto.txt
-22521 INFO: Graph cross-reference written to C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\xref-Latch-Auto.html
-22555 INFO: checking PYZ
-22603 INFO: Building because C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_trace.py changed
-22603 INFO: Building PYZ (ZlibArchive) C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\PYZ-00.pyz
-23042 INFO: Building PYZ (ZlibArchive) C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\PYZ-00.pyz completed successfully.
-23062 INFO: checking PKG
-23064 INFO: Building because C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\PYZ-00.pyz changed
-23064 INFO: Building PKG (CArchive) Latch-Auto.pkg
-23097 INFO: Building PKG (CArchive) Latch-Auto.pkg completed successfully.
-23098 INFO: Bootloader C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
-23098 INFO: checking EXE
-23117 INFO: Rebuilding EXE-00.toc because pkg is more recent
-23117 INFO: Building EXE from EXE-00.toc
-23119 INFO: Copying bootloader EXE to C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\Latch-Auto.exe
-23196 INFO: Copying icon to EXE
-23228 INFO: Copying 0 resources to EXE
-23228 INFO: Embedding manifest in EXE
-23281 INFO: Appending PKG archive to EXE
-23378 INFO: Fixing EXE headers
-23716 INFO: Building EXE from EXE-00.toc completed successfully.
-23722 INFO: checking COLLECT
-23745 INFO: Removing dir C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\package\Latch-Auto
-23974 INFO: Building COLLECT COLLECT-00.toc
-25317 INFO: Building COLLECT COLLECT-00.toc completed successfully.
-25326 INFO: Build complete! The results are available in: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\package
+2057 INFO: Appending 'datas' from .spec
+2058 INFO: checking Analysis
+2104 INFO: Building because excludes changed
+2104 INFO: Looking for Python shared library...
+2104 INFO: Using Python shared library: C:\Python314\python314.dll
+2104 INFO: Running Analysis Analysis-00.toc
+2104 INFO: Target bytecode optimization level: 0
+2104 INFO: Initializing module dependency graph...
+2106 INFO: Initializing module graph hook caches...
+2118 INFO: Analyzing modules for base_library.zip ...
+3768 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+3778 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+4040 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+5746 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+5987 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+7216 INFO: Caching module dependency graph...
+7261 INFO: Analyzing C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_queue.py
+7299 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+7301 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+7727 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+7804 INFO: Processing standard module hook 'hook-selenium.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+8071 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+8075 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+8220 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+8222 INFO: SetuptoolsInfo: initializing cached setuptools info...
+9246 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+9565 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+9570 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+10314 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+10346 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+10385 INFO: Processing standard module hook 'hook-urllib3.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+10482 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10483 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+10490 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+10503 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10550 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10551 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+10563 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10564 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+10944 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11219 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+11223 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11862 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11864 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+12723 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12724 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+13594 INFO: Processing standard module hook 'hook-openpyxl.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+13922 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+16295 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+16370 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18106 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18645 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19140 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19159 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+20061 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+20200 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+20950 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+22152 INFO: Analyzing hidden import 'selenium.webdriver.chrome.options'
+22162 INFO: Analyzing hidden import 'selenium.webdriver.chrome.service'
+22178 INFO: Analyzing hidden import 'selenium.webdriver.chrome.webdriver'
+22210 INFO: Analyzing hidden import 'selenium.webdriver.common.action_chains'
+22276 INFO: Analyzing hidden import 'selenium.webdriver.common.bidi.cdp'
+23437 INFO: Processing standard module hook 'hook-pycparser.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+25592 INFO: Analyzing hidden import 'selenium.webdriver.common.bidi.console'
+25593 INFO: Analyzing hidden import 'selenium.webdriver.common.log'
+25602 INFO: Analyzing hidden import 'selenium.webdriver.common.window'
+25604 INFO: Analyzing hidden import 'selenium.webdriver.edge.options'
+25606 INFO: Analyzing hidden import 'selenium.webdriver.edge.service'
+25610 INFO: Analyzing hidden import 'selenium.webdriver.edge.webdriver'
+25612 INFO: Analyzing hidden import 'selenium.webdriver.firefox.webdriver'
+25618 INFO: Analyzing hidden import 'selenium.webdriver.ie'
+25621 INFO: Analyzing hidden import 'selenium.webdriver.ie.options'
+25629 INFO: Analyzing hidden import 'selenium.webdriver.ie.service'
+25635 INFO: Analyzing hidden import 'selenium.webdriver.ie.webdriver'
+25639 INFO: Analyzing hidden import 'selenium.webdriver.remote.server'
+25645 INFO: Analyzing hidden import 'selenium.webdriver.safari.options'
+25649 INFO: Analyzing hidden import 'selenium.webdriver.safari.permissions'
+25651 INFO: Analyzing hidden import 'selenium.webdriver.safari.service'
+25656 INFO: Analyzing hidden import 'selenium.webdriver.safari.webdriver'
+25660 INFO: Analyzing hidden import 'selenium.webdriver.support.abstract_event_listener'
+25665 INFO: Analyzing hidden import 'selenium.webdriver.support.color'
+25690 INFO: Analyzing hidden import 'selenium.webdriver.support.event_firing_webdriver'
+25710 INFO: Analyzing hidden import 'selenium.webdriver.support.events'
+25711 INFO: Analyzing hidden import 'selenium.webdriver.support.expected_conditions'
+25732 INFO: Analyzing hidden import 'selenium.webdriver.webkitgtk'
+25735 INFO: Analyzing hidden import 'selenium.webdriver.webkitgtk.options'
+25738 INFO: Analyzing hidden import 'selenium.webdriver.webkitgtk.service'
+25743 INFO: Analyzing hidden import 'selenium.webdriver.webkitgtk.webdriver'
+25745 INFO: Analyzing hidden import 'selenium.webdriver.wpewebkit'
+25747 INFO: Analyzing hidden import 'selenium.webdriver.wpewebkit.options'
+25751 INFO: Analyzing hidden import 'selenium.webdriver.wpewebkit.service'
+25754 INFO: Analyzing hidden import 'selenium.webdriver.wpewebkit.webdriver'
+25756 INFO: Processing module hooks (post-graph stage)...
+26711 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+26734 WARNING: Hidden import "pycparser.lextab" not found!
+26735 WARNING: Hidden import "pycparser.yacctab" not found!
+27145 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+27266 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks'
+27268 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27281 INFO: Performing binary vs. data reclassification (963 entries)
+27582 INFO: Looking for ctypes DLLs
+27653 INFO: Analyzing run-time hooks ...
+27657 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
+27662 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
+27665 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
+27667 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
+27671 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\PyInstaller\\hooks\\rthooks'
+27702 INFO: Creating base_library.zip...
+27718 INFO: Looking for dynamic libraries
+29513 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\ESHAAN\\AppData\\Roaming\\Python\\Python314\\site-packages\\numpy.libs']
+29514 INFO: Extra DLL search directories (PATH): []
+30817 INFO: Warnings written to C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\warn-Latch-Auto.txt
+30904 INFO: Graph cross-reference written to C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\xref-Latch-Auto.html
+30948 INFO: checking PYZ
+31008 INFO: Building because C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\latchin_ui.py changed
+31008 INFO: Building PYZ (ZlibArchive) C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\PYZ-00.pyz
+31682 INFO: Building PYZ (ZlibArchive) C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\PYZ-00.pyz completed successfully.
+31709 INFO: checking PKG
+31713 INFO: Building because C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\PYZ-00.pyz changed
+31713 INFO: Building PKG (CArchive) Latch-Auto.pkg
+31760 INFO: Building PKG (CArchive) Latch-Auto.pkg completed successfully.
+31761 INFO: Bootloader C:\Users\ESHAAN\AppData\Roaming\Python\Python314\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+31761 INFO: checking EXE
+31784 INFO: Rebuilding EXE-00.toc because pkg is more recent
+31784 INFO: Building EXE from EXE-00.toc
+31785 INFO: Copying bootloader EXE to C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\Latch-Auto\Latch-Auto.exe
+31871 INFO: Copying icon to EXE
+31942 INFO: Copying 0 resources to EXE
+31942 INFO: Embedding manifest in EXE
+32013 INFO: Appending PKG archive to EXE
+32120 INFO: Fixing EXE headers
+32510 INFO: Building EXE from EXE-00.toc completed successfully.
+32516 INFO: checking COLLECT
+32548 INFO: Removing dir C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\package\Latch-Auto
+32915 INFO: Building COLLECT COLLECT-00.toc
+34564 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+34586 INFO: Build complete! The results are available in: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\build\package
 Built: C:\Users\ESHAAN\HAKUR\work--fk-tools\Full-LC-AUTO\latch-auto\dist\Latch-Auto\Latch-Auto.exe

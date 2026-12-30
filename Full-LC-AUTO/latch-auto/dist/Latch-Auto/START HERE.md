@@ -3,6 +3,10 @@
 Run `Latch-Auto.exe`. Python is not required. Firefox and the configured logged-in
 seller account profiles must already be present on the computer.
 
+A borderless topmost counter at the top centre of the screen shows completed
+tasks in green and failed tasks in red, including while Firefox is in front.
+It resets when a new queue is loaded or started and closes with the app.
+
 1. Edit `LATCH DATA.xlsx` and `Latchin-input-template.xlsx` beside the executable.
 2. Close both workbooks in Excel so the application can save DONE and SKU updates.
 3. Select the computer and account, click **Load queue**, then **Start automatic latching**.
