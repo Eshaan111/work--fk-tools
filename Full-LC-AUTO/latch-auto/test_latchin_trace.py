@@ -54,3 +54,15 @@ class TraceTests(unittest.TestCase):
         second=RunTrace(self.root)
         self.assertNotEqual(second.folder,self.trace.folder)
         self.assertEqual((self.root/'latest_run.txt').read_text(),str(second.folder))
+
+    def test_summary_keeps_all_failures_and_the_exact_entered_sku(self):
+        self.trace.event('step',self.task,'sku_entered:BASE-A1B2C3D_WB28')
+        self.trace.event('step',self.task,'submit')
+        self.trace.failure(None,self.task,'submit_error','Unknown submit outcome')
+        self.trace.failure(None,self.task,'cleanup_error','Failed to close tab')
+        text=(self.trace.folder/'errors-summary.txt').read_text()
+        self.assertIn('Unknown submit outcome',text)
+        self.assertIn('Failed to close tab',text)
+        self.assertIn('BASE-A1B2C3D_WB28',text)
+        record=json.loads(next(self.trace.folder.glob('001_*/error.json')).read_text())
+        self.assertEqual(record['entered_sku'],'BASE-A1B2C3D_WB28')

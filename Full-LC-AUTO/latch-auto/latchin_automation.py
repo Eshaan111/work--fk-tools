@@ -10,6 +10,7 @@ import queue
 import re
 import sys
 import threading
+import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -26,6 +27,11 @@ from latchin_paths import APP_ROOT
 
 
 DEFAULT_FSN = "JEAHT5NAH4XGZA7W"
+OPENING_TIMEOUT = 20
+
+
+class OpeningTaskUnavailable(ValueError):
+    """No usable opening control was reached; leave the task pending."""
 PROJECT_ROOT = APP_ROOT
 
 
@@ -292,17 +298,23 @@ def run_latchin_flow(driver, fsn: str, size: str, values: dict[str, str], progre
         if progress is not None:progress(name)
     step('open_product')
     driver.switch_to.new_window('tab')
-    driver.get(product_url(fsn))
+    deadline = time.monotonic() + OPENING_TIMEOUT
+    driver.set_page_load_timeout(OPENING_TIMEOUT)
+    try:
+        driver.get(product_url(fsn))
+    except TimeoutException:
+        driver.execute_script('window.stop();')
+    remaining = lambda: max(0, deadline - time.monotonic())
     step('check_add_variant')
-    if not check_add_variant(driver, fsn):
-        raise ValueError("ADD VARIANT not found within 30 seconds.")
+    if not check_add_variant(driver, fsn, timeout=remaining()):
+        raise OpeningTaskUnavailable('ADD VARIANT unavailable within the 20-second opening limit. Left pending.')
     step('read_product_title')
-    title = read_product_title(driver, fsn) or "Not found"
+    title = read_product_title(driver, fsn, timeout=min(10, remaining())) or "Not found"
     try:
         step('click_add_variant')
-        click_add_variant(driver, fsn)
+        click_add_variant(driver, fsn, timeout=remaining())
     except TimeoutException as exc:
-        raise ValueError("ADD VARIANT was found but did not become clickable within 30 seconds.") from exc
+        raise OpeningTaskUnavailable('ADD VARIANT did not become clickable within the 20-second opening limit. Left pending.') from exc
     step('read_brand_sizes')
     sizes = read_brand_sizes(driver)
     if size not in sizes:

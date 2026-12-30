@@ -21,6 +21,7 @@ class RunTrace:
         self.started=time.monotonic()
         self.step='starting'
         self.failures=0
+        self.entered_skus={}
         self.lock=threading.RLock()
         (self.directory/'latest_run.txt').write_text(str(self.folder),encoding='utf-8')
 
@@ -31,7 +32,10 @@ class RunTrace:
 
     def event(self,kind,task=None,value=None):
         with self.lock:
-            if kind=='step':self.step=str(value)
+            if kind=='step':
+                self.step=str(value)
+                if task is not None and self.step.startswith('sku_entered:'):
+                    self.entered_skus[(task.account,task.row.number)]=self.step.split(':',1)[1]
             record={'time':datetime.now(timezone.utc).isoformat(),'elapsed_seconds':round(time.monotonic()-self.started,3),
                     'event':kind,'step':self.step,**self.task_data(task)}
             if value is not None:
@@ -50,6 +54,8 @@ class RunTrace:
         folder=self.folder/name
         folder.mkdir()
         detail={'event':kind,'step':self.step,'message':str(message),**self.task_data(task)}
+        if task is not None:
+            detail['entered_sku']=self.entered_skus.get((task.account,task.row.number),'')
         if exception is not None:
             detail['exception_type']=type(exception).__name__
             detail['traceback']=''.join(traceback.format_exception(type(exception),exception,exception.__traceback__))
@@ -65,8 +71,10 @@ class RunTrace:
         if snapshot_errors:detail['snapshot_errors']=snapshot_errors
         (folder/'error.json').write_text(json.dumps(detail,indent=2,ensure_ascii=False,default=str),encoding='utf-8')
         text=(f"Step: {self.step}\nAccount: {detail.get('account','')}\nFSN: {detail.get('fsn','')}\n"
-              f"Size: {detail.get('size','')}\n\n{message}\n\n{detail.get('traceback','')}\nTrace: {self.log_path}\nSnapshots: {folder}\n")
+              f"Size: {detail.get('size','')}\nSKU: {detail.get('entered_sku','')}\n\n{message}\n\n{detail.get('traceback','')}\nTrace: {self.log_path}\nSnapshots: {folder}\n")
         (folder/'error.txt').write_text(text,encoding='utf-8')
+        with (self.folder/'errors-summary.txt').open('a',encoding='utf-8') as summary:
+            summary.write(text+'\n'+'-'*60+'\n')
         (self.directory/'last_run_error.txt').write_text(text,encoding='utf-8')
         self.event('failure_trace',task,text)
         return text

@@ -117,11 +117,13 @@ located by heading rather than fixed column position. An externally edited file 
 listing success from failed DONE tracking and does not automatically resubmit.
 
 `close_success_popup` clicks the close icon only inside the verified success modal and
-waits for that modal to disappear before the next task. In the desktop runner, every
-error invokes `pause_on_failure`, saves diagnostics, and waits with Firefox open until
-the user clicks **Stop / close browser**. Failed and unconfirmed tasks remain pending;
-no next task starts while paused. Unconfirmed submissions, failed status saves, and
-failed popup closes never trigger an automatic repeat.
+waits for that modal to disappear before the next task. Completed tabs close after
+a three-second cooldown. Task errors invoke `log_failure`, capture diagnostics,
+close the affected tab, and continue. Unconfirmed tasks remain pending. Confirmed
+DONE/SKU updates survive cleanup errors. If closing the failed tab fails, the account
+browser restarts for the next task. Failed submissions, status saves, and popup
+closes never trigger an automatic repeat of that task within the run.
+Run folders include `errors-summary.txt` and per-failure HTML/screenshots when available.
 Double-click a task to see its result or failure. `Stop` prevents the next task or submit;
 an in-flight confirmed success is saved and closed before the browser exits.
 

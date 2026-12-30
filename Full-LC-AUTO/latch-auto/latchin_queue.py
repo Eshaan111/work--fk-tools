@@ -14,7 +14,7 @@ from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.firefox.service import Service
 
-from latchin_automation import PROJECT_ROOT, VariantAlreadyExists, load_profiles, run_latchin_flow
+from latchin_automation import PROJECT_ROOT, VariantAlreadyExists, OpeningTaskUnavailable, load_profiles, run_latchin_flow
 from latchin_form import EXCEL_INPUT_CACHE, TEMPLATE_PATH, sku_readable_tag
 from latchin_jobs import ACCOUNTS, DEFAULT_QUEUE_PATH, QUEUE_INPUT_CACHE, build_plan, mark_task_done, mark_task_already_exists, refresh_task
 from latchin_submit import close_success_popup, submit_with_mrp_retry
@@ -69,23 +69,28 @@ class RunSummary:
     halt_reason: str = ''
 
 
-def finish_completed_tab(driver, stop):
+def close_task_tab(driver):
     """Keep an anchor tab so closing work never ends the account session."""
     completed_handle = driver.current_window_handle
     remaining = [handle for handle in driver.window_handles if handle != completed_handle]
     if not remaining:
         raise RuntimeError('No anchor tab remains; completed tab was left open for inspection.')
-    stop.wait(3)
     driver.switch_to.window(completed_handle)
     driver.close()
     driver.switch_to.window(remaining[0])
+
+
+def finish_completed_tab(driver, stop):
+    stop.wait(3)
+    close_task_tab(driver)
 
 
 def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
                         driver_factory=create_firefox, execute=run_latchin_flow,
                         submitter=submit_with_mrp_retry, done_writer=mark_task_done,
                         popup_closer=close_success_popup, on_failure=None,
-                        existing_writer=mark_task_already_exists, tab_finisher=finish_completed_tab):
+                        existing_writer=mark_task_already_exists, tab_finisher=finish_completed_tab,
+                        pending_tab_closer=close_task_tab):
     """Fill, submit, save DONE, close success, and advance without manual input."""
     driver = None
     active_account = None
@@ -94,7 +99,26 @@ def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
     def failure(kind,task,message,exception=None):
         emit(kind,task,message)
         if on_failure is not None:
-            on_failure(driver,task,kind,message,exception)
+            try:
+                on_failure(driver,task,kind,message,exception)
+            except Exception as diagnostic_error:
+                emit('trace_error', task, f'Could not save full diagnostics: {diagnostic_error}')
+    def recover_failure(kind, task, message, exception=None):
+        nonlocal driver, active_account
+        # Snapshot the failed page before closing it. Never retry this task.
+        failure(kind, task, message, exception)
+        if driver is not None:
+            try:
+                pending_tab_closer(driver)
+                emit('failed_tab_closed', task, 'Moving to the next pending task.')
+            except Exception as close_error:
+                failure('cleanup_error', task, f'Tab cleanup failed; restarting this account browser: {close_error}', close_error)
+                try:
+                    driver.quit()
+                except Exception:
+                    pass
+                driver = None
+                active_account = None
     try:
         for task in tasks:
             if stop.is_set():
@@ -140,28 +164,34 @@ def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
                 if not isinstance(entered_sku,str) or not entered_sku.strip():
                     raise ValueError('The entered seller SKU was not captured. This task will not be submitted.')
                 emit('filled', current, result)
+            except OpeningTaskUnavailable as exc:
+                skipped += 1
+                emit('pending_skip', current, str(exc))
+                try:
+                    pending_tab_closer(driver)
+                except Exception as close_error:
+                    recover_failure('error', current, f'Task is still pending; tab cleanup failed: {close_error}', close_error)
+                continue
             except VariantAlreadyExists as exc:
                 emit('step', current, 'confirmed_existing_variant')
                 try:
                     emit('step', current, 'save_existing_account_done')
                     existing_writer(queue_path, current)
                 except Exception as save_error:
-                    halt_reason = f'Variant already exists, but DONE could not be saved: {save_error}'
-                    failure('tracking_error', current, halt_reason, save_error)
-                    break
+                    failed += 1
+                    recover_failure('tracking_error', current, f'Variant already exists, but DONE could not be saved: {save_error}', save_error)
+                    continue
                 completed += 1
                 emit('already_exists', current, str(exc))
                 try:
                     emit('step', current, 'completed_tab_cooldown_3_seconds')
                     tab_finisher(driver, stop)
                 except Exception as close_error:
-                    halt_reason = f'DONE is saved, but the completed tab could not be closed: {close_error}'
-                    failure('popup_error', current, halt_reason, close_error)
-                    break
+                    recover_failure('popup_error', current, f'DONE is saved, but the completed tab could not be closed: {close_error}', close_error)
                 continue
             except Exception as exc:
                 failed += 1
-                failure('error', task, str(exc), exc)
+                recover_failure('error', task, str(exc), exc)
                 continue
             if stop.is_set():
                 break
@@ -170,43 +200,36 @@ def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
                 submitted = submitter(driver, stop_requested=stop.is_set,progress=progress)
             except Exception as exc:
                 failed += 1
-                halt_reason = f'Submit failed or its result is unknown: {exc}. No automatic repeat.'
-                failure('submit_error', task, halt_reason, exc)
-                break
+                recover_failure('submit_error', task, f'Submit failed or its result is unknown: {exc}. No automatic repeat. Left pending.', exc)
+                continue
             if submitted.success_confirmed is not True:
                 failed += 1
                 emit('submitted', task, submitted)
-                failure('submission_paused',task,submitted.message or f'Submission {submitted.state}; success not confirmed.')
-                if submitted.state == 'blocked' and not stop.is_set():
-                    continue
-                halt_reason = submitted.message or 'Submission result was not confirmed. DONE is unchanged.'
-                break
+                recover_failure('submission_paused',task,submitted.message or f'Submission {submitted.state}; success not confirmed. Left pending.')
+                continue
             # Even if Stop was clicked while Submit was pending, persist the
             # confirmed result and close its popup before leaving this task.
             try:
                 emit('step',current,'save_account_done')
                 done_writer(queue_path, current,entered_sku)
             except Exception as exc:
-                halt_reason = f'Listing success confirmed for SKU {entered_sku}, but DONE/SKU could not be saved: {exc}. Do not resubmit this listing.'
-                failure('tracking_error', task, halt_reason, exc)
-                break
+                failed += 1
+                recover_failure('tracking_error', task, f'Listing success confirmed for SKU {entered_sku}, but DONE/SKU could not be saved: {exc}. Do not resubmit this listing.', exc)
+                continue
             completed += 1
             emit('completed', task, submitted)
             try:
                 emit('step',current,'close_success_popup')
                 popup_closer(driver)
             except Exception as exc:
-                halt_reason = f'DONE is saved, but the success popup could not be closed: {exc}'
-                failure('popup_error', task, halt_reason, exc)
-                break
+                recover_failure('popup_error', task, f'DONE is saved, but the success popup could not be closed: {exc}', exc)
+                continue
             emit('popup_closed', task, None)
             try:
                 emit('step', current, 'completed_tab_cooldown_3_seconds')
                 tab_finisher(driver, stop)
             except Exception as exc:
-                halt_reason = f'DONE is saved, but the completed tab could not be closed: {exc}'
-                failure('popup_error', current, halt_reason, exc)
-                break
+                recover_failure('popup_error', current, f'DONE is saved, but the completed tab could not be closed: {exc}', exc)
     finally:
         if driver is not None:
             try:
@@ -239,7 +262,7 @@ def main():
     ttk.Label(sidebar, text='One account session.\nA fresh tab for every FSN.\n\nConfirmed results are\nsaved to your Excel queue.',
               style='Side.TLabel', wraplength=215, justify='left').grid(row=6, column=0, sticky='w')
     sidebar.rowconfigure(7, weight=1)
-    ttk.Label(sidebar, text='Errors stay open for inspection.\nUse Stop to end the run.', style='Side.TLabel',
+    ttk.Label(sidebar, text='Errors are saved to the run trace.\nThe queue continues automatically.', style='Side.TLabel',
               wraplength=215, justify='left').grid(row=8, column=0, sticky='sw', pady=(25, 0))
     content = ttk.Frame(root, style='App.TFrame', padding=(20, 18))
     content.grid(row=0, column=1, sticky='nsew')
@@ -265,7 +288,6 @@ def main():
     status = tk.StringVar(value='Load the queue. DONE accounts are skipped; input lookup uses Vertical + Size.')
     events = queue.Queue()
     stop = threading.Event()
-    error_release = threading.Event()
     state = {'tasks': (), 'busy': False, 'closing': False, 'details': {}, 'trace': None, 'last_error': '',
              'completed': set(), 'failed': set(), 'skipped': set()}
     file_widgets = []
@@ -371,7 +393,7 @@ def main():
         else:
             messagebox.showinfo('Run trace','No application trace has been saved yet.',parent=root)
 
-    def pause_on_failure(driver,task,kind,message,exception):
+    def log_failure(driver,task,kind,message,exception):
         context=f'{task.account.upper()} / {task.row.fsn} / size {task.row.size}\n' if task else ''
         detail=context+str(message)
         try:
@@ -379,8 +401,7 @@ def main():
                 detail=state['trace'].failure(driver,task,kind,message,exception)
         except Exception as exc:
             detail+=f'\n\nCould not save all diagnostics: {exc}'
-        emit('paused',task,detail+'\nFirefox stays open. Click Stop / close browser when you have finished inspecting the error.')
-        error_release.wait()
+        emit('failure_logged',task,detail+'\nDiagnostics captured. Closing the affected tab and continuing to the next task.')
 
     def task_id(task):
         return f'{task.account}-{task.row.number}'
@@ -445,15 +466,14 @@ def main():
             return
         populate(tasks)
         stop.clear()
-        error_release.clear()
         display_error('')
         set_busy(True)
         def work():
             try:
-                summary = run_automatic_queue(tasks, source, template, paths, emit, stop,on_failure=pause_on_failure)
+                summary = run_automatic_queue(tasks, source, template, paths, emit, stop,on_failure=log_failure)
             except Exception as exc:
                 emit('run_error', None, str(exc))
-                pause_on_failure(None,None,'run_error',str(exc),exc)
+                log_failure(None,None,'run_error',str(exc),exc)
                 summary = RunSummary(0, 1, 0, stop.is_set(), str(exc))
             emit('finished', None, summary)
         threading.Thread(target=work, daemon=True).start()
@@ -471,7 +491,6 @@ def main():
 
     def stop_work():
         stop.set()
-        error_release.set()
         status.set('Stopping at the next safe step…')
 
     def task_details(event=None):
@@ -491,7 +510,7 @@ def main():
                         state['completed'].add(task_id(task))
                     elif kind in {'error', 'submit_error', 'tracking_error', 'submission_paused'}:
                         state['failed'].add(task_id(task))
-                    elif kind == 'skipped':
+                    elif kind in {'skipped', 'pending_skip'}:
                         state['skipped'].add(task_id(task))
                     update_counts()
                 if kind == 'loaded':
@@ -524,10 +543,11 @@ def main():
                     show_state(task, 'FAILED — NOT DONE')
                     status.set(f'FAIL: {value}')
                     display_error(state['details'][task_id(task)])
-                elif kind in ('paused','submission_paused'):
+                elif kind in ('failure_logged','submission_paused'):
                     if task is not None:state['details'][task_id(task)]=str(value)
                     display_error(value)
-                    status.set('PAUSED ON ERROR. Firefox is still open. Inspect the page, then click Stop / close browser.')
+                    if task is not None:show_state(task, 'ERROR LOGGED — continuing')
+                    status.set('Error saved to the run trace. Continuing with the next task…')
                 elif kind == 'submitted':
                     correction = f'MRP changed to {value.adjusted_mrp}. ' if value.adjusted_mrp is not None else ''
                     summary = correction + (value.message or 'Success detector matched.')
@@ -561,6 +581,10 @@ def main():
                     display_error(value)
                 elif kind == 'trace_error':
                     display_error(str(value)+'\n'+state['last_error'])
+                elif kind == 'pending_skip':
+                    state['details'][task_id(task)] = str(value)
+                    show_state(task, 'SKIPPED — LEFT PENDING')
+                    status.set(str(value) + ' Moving to the next task.')
                 elif kind == 'skipped':
                     show_state(task, 'SKIPPED — DONE in Excel')
                 elif kind == 'finished':

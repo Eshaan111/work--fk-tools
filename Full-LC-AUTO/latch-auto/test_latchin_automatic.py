@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 from latchin_jobs import build_plan
 from latchin_queue import BrowserSetupError, account_profiles, run_automatic_queue
 from latchin_submit import SubmitResult
-from latchin_automation import VariantAlreadyExists
+from latchin_automation import VariantAlreadyExists, OpeningTaskUnavailable
 from test_latchin_form import example_values
 from test_latchin_jobs import queue_data, row
 
@@ -28,6 +28,7 @@ class AutomaticQueueTests(unittest.TestCase):
         self.close=Mock()
         self.existing_write=Mock()
         self.finish_tab=Mock()
+        self.pending_close=Mock()
         self.drivers=[Mock(),Mock()]
         self.factory=Mock(side_effect=self.drivers)
 
@@ -37,7 +38,31 @@ class AutomaticQueueTests(unittest.TestCase):
             return run_automatic_queue(self.tasks,Path('queue.xlsx'),Path('inputs.xlsx'),
                 {'seema':Path('s'),'prabhu':Path('p')},self.emit,self.stop,
                 self.factory,self.execute,self.submit,self.write,self.close,on_failure=on_failure,
-                existing_writer=self.existing_write,tab_finisher=self.finish_tab)
+                existing_writer=self.existing_write,tab_finisher=self.finish_tab,
+                pending_tab_closer=self.pending_close)
+
+    def test_unavailable_opening_skips_pending_without_pausing_or_writing_and_continues(self):
+        self.execute.side_effect=[OpeningTaskUnavailable('20-second opening limit'),
+                                  self.execute.return_value,self.execute.return_value,self.execute.return_value]
+        handler=Mock()
+        summary=self.run_queue(on_failure=handler)
+        self.assertEqual((summary.completed,summary.skipped,summary.failed),(3,1,0))
+        self.pending_close.assert_called_once_with(self.drivers[0])
+        self.assertEqual(self.submit.call_count,3)
+        self.assertEqual(self.write.call_count,3)
+        self.assertNotIn(self.tasks[0],[c.args[1] for c in self.write.call_args_list])
+        self.existing_write.assert_not_called()
+        handler.assert_not_called()
+
+    def test_failed_tab_cleanup_restarts_browser_and_continues(self):
+        self.execute.side_effect=[OpeningTaskUnavailable('missing')]+[self.execute.return_value]*3
+        self.pending_close.side_effect=[RuntimeError('browser lost'),RuntimeError('browser lost')]
+        self.drivers=[Mock(),Mock(),Mock()]
+        self.factory.side_effect=self.drivers
+        result=self.run_queue(on_failure=Mock())
+        self.assertEqual((result.completed,result.skipped),(3,1))
+        self.assertEqual(self.factory.call_count,3)
+        self.assertEqual(self.write.call_count,3)
 
     def test_confirmed_existing_variant_saves_done_without_submit_and_advances(self):
         self.execute.side_effect = [VariantAlreadyExists('Variant already created.'), self.execute.return_value,
@@ -59,15 +84,14 @@ class AutomaticQueueTests(unittest.TestCase):
         self.write.assert_not_called()
         self.submit.assert_not_called()
 
-    def test_existing_variant_save_failure_halts_and_uses_error_handler(self):
-        self.execute.side_effect = VariantAlreadyExists('Variant already created.')
-        self.existing_write.side_effect = PermissionError('Excel locked')
-        handler = Mock()
-        summary = self.run_queue(on_failure=handler)
-        self.assertIn('DONE could not be saved', summary.halt_reason)
+    def test_existing_variant_save_failure_is_logged_and_next_task_runs(self):
+        self.execute.side_effect=[VariantAlreadyExists('already exists')]+[self.execute.return_value]*3
+        self.existing_write.side_effect=PermissionError('Excel locked')
+        handler=Mock()
+        result=self.run_queue(on_failure=handler)
+        self.assertEqual((result.completed,result.failed),(3,1))
         handler.assert_called_once()
-        self.execute.assert_called_once()
-        self.submit.assert_not_called()
+        self.pending_close.assert_called_once()
 
     def test_all_pending_tasks_fill_submit_save_and_close_without_manual_input(self):
         result=self.run_queue()
@@ -83,13 +107,13 @@ class AutomaticQueueTests(unittest.TestCase):
         self.assertEqual([c.args[3]['_sku_tag'] for c in self.execute.call_args_list],
                          ['_WB28','_WB30','_WB28','_WB30'])
 
-    def test_cleanup_failure_halts_after_done_save_without_resubmitting(self):
+    def test_cleanup_failure_continues_after_done_save_without_resubmitting(self):
         self.finish_tab.side_effect=RuntimeError('tab failed')
-        summary=self.run_queue()
-        self.assertEqual(summary.completed,1)
-        self.assertIn('completed tab could not be closed',summary.halt_reason)
-        self.write.assert_called_once()
-        self.submit.assert_called_once()
+        result=self.run_queue()
+        self.assertEqual(result.completed,4)
+        self.assertEqual(result.halt_reason,'')
+        self.assertEqual(self.write.call_count,4)
+        self.assertEqual(self.pending_close.call_count,4)
 
     def test_failed_form_never_closes_a_task_tab(self):
         self.execute.side_effect=ValueError('field missing')
@@ -137,20 +161,26 @@ class AutomaticQueueTests(unittest.TestCase):
         self.close.assert_called_once()
         self.execute.assert_called_once()
 
-    def test_unconfirmed_submit_halts_without_done_close_or_repeat(self):
-        self.submit.return_value=SubmitResult('unconfirmed',False,1,message='Success not confirmed')
-        result=self.run_queue()
-        self.assertIn('not confirmed',result.halt_reason)
-        self.submit.assert_called_once()
-        self.write.assert_not_called()
-        self.close.assert_not_called()
+    def test_unconfirmed_submit_is_logged_and_not_retried_while_next_tasks_run(self):
+        self.submit.side_effect=[SubmitResult('unconfirmed',False,1,message='Success not confirmed')]+[SubmitResult('success',True,1)]*3
+        calls=Mock()
+        handler=Mock()
+        calls.attach_mock(handler,'diagnostics')
+        calls.attach_mock(self.pending_close,'close_failed_tab')
+        result=self.run_queue(on_failure=handler)
+        self.assertEqual((result.completed,result.failed),(3,1))
+        self.assertEqual([c[0] for c in calls.mock_calls],['diagnostics','close_failed_tab'])
+        self.assertEqual(self.submit.call_count,4)
+        self.assertEqual(self.write.call_count,3)
+        self.assertNotIn(self.tasks[0],[c.args[1] for c in self.write.call_args_list])
 
-    def test_ambiguous_submit_exception_halts_without_repeat(self):
-        self.submit.side_effect=RuntimeError('connection lost after click')
+    def test_ambiguous_submit_exception_is_not_retried_and_next_task_runs(self):
+        self.submit.side_effect=[RuntimeError('connection lost after click')]+[SubmitResult('success',True,1)]*3
         result=self.run_queue()
-        self.assertIn('No automatic repeat',result.halt_reason)
-        self.submit.assert_called_once()
-        self.write.assert_not_called()
+        self.assertEqual((result.completed,result.failed),(3,1))
+        self.assertEqual(self.submit.call_count,4)
+        self.assertEqual(self.write.call_count,3)
+        self.pending_close.assert_called_once()
 
     def test_known_validation_block_stays_pending_and_next_task_runs(self):
         self.submit.side_effect=[SubmitResult('blocked',False,1,message='MRP too low')]+[SubmitResult('success',True,1)]*3
@@ -159,27 +189,36 @@ class AutomaticQueueTests(unittest.TestCase):
         self.assertEqual(self.write.call_count,3)
         self.assertEqual(self.close.call_count,3)
 
+    def test_diagnostic_callback_failure_does_not_stop_next_task(self):
+        self.execute.side_effect=[ValueError('missing field')]+[self.execute.return_value]*3
+        handler=Mock(side_effect=OSError('cannot write snapshot'))
+        result=self.run_queue(on_failure=handler)
+        self.assertEqual((result.completed,result.failed),(3,1))
+        self.pending_close.assert_called_once()
+        self.assertIn('trace_error',[c.args[0] for c in self.emit.call_args_list])
+
     def test_fill_failure_is_not_submitted_and_next_task_runs(self):
         self.execute.side_effect=[ValueError('Size missing')]+[Mock(filled_fields=('SKU',),entered_sku='BASE-A1B2C3D')]*3
         result=self.run_queue()
         self.assertEqual((result.completed,result.failed),(3,1))
         self.assertEqual(self.submit.call_count,3)
 
-    def test_done_save_failure_halts_and_does_not_resubmit_confirmed_listing(self):
-        self.write.side_effect=PermissionError('Excel locked')
-        result=self.run_queue()
-        self.assertIn('Do not resubmit',result.halt_reason)
-        self.submit.assert_called_once()
-        self.close.assert_not_called()
-        self.assertIn('tracking_error',[c.args[0] for c in self.emit.call_args_list])
+    def test_done_save_failure_logs_sku_and_continues_without_resubmitting(self):
+        self.write.side_effect=[PermissionError('Excel locked'),None,None,None]
+        handler=Mock()
+        result=self.run_queue(on_failure=handler)
+        self.assertEqual((result.completed,result.failed),(3,1))
+        self.assertEqual(self.submit.call_count,4)
+        self.assertIn('BASE-A1B2C3D',handler.call_args.args[3])
+        self.assertIn('Do not resubmit',handler.call_args.args[3])
+        self.pending_close.assert_called_once()
 
-    def test_popup_close_failure_leaves_done_saved_and_halts(self):
-        self.close.side_effect=ValueError('close icon missing')
+    def test_popup_close_failure_keeps_done_saved_and_continues(self):
+        self.close.side_effect=[ValueError('close icon missing'),None,None,None]
         result=self.run_queue()
-        self.assertEqual(result.completed,1)
-        self.assertIn('DONE is saved',result.halt_reason)
-        self.write.assert_called_once()
-        self.submit.assert_called_once()
+        self.assertEqual(result.completed,4)
+        self.assertEqual(self.write.call_count,4)
+        self.pending_close.assert_called_once()
 
     def test_newly_done_rows_are_skipped_without_browser(self):
         self.queue=queue_data(replace(row(),seema_done=True,prabhu_done=True),replace(row(number=3,size='30'),seema_done=True,prabhu_done=True))

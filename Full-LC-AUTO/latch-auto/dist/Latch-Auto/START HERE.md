@@ -9,10 +9,17 @@ seller account profiles must already be present on the computer.
 4. The queue fills, submits, checks success, saves the matching account, and advances.
 
 Every FSN task opens a fresh tab. Completed tabs close after a three-second cooldown.
+Opening the product and locating/clicking ADD VARIANT share a 20-second limit.
+If that opening control is unavailable, the task stays pending in Excel, its tab
+closes, and the queue continues. Filling/submission errors are logged and skipped too.
 SKUs end with a readable vertical/size tag, such as `_WB34` or `_GR34`, after the random code.
 The browser session is reused for the same
-account. Failed tasks pause with Firefox open; inspect **Error details** and use
-**Open run trace**, then click **Stop / close browser** to end the run.
+account. Failed tasks save diagnostics before closing their tab and continuing.
+Inspect **Error details** or **Open run trace**. The run folder contains
+`errors-summary.txt`, `trace.log`, `trace.jsonl`, and per-error HTML/screenshots
+when available. Share that entire run folder for diagnosis. Unconfirmed tasks
+stay pending; confirmed DONE/SKU updates remain saved even if popup cleanup fails.
+Unknown submit outcomes are never retried automatically during the same run.
 
 Confirmed submission saves DONE and the entered SKU. A confirmed existing-variant
 message with no usable creation action saves only DONE, preserving SKU cells.

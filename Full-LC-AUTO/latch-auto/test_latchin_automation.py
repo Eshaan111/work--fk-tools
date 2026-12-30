@@ -244,6 +244,30 @@ class StartSellingTests(unittest.TestCase):
                 run_latchin_flow(Mock(), DEFAULT_FSN, '28', example_values())
         mocks['fill_latchin_form'].assert_not_called()
 
+    def test_opening_missing_control_uses_20_second_budget_and_never_fills(self):
+        from latchin_automation import OpeningTaskUnavailable
+        mocks=self.flow_mocks()
+        mocks['check_add_variant'].return_value=False
+        driver=Mock()
+        with patch.multiple('latchin_automation',**mocks):
+            with self.assertRaises(OpeningTaskUnavailable):
+                run_latchin_flow(driver,DEFAULT_FSN,'28',example_values())
+        driver.set_page_load_timeout.assert_called_once_with(20)
+        self.assertLessEqual(mocks['check_add_variant'].call_args.kwargs['timeout'],20)
+        mocks['fill_latchin_form'].assert_not_called()
+
+    def test_navigation_timeout_does_not_add_a_second_20_second_wait(self):
+        from latchin_automation import OpeningTaskUnavailable
+        mocks=self.flow_mocks()
+        mocks['check_add_variant'].return_value=False
+        driver=Mock()
+        driver.get.side_effect=TimeoutException()
+        with patch.multiple('latchin_automation',**mocks), patch('latchin_automation.time.monotonic',side_effect=[100,121]):
+            with self.assertRaises(OpeningTaskUnavailable):
+                run_latchin_flow(driver,DEFAULT_FSN,'28',example_values())
+        driver.execute_script.assert_called_once_with('window.stop();')
+        self.assertEqual(mocks['check_add_variant'].call_args.kwargs['timeout'],0)
+
     def test_form_not_appearing_prevents_form_fill(self):
         mocks = self.flow_mocks()
         mocks['wait_for_latch_form'].side_effect = ValueError('Form did not appear')

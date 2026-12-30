@@ -26,7 +26,7 @@ def clean_root_callbacks(root):
 
 @unittest.skipUnless(os.getenv('LATCHIN_UI_TEST') == '1', 'Opt-in native Tkinter UI test')
 class QueueUiTests(unittest.TestCase):
-    def test_failure_text_remains_visible_and_worker_waits_until_stop(self):
+    def test_failure_is_logged_and_worker_returns_without_user_stop(self):
         original_tk=tk.Tk; errors=[]; checked=[]; completed=[]
         data=QueueInputs(Path('queue.xlsx'),'Sheet1',(
             QueueRow(2,'JEAHJGX5FSRTAVUX','28','WearWorld','WHITE BAGGY',False,True),
@@ -41,37 +41,29 @@ class QueueUiTests(unittest.TestCase):
             emit('error',task,'MRP field missing')
             options['on_failure'](Mock(),task,'error','MRP field missing',ValueError('MRP field missing'))
             completed.append(True)
-            return latchin_queue.RunSummary(0,1,0,True)
+            return latchin_queue.RunSummary(0,1,0,False)
         def make_root():
             root=clean_root_callbacks(original_tk());root.withdraw();deadline=time.monotonic()+8
-            def tick(stage=0):
+            def tick(started=False):
                 try:
                     widgets=children(root)
                     start=next(w for w in widgets if isinstance(w,ttk.Button) and w.cget('text')=='Start automatic latching')
-                    stop=next(w for w in widgets if isinstance(w,ttk.Button) and w.cget('text')=='Stop / close browser')
-                    text=next(w for w in widgets if isinstance(w,tk.Text)).get('1.0','end')
                     tree=next(w for w in widgets if isinstance(w,ttk.Treeview))
-                    if stage==0 and tree.get_children() and str(start.cget('state'))=='normal':
-                        start.invoke();root.after(50,lambda:tick(1));return
-                    if stage==1 and 'Firefox stays open' in text:
+                    text=next(w for w in widgets if isinstance(w,tk.Text)).get('1.0','end')
+                    if not started and tree.get_children() and str(start.cget('state'))=='normal':
+                        start.invoke();root.after(50,lambda:tick(True));return
+                    if started and completed and str(start.cget('state'))=='normal':
                         self.assertIn('MRP field missing',text)
                         self.assertIn('fill:mrp',text)
-                        self.assertEqual(str(start.cget('state')),'disabled')
-                        self.assertEqual(completed,[])
+                        self.assertIn('Diagnostics captured',text)
+                        self.assertNotIn('Firefox stays open',text)
                         notebook=next(w for w in widgets if isinstance(w,ttk.Notebook))
                         self.assertEqual(notebook.tab(notebook.select(),'text'),'Error details')
-                        checked.append(True)
-                        stop.invoke();root.after(50,lambda:tick(2));return
-                    if stage==2 and completed and str(start.cget('state'))=='normal':
-                        self.assertIn('MRP field missing',text)
-                        root.destroy();return
-                    if time.monotonic()>deadline:raise AssertionError('Error was not held visibly until Stop.')
-                    root.after(50,lambda:tick(stage))
+                        checked.append(True);root.destroy();return
+                    if time.monotonic()>deadline:raise AssertionError('Worker did not continue automatically after logging failure.')
+                    root.after(50,lambda:tick(started))
                 except Exception as exc:
-                    errors.append(exc)
-                    for button in children(root):
-                        if isinstance(button,ttk.Button) and button.cget('text')=='Stop / close browser':button.invoke()
-                    root.destroy()
+                    errors.append(exc);root.destroy()
             def load():
                 next(w for w in children(root) if isinstance(w,ttk.Button) and w.cget('text')=='Load queue').invoke()
                 root.after(50,tick)
@@ -87,6 +79,7 @@ class QueueUiTests(unittest.TestCase):
             latchin_queue.main()
         if errors:raise errors[0]
         self.assertEqual(checked,[True])
+        trace.failure.assert_called_once()
 
     def test_start_button_runs_automatic_queue_and_returns_to_idle_without_next(self):
         original_tk=tk.Tk
