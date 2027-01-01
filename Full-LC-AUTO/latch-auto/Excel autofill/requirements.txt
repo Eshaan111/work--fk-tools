@@ -1,0 +1,5 @@
+selenium
+lz4>=4.4,<5
+beautifulsoup4
+Pillow>=11,<13
+openpyxl
