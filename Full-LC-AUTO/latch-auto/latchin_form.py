@@ -122,6 +122,10 @@ class ExcelRow:
     formula_fields: tuple[str, ...]
 
 
+class MissingInputRow(ValueError):
+    """The exact requested vertical/size pair has no configured input row."""
+
+
 @dataclass(frozen=True)
 class ExcelInputs:
     path: Path
@@ -131,7 +135,7 @@ class ExcelInputs:
         vertical, size = row_key(vertical, size)
         matches = self.rows.get((vertical, size), ())
         if not matches:
-            raise ValueError(f"No Excel row for vertical {vertical}, size {size}.")
+            raise MissingInputRow(f"No Excel row for vertical {vertical}, size {size}.")
         if len(matches) > 1:
             numbers = ", ".join(str(row.number) for row in matches)
             raise ValueError(f"Duplicate Excel rows for vertical {vertical}, size {size}: rows {numbers}.")

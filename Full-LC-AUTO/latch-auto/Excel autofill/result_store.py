@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import shutil
 import re
+from excel_schema import check_headers
 
 
 def checked_rows(report):
@@ -35,8 +36,9 @@ def existing_fsns(root):
         book=load_workbook(workbook,read_only=True,data_only=False)
         try:
             rows=iter(book.active.values)
-            if next(rows,None)!=('FSN','SIZE','VERTICAL'):raise ValueError('Common Excel must have FSN, SIZE, VERTICAL columns.')
-            for fsn,size,vertical in rows:
+            check_headers(next(rows,()))
+            for record in rows:
+                fsn,size,vertical=record[:3]
                 if fsn:add(str(fsn),size)
         finally:book.close()
     return known

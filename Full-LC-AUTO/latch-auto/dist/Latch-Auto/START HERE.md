@@ -13,6 +13,10 @@ It resets when a new queue is loaded or started and closes with the app.
 3. Select the computer and account, click **Load queue**, then **Start automatic latching**.
 4. The queue fills, submits, checks success, saves the matching account, and advances.
 
+Only an exact VERTICAL + SIZE input-template row can be used. Sizes without their
+own configured row are logged and skipped, staying pending in Excel. No default
+or neighboring size is substituted. This match is rechecked before execution.
+
 Every FSN task opens a fresh tab. Completed tabs close after a three-second cooldown.
 Opening the product and locating/clicking ADD VARIANT share a 20-second limit.
 If that opening control is unavailable, the task stays pending in Excel, its tab

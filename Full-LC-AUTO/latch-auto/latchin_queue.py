@@ -15,7 +15,7 @@ from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.firefox.service import Service
 
 from latchin_automation import PROJECT_ROOT, VariantAlreadyExists, OpeningTaskUnavailable, load_profiles, run_latchin_flow
-from latchin_form import EXCEL_INPUT_CACHE, TEMPLATE_PATH, sku_readable_tag
+from latchin_form import EXCEL_INPUT_CACHE, TEMPLATE_PATH, MissingInputRow, sku_readable_tag
 from latchin_jobs import ACCOUNTS, DEFAULT_QUEUE_PATH, QUEUE_INPUT_CACHE, build_plan, mark_task_done, mark_task_already_exists, refresh_task
 from latchin_submit import close_success_popup, submit_with_mrp_retry
 from latchin_trace import RunTrace
@@ -128,6 +128,10 @@ def run_automatic_queue(tasks, queue_path, input_path, profiles, emit, stop,
             emit('step',task,'read_queue_and_inputs')
             try:
                 current = refresh_task(task, QUEUE_INPUT_CACHE.load(queue_path), EXCEL_INPUT_CACHE.load(input_path))
+            except MissingInputRow as exc:
+                skipped += 1
+                emit('pending_skip',task,f'Queue row {task.row.number}, {task.account.upper()}: {exc} Left pending; no fallback inputs.')
+                continue
             except Exception as exc:
                 halt_reason = f'Queue or input data needs attention: {exc}'
                 failed += 1
@@ -474,7 +478,7 @@ def main():
             state['trace'].event('run_config',value={'queue':str(source),'inputs':str(template),'computer':laptop.get(),'accounts':selected_accounts()})
             # Rebuild before starting so newly DONE rows are not processed.
             tasks = build_plan(QUEUE_INPUT_CACHE.load(source), EXCEL_INPUT_CACHE.load(template), selected_accounts())
-            paths = account_profiles(profiles, laptop.get(), tuple(dict.fromkeys(t.account for t in tasks)))
+            paths = account_profiles(profiles, laptop.get(), tuple(dict.fromkeys(t.account for t in tasks if not t.skip_reason)))
         except Exception as exc:
             detail=str(exc)
             if state['trace'] is not None:
@@ -505,7 +509,9 @@ def main():
         tree.delete(*tree.get_children())
         for task in tasks:
             row = task.row
-            tree.insert('', 'end', iid=task_id(task), values=(row.number, task.account.upper(), row.fsn, row.size, row.vertical, row.brand, 'PENDING'))
+            label='WILL SKIP — NO EXACT INPUT ROW' if task.skip_reason else 'PENDING'
+            tree.insert('', 'end', iid=task_id(task), values=(row.number, task.account.upper(), row.fsn, row.size, row.vertical, row.brand, label))
+            if task.skip_reason:state['details'][task_id(task)]=task.skip_reason
         update_counts()
 
     def stop_work():

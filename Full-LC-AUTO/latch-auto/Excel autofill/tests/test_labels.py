@@ -39,9 +39,9 @@ class LabelTests(unittest.TestCase):
         self.assertEqual(session.save_label(session.groups[0],'WB'),2)
         book=load_workbook(session.output,read_only=True)
         self.assertEqual(book.sheetnames,['Labels'])
-        self.assertEqual(list(book.active.values),[('FSN','SIZE','VERTICAL'),
-            (FIRST,'28','WHITE BAGGY'),(SECOND,'30','WHITE BAGGY')])
-        book.close()
+        rows=list(book.active.values);book.close()
+        self.assertEqual(rows[0],('FSN','SIZE','VERTICAL','TEST URL'))
+        self.assertEqual([row[:3] for row in rows[1:]],[(FIRST,'28','WHITE BAGGY'),(SECOND,'30','WHITE BAGGY')])
 
     def test_resume_does_not_relabel_completed_group(self):
         session=LabelSession(self.root);session.save_label(session.groups[0],'GB')
@@ -97,9 +97,81 @@ class LabelTests(unittest.TestCase):
     def test_single_report_can_be_opened_directly(self):
         self.assertEqual(len(LabelSession(self.report).groups),1)
 
+    def test_correct_saved_grey_to_ice_updates_only_that_products_rows(self):
+        third='JEAHZ523T564GSBG'
+        make_group(self.root,'002_product',pairs=[('32',third)])
+        session=LabelSession(self.root)
+        session.save_label(session.groups[0],'GB');session.save_label(session.groups[1],'BB')
+        reopened=LabelSession(self.root)
+        self.assertEqual(reopened.save_label(reopened.groups[0],'IB'),3)
+        book=load_workbook(reopened.output)
+        try:
+            rows=list(book.active.values)
+            self.assertEqual([r[:3] for r in rows[1:]],[(FIRST,'28','ICE BAGGY'),(SECOND,'30','ICE BAGGY'),(third,'32','BLACK BAGGY')])
+            for number in range(2,5):self.assertIsNotNone(book.active.cell(number,4).hyperlink)
+        finally:book.close()
+        self.assertEqual(LabelSession(self.root).labels[session.groups[0].key],'IB')
+
+    def test_repeated_corrections_do_not_append_duplicate_rows(self):
+        session=LabelSession(self.root)
+        for code in ('GB','IB','WB','IB'):
+            self.assertEqual(session.save_label(session.groups[0],code),2)
+        book=load_workbook(session.output,read_only=True)
+        try:self.assertEqual(book.active.max_row,3)
+        finally:book.close()
+
+    def test_failed_correction_keeps_original_workbook_and_saved_code(self):
+        session=LabelSession(self.root);session.save_label(session.groups[0],'GB')
+        before=session.output.read_bytes()
+        with patch('label_sizes.os.replace',side_effect=PermissionError('Excel is open')):
+            with self.assertRaises(PermissionError):session.save_label(session.groups[0],'IB')
+        self.assertEqual(session.output.read_bytes(),before)
+        self.assertEqual(session.labels[session.groups[0].key],'GB')
+
 
 @unittest.skipUnless(os.getenv('LABEL_UI_TEST')=='1','Opt-in native labeling UI check')
 class LabelUiTests(unittest.TestCase):
+    def test_all_saved_products_can_be_reopened_browsed_and_corrected_with_arrow_bindings(self):
+        import tkinter as tk
+        from tkinter import ttk
+        import re
+        import label_sizes
+        original=tk.Tk;errors=[];checked=[]
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory);make_group(folder)
+            third='JEAHZ523T564GSBG';make_group(folder,'002_product',pairs=[('32',third)])
+            session=LabelSession(folder)
+            session.save_label(session.groups[0],'GB');session.save_label(session.groups[1],'BB')
+            def children(w):return [x for c in w.winfo_children() for x in [c,*children(c)]]
+            def make_root():
+                root=original();root.withdraw()
+                def inspect():
+                    try:
+                        widgets=children(root);entry=next(w for w in widgets if isinstance(w,ttk.Entry))
+                        def key(name):
+                            binding=entry.bind(name)
+                            command=re.search(r'\[([^\s]+)',binding).group(1)
+                            self.assertEqual(root.tk.call(command),'break')
+                        self.assertEqual(entry.get(),'GB')
+                        key('<Right>');self.assertEqual(entry.get(),'BB')
+                        entry.delete(0,'end');entry.insert(0,'WS')
+                        key('<Left>');self.assertEqual(entry.get(),'GB')
+                        entry.delete(0,'end');entry.insert(0,'IB')
+                        next(w for w in widgets if isinstance(w,ttk.Button) and w.cget('text')=='Save vertical & next').invoke()
+                        key('<Right>');self.assertEqual(entry.get(),'WS')
+                        key('<Left>');self.assertEqual(entry.get(),'IB')
+                        book=load_workbook(folder/'labeled_sizes.xlsx',read_only=True)
+                        rows=list(book.active.values);book.close()
+                        self.assertEqual([r[2] for r in rows[1:]],['ICE BAGGY','ICE BAGGY','BLACK BAGGY'])
+                        checked.append(True)
+                    except Exception as exc:errors.append(exc)
+                    finally:root.destroy()
+                root.after(100,inspect);return root
+            with patch('label_sizes.tk.Tk',side_effect=make_root),patch('sys.argv',['label_sizes',str(folder)]),patch('label_sizes.messagebox.showinfo'):
+                label_sizes.main()
+        if errors:raise errors[0]
+        self.assertEqual(checked,[True])
+
     def test_displays_cover_sizes_filename_and_exports_entered_code(self):
         import tkinter as tk
         from tkinter import ttk

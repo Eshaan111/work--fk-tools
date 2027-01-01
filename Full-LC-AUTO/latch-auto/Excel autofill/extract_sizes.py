@@ -137,7 +137,7 @@ def read_live_size_links(browser, url, trace):
     return variants
 
 
-def extract_live(url, output, timeout=20, capture_page=False, trace=None):
+def extract_live(url, output, timeout=20, capture_page=False, trace=None, headless=False):
     trace=trace or ExtractionTrace(output,url)
     from selenium import webdriver
     from selenium.webdriver.firefox.service import Service
@@ -153,7 +153,8 @@ def extract_live(url, output, timeout=20, capture_page=False, trace=None):
     options = Options()
     options.add_argument('-no-remote')
     options.add_argument('-new-instance')
-    trace.step('launch_firefox',temporary_profile=True,driver_path=driver_path)
+    if headless:options.add_argument('-headless')
+    trace.step('launch_firefox',temporary_profile=True,driver_path=driver_path,headless=headless)
     service=Service(executable_path=driver_path,log_output=str(trace.folder/'geckodriver.log')) if driver_path else Service(log_output=str(trace.folder/'geckodriver.log'))
     def close_service():
         try:
@@ -222,23 +223,23 @@ def extract_live(url, output, timeout=20, capture_page=False, trace=None):
             close_service()
 
 
-def process_product(folder, url=None, html_path=None, base_url=None, sizes_only=False, known=None):
+def process_product(folder, url=None, html_path=None, base_url=None, sizes_only=False, known=None, headless=False):
     trace=ExtractionTrace(folder,url or base_url)
     try:
-        return _process_product(folder,url,html_path,base_url,sizes_only,trace,known)
+        return _process_product(folder,url,html_path,base_url,sizes_only,trace,known,headless)
     except Exception as exc:
         trace.failure(exc)
         raise
 
 
-def _process_product(folder, url, html_path, base_url, sizes_only, trace, known=None):
+def _process_product(folder, url, html_path, base_url, sizes_only, trace, known=None, headless=False):
     trace.step('read_saved_html' if html_path else 'start_browser_extraction')
     if html_path:
         html=html_path.read_text(encoding='utf-8-sig')
         variants=extract_html(html,base_url)
     else:
         product_identity(url)
-        variants,html=extract_live(url,folder,capture_page=True,trace=trace)
+        variants,html=extract_live(url,folder,capture_page=True,trace=trace,headless=headless)
     variants,duplicates=unique_variants(variants,known or {})
     trace.event('extraction_deduplicated',new=len(variants),duplicates=duplicates)
     folder.mkdir(parents=True,exist_ok=True)
@@ -284,7 +285,7 @@ def save_error(folder):
         (folder/'error.txt').write_text(traceback.format_exc(),encoding='utf-8')
 
 
-def process_urls(urls, folder, sizes_only=False):
+def process_urls(urls, folder, sizes_only=False, headless=False):
     """Publish unique successes and retain only traces for failed extractions."""
     root=Path(folder).resolve().parent;run_id=Path(folder).name
     migrate_legacy_successes(root)
@@ -299,7 +300,7 @@ def process_urls(urls, folder, sizes_only=False):
         entry={'source_url':url,'source_fsn':fsn}
         print(f'\n[{index}/{len(urls)}] {url}')
         try:
-            report=process_product(target,url=url,sizes_only=sizes_only,known=known)
+            report=process_product(target,url=url,sizes_only=sizes_only,known=known,headless=headless)
             fresh=report['variants']
             additions={row['fsn']:row['size'] for row in fresh}
             success,logs=publish(root,target,run_id,name,report=report)
@@ -334,6 +335,7 @@ def main():
     parser.add_argument('--profile',help='Firefox profile name or folder (otherwise prompted)')
     parser.add_argument('--output',type=Path,default=ROOT/'results')
     parser.add_argument('--sizes-only',action='store_true',help='Extract URLs/FSNs without downloading covers')
+    parser.add_argument('--headless',action='store_true',help='Run controlled Firefox in background without a browser window')
     args=parser.parse_args()
     folder=args.output/datetime.now().strftime('%Y%m%d_%H%M%S_%f')
     try:
@@ -363,7 +365,7 @@ def main():
                 print(f'Profile: {name}; saved session: {session.name}. Saved tabs can lag behind Firefox.')
             urls=product_tab_urls(tab_urls(read_session(session)))
         print(f'Processing all {len(urls)} product URLs sequentially. Existing Firefox tabs stay untouched.')
-        summary=process_urls(urls,folder,args.sizes_only)
+        summary=process_urls(urls,folder,args.sizes_only,headless=args.headless)
         return 1 if summary['failed'] else 0
     except Exception as exc:
         error_folder=args.output/'failed'/folder.name/'run'

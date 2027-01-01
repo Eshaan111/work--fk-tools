@@ -3,8 +3,8 @@
   "app_root": "C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\dist\\Latch-Auto",
   "queue_path": "C:\\work-mom\\LISTING IMAGES AUTOMATED\\LATCH DATA.xlsx",
   "input_path": "C:\\Users\\ESHAAN\\HAKUR\\work--fk-tools\\Full-LC-AUTO\\latch-auto\\dist\\Latch-Auto\\Latchin-input-template.xlsx",
-  "queue_rows": 96,
-  "pending_tasks": 128,
+  "queue_rows": 377,
+  "pending_tasks": 429,
   "profiles": 6,
   "driver_bundled": true
 }

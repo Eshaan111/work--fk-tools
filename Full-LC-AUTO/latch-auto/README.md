@@ -42,6 +42,13 @@ DONE and that same SKU are saved together for the matching account. MRP retries
 reuse the entered SKU. Failed or unconfirmed tasks write neither DONE nor SKU.
 Already-DONE rows are skipped; a missing SKU from an older run is not guessed.
 
+Input selection requires an exact normalized **VERTICAL + SIZE** key. Pending
+tasks with no explicit template row are shown as `WILL SKIP — NO EXACT INPUT ROW`,
+then logged and skipped without opening a product page or changing Excel status.
+No neighboring size, default size, or other vertical supplies their values. The
+exact row is checked again immediately before running; a removed row is skipped
+instead of using cached values. Invalid/duplicate configured rows remain errors.
+
 Every FSN task opens and switches to a new tab in that account's Firefox session.
 After confirmed completion is saved, the task tab closes following a three-second
 cooldown, then the next task opens its own tab. Failed tabs are captured in the run

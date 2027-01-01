@@ -13,7 +13,7 @@ from zipfile import BadZipFile
 from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 
-from latchin_form import ExcelInputCache, ExcelInputs, cell_text, row_key
+from latchin_form import ExcelInputCache, ExcelInputs, MissingInputRow, cell_text, row_key
 from latchin_paths import queue_path_for_laptop
 
 
@@ -70,6 +70,7 @@ class LatchTask:
     row: QueueRow
     account: str
     values: Mapping[str, str]
+    skip_reason: str = ''
 
 
 def read_queue_inputs(path: Path) -> QueueInputs:
@@ -185,6 +186,7 @@ def build_plan(queue: QueueInputs, inputs: ExcelInputs, accounts=ACCOUNTS) -> tu
     if not accounts or len(set(accounts)) != len(accounts) or any(a not in ACCOUNTS for a in accounts):
         raise ValueError('Choose SEEMA, PRABHU, or both accounts.')
     values_by_key = {}
+    missing_by_key = {}
     tasks = []
     # Keep one Firefox session per account; preserve workbook row order within it.
     for account in ACCOUNTS:
@@ -197,9 +199,13 @@ def build_plan(queue: QueueInputs, inputs: ExcelInputs, accounts=ACCOUNTS) -> tu
             if key not in values_by_key:
                 try:
                     values_by_key[key] = MappingProxyType(inputs.get_row(*key))
+                except MissingInputRow as exc:
+                    values_by_key[key] = MappingProxyType({})
+                    missing_by_key[key] = str(exc)
                 except ValueError as exc:
                     raise ValueError(f'Queue row {row.number}, {account.upper()}: {exc}') from exc
-            tasks.append(LatchTask(row, account, values_by_key[key]))
+            reason=f'Queue row {row.number}, {account.upper()}: {missing_by_key[key]} Left pending; no fallback inputs.' if key in missing_by_key else ''
+            tasks.append(LatchTask(row, account, values_by_key[key],reason))
     return tuple(tasks)
 
 

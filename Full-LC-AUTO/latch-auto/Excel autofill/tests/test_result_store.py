@@ -83,8 +83,9 @@ class StoreTests(unittest.TestCase):
         second.save_label(pending[0],'GB')
         self.assertEqual(second.output,before)
         book=load_workbook(second.output,read_only=True)
-        self.assertEqual(list(book.active.values),[('FSN','SIZE','VERTICAL'),(A,'28','WHITE BAGGY'),
-            (B,'30','WHITE BAGGY'),(C,'32','GREY BAGGY')]);book.close()
+        rows=list(book.active.values);book.close()
+        self.assertEqual(rows[0],('FSN','SIZE','VERTICAL','TEST URL'))
+        self.assertEqual([row[:3] for row in rows[1:]],[(A,'28','WHITE BAGGY'),(B,'30','WHITE BAGGY'),(C,'32','GREY BAGGY')])
         self.assertEqual(len(list(self.root.glob('*.xlsx'))),1)
         resumed=LabelSession(self.root)
         self.assertTrue(all(g.key in resumed.labels for g in resumed.groups))
