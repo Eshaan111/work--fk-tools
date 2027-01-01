@@ -13,6 +13,11 @@ It resets when a new queue is loaded or started and closes with the app.
 3. Select the computer and account, click **Load queue**, then **Start automatic latching**.
 4. The queue fills, submits, checks success, saves the matching account, and advances.
 
+Use the **Latching limit** slider after loading to run only the first 10, 50, or
+another number of eligible account/FSN/size tasks. Default is All. The limit is
+combined across selected accounts and follows the displayed queue order. Failures
+stay pending; no extra tasks beyond that selected group are run automatically.
+
 Only an exact VERTICAL + SIZE input-template row can be used. Sizes without their
 own configured row are logged and skipped, staying pending in Excel. No default
 or neighboring size is substituted. This match is rechecked before execution.

@@ -16,6 +16,15 @@ Existing release workbooks and config are preserved on rebuild.
 2. Select the computer and account, then click **Load queue**.
 3. Click **Start automatic latching**.
 
+After **Load queue**, use the **Latching limit** slider to select the first N
+eligible pending tasks (for example 10 or 50). Default is All. One task is one
+account + FSN + size; Both accounts share one combined cap in the existing
+SEEMA-then-PRABHU queue order. The preview and planned counter show only selected
+tasks. Unsupported input sizes are excluded before limiting and logged separately.
+The slider is locked during a run. The queue is rebuilt before Start so already
+DONE accounts are excluded before choosing the top N. Failures stay pending and
+do not cause extra tasks beyond the selected limit to run.
+
 The active `LATCH DATA.xlsx` is in `C:\work-mom\LISTING IMAGES AUTOMATED` on ASUS,
 and `G:\Other computers\My Laptop\work-mom\LISTING IMAGES AUTOMATED` on HP/VAIO.
 Selecting the computer switches its queue path. The input template stays beside
@@ -43,8 +52,8 @@ reuse the entered SKU. Failed or unconfirmed tasks write neither DONE nor SKU.
 Already-DONE rows are skipped; a missing SKU from an older run is not guessed.
 
 Input selection requires an exact normalized **VERTICAL + SIZE** key. Pending
-tasks with no explicit template row are shown as `WILL SKIP — NO EXACT INPUT ROW`,
-then logged and skipped without opening a product page or changing Excel status.
+tasks with no explicit template row are excluded from the eligible slider count,
+logged in Activity/run traces, and skipped without opening a product page or changing Excel status.
 No neighboring size, default size, or other vertical supplies their values. The
 exact row is checked again immediately before running; a removed row is skipped
 instead of using cached values. Invalid/duplicate configured rows remain errors.

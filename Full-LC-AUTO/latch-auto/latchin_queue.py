@@ -16,7 +16,7 @@ from selenium.webdriver.firefox.service import Service
 
 from latchin_automation import PROJECT_ROOT, VariantAlreadyExists, OpeningTaskUnavailable, load_profiles, run_latchin_flow
 from latchin_form import EXCEL_INPUT_CACHE, TEMPLATE_PATH, MissingInputRow, sku_readable_tag
-from latchin_jobs import ACCOUNTS, DEFAULT_QUEUE_PATH, QUEUE_INPUT_CACHE, build_plan, mark_task_done, mark_task_already_exists, refresh_task
+from latchin_jobs import ACCOUNTS, DEFAULT_QUEUE_PATH, QUEUE_INPUT_CACHE, build_plan, mark_task_done, mark_task_already_exists, refresh_task, limit_latching_tasks
 from latchin_submit import close_success_popup, submit_with_mrp_retry
 from latchin_trace import RunTrace
 from latchin_ui import apply_theme, CounterOverlay
@@ -294,7 +294,7 @@ def main():
     events = queue.Queue()
     stop = threading.Event()
     state = {'tasks': (), 'busy': False, 'closing': False, 'details': {}, 'trace': None, 'last_error': '',
-             'completed': set(), 'failed': set(), 'skipped': set()}
+             'completed': set(), 'failed': set(), 'skipped': set(), 'all_tasks': (), 'limit_all': True}
     overlay = CounterOverlay(root)
     file_widgets = []
 
@@ -318,6 +318,10 @@ def main():
     def laptop_changed(event=None):
         queue_path.set(str(queue_path_for_laptop(laptop.get())))
         state['tasks'] = ()
+        state['all_tasks'] = ()
+        state['limit_all'] = True
+        limit_scale.configure(state='disabled')
+        limit_caption.set('Load queue to set a limit')
         state['details'] = {}
         tree.delete(*tree.get_children())
         for key in ('completed', 'failed', 'skipped'):
@@ -329,6 +333,15 @@ def main():
     ttk.Label(frame, text='Accounts').grid(row=4, column=2, sticky='e')
     account_box = ttk.Combobox(frame, textvariable=account, values=['Both', 'SEEMA', 'PRABHU'], state='readonly', width=15)
     account_box.grid(row=4, column=3, sticky='w', padx=8)
+    limit_value=tk.DoubleVar(value=1)
+    limit_caption=tk.StringVar(value='Load queue to set a limit')
+    limit_frame=ttk.Frame(frame,style='Card.TFrame')
+    limit_frame.grid(row=5,column=0,columnspan=5,sticky='ew',pady=(8,0))
+    limit_frame.columnconfigure(1,weight=1)
+    ttk.Label(limit_frame,text='Latching limit').grid(row=0,column=0,sticky='w',padx=(0,12))
+    limit_scale=ttk.Scale(limit_frame,from_=1,to=1,variable=limit_value,orient='horizontal',state='disabled')
+    limit_scale.grid(row=0,column=1,sticky='ew')
+    ttk.Label(limit_frame,textvariable=limit_caption).grid(row=0,column=2,sticky='e',padx=(12,0))
     queue_card = ttk.Frame(content, style='Card.TFrame', padding=(18, 16))
     queue_card.grid(row=1, column=0, sticky='nsew', pady=(14, 0))
     queue_card.columnconfigure(0, weight=1)
@@ -376,7 +389,7 @@ def main():
 
     def append_activity(kind, task, value):
         context = f'{task.account.upper()} / {task.row.fsn} / {task.row.size}: ' if task else ''
-        detail = str(value) if kind in {'step', 'error', 'already_exists', 'load_error', 'run_error', 'tracking_error'} else ''
+        detail = str(value) if kind in {'step', 'error', 'already_exists', 'load_error', 'run_error', 'tracking_error','input_not_configured'} else ''
         activity_text.config(state='normal')
         activity_text.insert('end', f'{kind.upper():18} {context}{detail}\n')
         if int(activity_text.index('end-1c').split('.')[0]) > 1500:
@@ -447,8 +460,33 @@ def main():
         laptop_box.config(state='disabled' if value else 'readonly')
         account_box.config(state='disabled' if value else 'readonly')
         stop_button.config(state='normal' if value else 'disabled')
+        limit_scale.configure(state='disabled' if value or not limit_latching_tasks(state['all_tasks']) else 'normal')
         for widget in file_widgets:
             widget.config(state='disabled' if value else 'normal')
+
+    def apply_limit(tasks, reset=False):
+        state['all_tasks']=tuple(tasks)
+        total=len(limit_latching_tasks(tasks))
+        if reset:state['limit_all']=True
+        count=total if state['limit_all'] else min(total,max(0,int(round(limit_value.get()))))
+        limit_scale.configure(from_=1,to=max(1,total))
+        limit_value.set(count)
+        limit_caption.set(f'All {total}' if state['limit_all'] else f'{count} of {total}')
+        selected=limit_latching_tasks(tasks,count)
+        populate(selected)
+        unsupported=sum(bool(t.skip_reason) for t in tasks)
+        status.set(f'{len(selected)} selected / {total} eligible account tasks. {unsupported} missing-input tasks ignored. First selected tasks run in queue order.')
+        return selected
+
+    def limit_changed(value):
+        if state['busy']:return
+        total=len(limit_latching_tasks(state['all_tasks']))
+        count=min(total,max(1,int(round(float(value))))) if total else 0
+        state['limit_all']=count==total
+        limit_value.set(count)
+        apply_limit(state['all_tasks'])
+        set_busy(False)
+    limit_scale.configure(command=limit_changed)
 
     def load():
         if state['busy']:
@@ -475,9 +513,14 @@ def main():
             if source == queue_path_for_laptop(laptop.get()):
                 ensure_queue_location(laptop.get())
             state['trace']=RunTrace(PROJECT_ROOT/'run_helpers')
-            state['trace'].event('run_config',value={'queue':str(source),'inputs':str(template),'computer':laptop.get(),'accounts':selected_accounts()})
             # Rebuild before starting so newly DONE rows are not processed.
-            tasks = build_plan(QUEUE_INPUT_CACHE.load(source), EXCEL_INPUT_CACHE.load(template), selected_accounts())
+            full_plan = build_plan(QUEUE_INPUT_CACHE.load(source), EXCEL_INPUT_CACHE.load(template), selected_accounts())
+            tasks = apply_limit(full_plan)
+            state['trace'].event('run_config',value={'queue':str(source),'inputs':str(template),'computer':laptop.get(),'accounts':selected_accounts(),
+                'limit':'all' if state['limit_all'] else int(limit_value.get()),'selected_tasks':len(tasks),'eligible_tasks':len(limit_latching_tasks(full_plan))})
+            for task in full_plan:
+                if task.skip_reason:
+                    state['trace'].event('input_not_configured',task,task.skip_reason)
             paths = account_profiles(profiles, laptop.get(), tuple(dict.fromkeys(t.account for t in tasks if not t.skip_reason)))
         except Exception as exc:
             detail=str(exc)
@@ -539,13 +582,14 @@ def main():
                         state['skipped'].add(task_id(task))
                     update_counts()
                 if kind == 'loaded':
-                    populate(value)
-                    counts = {a: sum(t.account == a for t in value) for a in ACCOUNTS}
-                    status.set(f'{len(value)} pending tasks: SEEMA {counts["seema"]}, PRABHU {counts["prabhu"]}. Ready to start.')
+                    apply_limit(value,reset=True)
+                    for item in value:
+                        if item.skip_reason:append_activity('input_not_configured',item,item.skip_reason)
                     set_busy(False)
                 elif kind in ('load_error', 'run_error'):
                     if kind == 'load_error':
                         state['tasks'] = ()
+                        state['all_tasks'] = ()
                         set_busy(False)
                     status.set(f'FAIL: {value}')
                     display_error(value)
@@ -628,7 +672,7 @@ def main():
         stop_work()
 
     actions = ttk.Frame(frame, style='Card.TFrame')
-    actions.grid(row=5, column=0, columnspan=5, sticky='ew', pady=(10, 0))
+    actions.grid(row=6, column=0, columnspan=5, sticky='ew', pady=(10, 0))
     actions.columnconfigure(2, weight=1)
     load_button = ttk.Button(actions, text='Load queue', command=load, style='Secondary.TButton')
     load_button.grid(row=0, column=0, sticky='w')

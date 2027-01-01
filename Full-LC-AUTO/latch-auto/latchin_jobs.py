@@ -209,6 +209,14 @@ def build_plan(queue: QueueInputs, inputs: ExcelInputs, accounts=ACCOUNTS) -> tu
     return tuple(tasks)
 
 
+def limit_latching_tasks(tasks, limit=None) -> tuple[LatchTask, ...]:
+    """First N eligible account/FSN/size tasks, in the existing queue order."""
+    if limit is not None and (type(limit) is not int or limit<0):
+        raise ValueError('Latching limit must be a nonnegative whole number, or All.')
+    eligible=tuple(task for task in tasks if not task.skip_reason)
+    return eligible if limit is None else eligible[:limit]
+
+
 def refresh_task(task: LatchTask, queue: QueueInputs, inputs: ExcelInputs) -> LatchTask | None:
     current = next((row for row in queue.rows if row.number == task.row.number), None)
     if current is None or current.identity != task.row.identity:

@@ -6,7 +6,7 @@ import unittest
 import os
 from unittest.mock import Mock, patch
 
-from latchin_jobs import build_plan
+from latchin_jobs import build_plan,limit_latching_tasks
 from latchin_queue import BrowserSetupError, account_profiles, run_automatic_queue
 from latchin_submit import SubmitResult
 from latchin_automation import VariantAlreadyExists, OpeningTaskUnavailable
@@ -100,6 +100,16 @@ class AutomaticQueueTests(unittest.TestCase):
             self.assertEqual(function.call_count,4)
         self.assertEqual(result.halt_reason,'')
         self.assertEqual(self.finish_tab.call_count,4)
+
+    def test_failure_does_not_pull_in_tasks_beyond_selected_limit(self):
+        self.tasks=limit_latching_tasks(self.tasks,2)
+        self.execute.side_effect=[ValueError('field unavailable'),self.execute.return_value]
+        result=self.run_queue()
+        self.assertEqual((result.completed,result.failed),(1,1))
+        self.assertEqual(self.execute.call_count,2)
+        self.factory.assert_called_once()
+        self.write.assert_called_once()
+        self.assertEqual(self.write.call_args.args[1].account,'seema')
 
     def test_queue_attaches_the_current_vertical_and_size_tag_before_real_flow(self):
         with patch('latchin_queue.run_latchin_flow', self.execute):
